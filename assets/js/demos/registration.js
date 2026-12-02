@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var root = document.getElementById('playground');
-  if (!root || !window.DemoKit) return;
+  if (!root || !window.DemoKit || !window.RegKit) return;
   var ASSETS = root.getAttribute('data-assets');
   var MODELS = {
     spr:   { file: 'models/hypervfa_spr_2d_fp16w.onnx',   meta: 'models/hypervfa_spr_2d.json' },
@@ -56,6 +56,8 @@
   /* shared helpers (assets/js/demos/common.js) */
   var K = window.DemoKit, fetchWithProgress = K.fetchWithProgress, loadImageData = K.loadImageData,
       VIRIDIS = K.VIRIDIS, lut = K.lut, paint = K.paint, grayRGB = function (g) { return K.grayRGB(g); };
+  var R = window.RegKit, diverging = R.diverging, hot = R.hot, warpBilinear = R.warpBilinear, warpNearest = R.warpNearest,
+      jacobian = R.jacobian, dice = R.dice, makeGrid = R.makeGrid;   /* assets/js/demos/regkit.js */
   function toGray(imageData) {
     var n = imageData.width * imageData.height, out = new Float32Array(n), d = imageData.data;
     for (var i = 0; i < n; i++) out[i] = d[i * 4] / 255;
@@ -67,70 +69,9 @@
     return out;
   }
 
-  /* ------------------------------------------------------------- colormaps */
-  function diverging(j) {              // |J| in log2 scale: 0.5 -> blue, 1 -> white, 2 -> red; <=0 -> dark magenta
-    if (j <= 0) return [120, 0, 120];
-    var t = Math.max(-1, Math.min(1, Math.log(j) / Math.LN2));
-    if (t < 0) { t = -t; return [255 - t * (255 - 33), 255 - t * (255 - 102), 255 - t * (255 - 172)]; }
-    return [255 - t * (255 - 178), 255 - t * (255 - 24), 255 - t * (255 - 43)];
-  }
-  function hot(t) { t = Math.max(0, Math.min(1, t)); return [Math.min(255, t * 3 * 255), Math.min(255, Math.max(0, t * 3 - 1) * 255), Math.min(255, Math.max(0, t * 3 - 2) * 255)]; }
-
   /* ---------------------------------------------------------------- drawing */
   function drawGray(canvas, g) { paint(canvas, grayRGB(g)); }
 
-  /* -------------------------------------------------------------- warping */
-  // flow: Float32Array [2,H,W] voxel displacements, channel 0 along rows (y), channel 1 along columns (x);
-  // warped(y,x) = src(y + fy, x + fx), bilinear, zero padding (matches MIR SpatialTransformer).
-  function warpBilinear(src, flow, H, W) {
-    var out = new Float32Array(H * W), n = H * W;
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-      var i = y * W + x, sy = y + flow[i], sx = x + flow[n + i];
-      var y0 = Math.floor(sy), x0 = Math.floor(sx), fy = sy - y0, fx = sx - x0, v = 0;
-      for (var dy = 0; dy < 2; dy++) for (var dx = 0; dx < 2; dx++) {
-        var yy = y0 + dy, xx = x0 + dx;
-        if (yy < 0 || yy >= H || xx < 0 || xx >= W) continue;
-        v += src[yy * W + xx] * (dy ? fy : 1 - fy) * (dx ? fx : 1 - fx);
-      }
-      out[i] = v;
-    }
-    return out;
-  }
-  function warpNearest(src, flow, H, W) {
-    var out = new Uint8Array(H * W), n = H * W;
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-      var i = y * W + x, yy = Math.round(y + flow[i]), xx = Math.round(x + flow[n + i]);
-      out[i] = (yy < 0 || yy >= H || xx < 0 || xx >= W) ? 0 : src[yy * W + xx];
-    }
-    return out;
-  }
-  function jacobian(flow, H, W) {        // forward differences, |J| on (H-1)x(W-1), padded to HxW; returns {det, folds}
-    var det = new Float32Array(H * W), n = H * W, folds = 0, count = 0;
-    for (var y = 0; y < H - 1; y++) for (var x = 0; x < W - 1; x++) {
-      var i = y * W + x;
-      var j11 = flow[i + W] - flow[i] + 1, j12 = flow[i + 1] - flow[i];
-      var j21 = flow[n + i + W] - flow[n + i], j22 = flow[n + i + 1] - flow[n + i] + 1;
-      var d = j11 * j22 - j12 * j21; det[i] = d; count++; if (d <= 0) folds++;
-    }
-    for (var yy = 0; yy < H; yy++) det[yy * W + W - 1] = det[yy * W + W - 2];
-    for (var xx = 0; xx < W; xx++) det[(H - 1) * W + xx] = det[(H - 2) * W + xx];
-    return { det: det, foldPct: 100 * folds / count };
-  }
-  function dice(a, b) {
-    var sumA = {}, sumB = {}, inter = {}, l;
-    for (var i = 0; i < a.length; i++) {
-      if (b[i]) { sumB[b[i]] = (sumB[b[i]] || 0) + 1; }
-      if (a[i]) { sumA[a[i]] = (sumA[a[i]] || 0) + 1; if (a[i] === b[i]) inter[a[i]] = (inter[a[i]] || 0) + 1; }
-    }
-    var vals = [];
-    for (l in sumB) { var den = (sumA[l] || 0) + sumB[l]; if (den > 0) vals.push(2 * (inter[l] || 0) / den); }
-    return vals.length ? vals.reduce(function (s, v) { return s + v; }, 0) / vals.length : NaN;
-  }
-  function makeGrid(H, W, spacing) {
-    var g = new Float32Array(H * W);
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) if (y % spacing === 0 || x % spacing === 0) g[y * W + x] = 1;
-    return g;
-  }
 
   /* ------------------------------------------------------------- rendering */
   function composite(a, b) {              // result view of image a against reference b

@@ -1391,3 +1391,50 @@ body {
 .fs-steps li { margin-bottom: 0.55em; line-height: 1.5; }
 
 #fs-thumbs .pg-thumb canvas { width: 50px; height: 50px; }
+
+/*
+   Transformation explorer and MIR arena
+   ========================================================================== */
+
+.tf-controls { grid-template-columns: 1.2fr 1.3fr 1.2fr; @media (max-width: 1000px) { grid-template-columns: 1fr 1fr; } @media (max-width: 600px) { grid-template-columns: 1fr; } }
+
+.tf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9em;
+  max-width: 900px;
+  margin: 0 auto;
+  @media (max-width: 600px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tf-draw { cursor: crosshair; touch-action: none; }
+.tf-legend {
+  align-self: center;
+  color: $muted;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  p { margin: 0 0 0.6em !important; font-size: 0.8rem !important; }
+  .pg-cbar { margin-left: 0; width: 110px; }
+}
+.tf-sw { display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.35em; border-radius: 2px; vertical-align: -0.1em; }
+.tf-stats { max-width: 900px; margin: 0.4em auto 0; .pg-hint { margin-top: 0.6em; } }
+.tf-bad dd { color: #b91c1c; font-weight: 600; }
+
+.ar-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1em; @media (max-width: 800px) { grid-template-columns: 1fr; } }
+.ar-col { padding: 0.9em; border: 1px solid $line; border-radius: 10px; background: $surface; }
+.ar-col__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-bottom: 0.7em; }
+.ar-col__tag { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: $accent; color: #fff; font-weight: 700; font-size: 0.85rem; }
+.ar-col__figs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+.ar-col .pg-stats { grid-template-columns: repeat(3, 1fr); margin-top: 0.7em; dd { font-size: 0.95rem; } }
+.ar-col .pg-code { margin: 0.7em 0 0; font-size: 0.72rem; }
+.ar-note { margin: 0.4em 0 0; color: #92400e; font-size: 0.75rem; }
+.ar-shared { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1em; margin-bottom: 1.1em; @media (max-width: 800px) { grid-template-columns: 1fr; } }
+.ar-table { width: 100%; border-collapse: collapse; font-size: 0.88rem;
+  th, td { padding: 0.45em 0.6em; border-bottom: 1px solid $line; text-align: left; }
+  th { color: $muted; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+  td.num { font-variant-numeric: tabular-nums; }
+  tr.is-best td { font-weight: 600; }
+}
+
+.tf-grid canvas, .ar-col canvas { box-shadow: 0 0 0 1px $line; }
+.ar-col__head .pg-seg { flex: 0 0 auto; }
+.ar-col__head .pg-seg button { flex: 0 0 auto; padding: 0.35em 0.75em; }

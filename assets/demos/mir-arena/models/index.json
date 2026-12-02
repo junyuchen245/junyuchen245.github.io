@@ -1,0 +1,83 @@
+{
+ "recipe": "IXI 2D axial slices, MSE + 0.01 diffusion, Adam 1e-4, batch 8, 20k iterations; validation on 54 pairs",
+ "models": [
+  {
+   "key": "vfa_disp",
+   "model": "vfa",
+   "tf": "disp",
+   "params": 673755,
+   "bytes": 1542445,
+   "iters": 20000,
+   "val": {
+    "dice": 0.6029415821109454,
+    "fold_pct": 0.3796634568910425,
+    "mse": 0.0024610029882751404
+   }
+  },
+  {
+   "key": "vfa_svf",
+   "model": "vfa",
+   "tf": "svf",
+   "params": 673755,
+   "bytes": 3398505,
+   "iters": 20000,
+   "val": {
+    "dice": 0.5949102170134909,
+    "fold_pct": 0.007134468008492452,
+    "mse": 0.004425474985813101
+   }
+  },
+  {
+   "key": "tm_disp",
+   "model": "tm",
+   "tf": "disp",
+   "params": 2600450,
+   "bytes": 5960202,
+   "iters": 20000,
+   "val": {
+    "dice": 0.5854734595930713,
+    "fold_pct": 3.064857702702284,
+    "mse": 0.002977576130069792
+   }
+  },
+  {
+   "key": "tm_svf",
+   "model": "tm",
+   "tf": "svf",
+   "params": 2600450,
+   "bytes": 7779297,
+   "iters": 20000,
+   "val": {
+    "dice": 0.5835184445955534,
+    "fold_pct": 0.15465331394807436,
+    "mse": 0.002683912687158833
+   }
+  },
+  {
+   "key": "vxm_disp",
+   "model": "vxm",
+   "tf": "disp",
+   "params": 100530,
+   "bytes": 212299,
+   "iters": 20000,
+   "val": {
+    "dice": 0.5634531624449031,
+    "fold_pct": 3.4323377006997666,
+    "mse": 0.004563671466894448
+   }
+  },
+  {
+   "key": "vxm_svf",
+   "model": "vxm",
+   "tf": "svf",
+   "params": 100530,
+   "bytes": 2036125,
+   "iters": 20000,
+   "val": {
+    "dice": 0.56550012640948,
+    "fold_pct": 0.10174849060907339,
+    "mse": 0.0038847670735170444
+   }
+  }
+ ]
+}

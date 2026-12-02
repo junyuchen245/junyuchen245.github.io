@@ -9,6 +9,24 @@
   tags: ["Registration", "Brain MRI", "MIR"]
   icon: "fas fa-project-diagram"
   thumb: "thumb.jpg"
+- id: mir-arena
+  title: "MIR model arena: one interface, many registration networks"
+  short: "MIR arena"
+  summary: "Pick two registration networks from the MIR toolkit and a transformation model for each, then compare them on the same brain MRI pair: warped image, deformation grid, Jacobian, Dice, folding and speed. The code panel shows that switching models is a one-line change."
+  paper: "MIR toolkit (github.com/junyuchen245/MIR)"
+  paper_url: "https://junyuchen.me/MIR/"
+  tags: ["MIR", "Registration", "Model zoo"]
+  icon: "fas fa-balance-scale"
+  thumb: "thumb.jpg"
+- id: transformations
+  title: "Displacement vs. diffeomorphic transformations"
+  short: "Transformation models"
+  summary: "Drag on a brain slice to draw a deformation and see it applied as a plain displacement and as a stationary velocity field. Watch where the displacement folds, which folds central differences miss, and why the SVF stays invertible."
+  paper: "MIR toolkit · Liu, Chen et al., IJCV 2024"
+  paper_url: "https://junyuchen.me/MIR/user_guide/transformations.html"
+  tags: ["MIR", "Diffeomorphisms", "No model needed"]
+  icon: "fas fa-wave-square"
+  thumb: "thumb.jpg"
 - id: fuzzy-segmentation
   title: "Learning fuzzy clustering for SPECT/CT segmentation"
   short: "Fuzzy segmentation"

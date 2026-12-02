@@ -1,0 +1,147 @@
+---
+layout: default
+title: "Transformation Models"
+permalink: /demos/transformations/
+description: "Draw a deformation on a brain MRI slice and compare a plain displacement field with a diffeomorphic stationary velocity field (scaling and squaring), with live folding, digital-diffeomorphism and inverse-consistency checks. The transformation models of the MIR toolkit."
+---
+{% include base_path %}
+
+<div id="main" role="main" class="playground">
+  {% include demo-nav.html part="top" current="transformations" %}
+  <header class="playground__header">
+    <h1 class="page__title">Displacement vs. Diffeomorphic Transformations</h1>
+    <p class="playground__lead">
+      Every registration network in my <a href="https://github.com/junyuchen245/MIR">MIR toolkit</a> predicts a vector field, and MIR lets you
+      choose how that field becomes a transformation. <strong>Drag on the brain</strong> to push tissue around: your strokes build one field&nbsp;v,
+      applied on the left as a <strong>displacement</strong> (&phi; = id + v) and on the right as a <strong>stationary velocity field</strong>
+      (&phi; = exp(v), integrated by scaling and squaring). Push hard and watch which one tears.
+    </p>
+  </header>
+
+  <div id="tfdemo" class="playground__app" data-samples="{{ base_path }}/assets/demos/registration/samples">
+    <div class="pg-status" id="tf-status" role="status" aria-live="polite">
+      <div class="pg-status__bar"><div class="pg-status__fill" id="tf-progress"></div></div>
+      <span id="tf-status-text">Loading&hellip;</span>
+    </div>
+
+    <div class="pg-controls tf-controls">
+      <fieldset class="pg-group">
+        <legend>Draw</legend>
+        <p class="pg-hint" style="margin-top:0">Drag on any image to pull tissue along your stroke.</p>
+        <label class="pg-slider">
+          <span class="pg-slider__name">Brush size <span class="pg-slider__val" id="tf-brush-val"></span></span>
+          <input type="range" id="tf-brush" min="4" max="24" step="1" value="10">
+        </label>
+        <div class="pg-seg pg-seg--sm" id="tf-presets" style="margin-top:0.6em">
+          <button type="button" data-preset="push">Push</button>
+          <button type="button" data-preset="pinch">Pinch</button>
+          <button type="button" data-preset="swirl">Swirl</button>
+          <button type="button" data-preset="random">Random</button>
+          <button type="button" data-preset="clear">Clear</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="pg-group">
+        <legend>Field</legend>
+        <label class="pg-slider">
+          <span class="pg-slider__name">Strength &times; <span class="pg-slider__val" id="tf-gain-val"></span></span>
+          <input type="range" id="tf-gain" min="0" max="2" step="0.01" value="1">
+          <span class="pg-slider__ends"><span>0</span><span>2&times;</span></span>
+        </label>
+        <label class="pg-slider">
+          <span class="pg-slider__name">Scaling-and-squaring steps <span class="pg-slider__val" id="tf-steps-val"></span></span>
+          <input type="range" id="tf-steps" min="0" max="10" step="1" value="7">
+          <span class="pg-slider__ends"><span>0 (= displacement)</span><span>10</span></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="pg-group">
+        <legend>Display</legend>
+        <div class="pg-seg pg-seg--sm" id="tf-view" role="radiogroup" aria-label="Background">
+          <button type="button" class="is-active" data-view="image">Brain</button>
+          <button type="button" data-view="grid">Grid only</button>
+        </div>
+        <label class="pg-check"><input type="checkbox" id="tf-grid" checked> Deformation grid</label>
+        <label class="pg-check"><input type="checkbox" id="tf-missed" checked> Highlight folds that central differences miss</label>
+      </fieldset>
+    </div>
+
+    <div class="tf-grid">
+      <figure class="pg-fig"><canvas id="tf-v" class="tf-draw" width="160" height="192"></canvas><figcaption>Your field v (arrows) on the original slice</figcaption></figure>
+      <figure class="pg-fig"><canvas id="tf-disp" class="tf-draw" width="160" height="192"></canvas><figcaption><strong>Displacement</strong>: &phi; = id + v</figcaption></figure>
+      <figure class="pg-fig pg-fig--result"><canvas id="tf-svf" class="tf-draw" width="160" height="192"></canvas><figcaption><strong>SVF</strong>: &phi; = exp(v), <span id="tf-cap-steps"></span></figcaption></figure>
+      <div class="tf-legend">
+        <p><strong>Jacobian determinant |J|</strong> (below) measures local area change.</p>
+        <p><span class="pg-cbar pg-cbar--div"><span>0.5</span><span>1</span><span>2</span></span></p>
+        <p><i class="tf-sw" style="background:#780078"></i> folded: |J| &le; 0 (central difference)</p>
+        <p><i class="tf-sw" style="background:#ffdc00"></i> folded, but missed by central differences; caught by the four one-sided stencils of the digital-diffeomorphism check</p>
+      </div>
+      <figure class="pg-fig"><canvas id="tf-jdisp" width="160" height="192"></canvas><figcaption>|J| of the displacement</figcaption></figure>
+      <figure class="pg-fig"><canvas id="tf-jsvf" width="160" height="192"></canvas><figcaption>|J| of the SVF</figcaption></figure>
+    </div>
+
+    <div class="tf-stats">
+      <dl class="pg-stats">
+        <div><dt>Displacement: folded pixels</dt><dd id="tf-s-dfold">&ndash;</dd></div>
+        <div><dt>Displacement: inverse error</dt><dd id="tf-s-dinv">&ndash;</dd></div>
+        <div><dt>SVF: folded pixels</dt><dd id="tf-s-sfold">&ndash;</dd></div>
+        <div><dt>SVF: inverse error</dt><dd id="tf-s-sinv">&ndash;</dd></div>
+      </dl>
+      <p class="pg-hint">Folded pixels: central difference / digital-diffeomorphism check. Inverse error: mean residual of &phi;<sup>&minus;1</sup>&#8728;&phi; in pixels,
+        using the naive inverse id &minus; v for the displacement and exp(&minus;v) for the SVF.</p>
+    </div>
+  </div>
+
+  <section class="playground__about">
+    <h2 class="section-title">What you are looking at</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          A <strong>displacement</strong> model uses the network output directly: each pixel moves by v(x). It is simple and fast, but nothing stops
+          neighbouring pixels from crossing. Where the field changes faster than the pixel spacing, the transformation folds, |J| becomes negative and
+          the anatomy tears.
+        </p>
+        <p>
+          A <strong>stationary velocity field</strong> treats v as a velocity and integrates it: &phi; = exp(v). Scaling and squaring computes this with
+          N compositions of a tiny step v/2<sup>N</sup>. Each small step is close to invertible, compositions of invertible maps stay invertible, and the
+          inverse is simply exp(&minus;v). Set the steps to 0 and the SVF reduces to the displacement; at 4&ndash;7 steps folding disappears.
+        </p>
+        <p>
+          <strong>Counting folds is itself subtle.</strong> The usual central-difference |J| can be positive even where the digital transformation folds.
+          In <a href="https://link.springer.com/article/10.1007/s11263-024-02047-1">Liu, Chen et&nbsp;al., IJCV 2024</a> we showed that in 2D four one-sided
+          finite-difference determinants must all be positive (ten in 3D). Yellow pixels are folds that only this check finds.
+        </p>
+      </div>
+      <div>
+        <h3 class="subsection-title">The same choice in MIR</h3>
+        <p>Every MIR model takes <code>(moving, fixed)</code> and returns a field; the transformation model is one argument away.</p>
+<pre class="pg-code"><code>from MIR.models import VFA, SpatialTransformer
+from MIR.models.registration_utils import VecInt
+import MIR.models.configs_VFA as configs_VFA
+
+cfg = configs_VFA.get_VFA_default_config(); cfg.img_size = (H, W)
+disp_model = VFA(cfg, device='cuda')              # phi = id + v
+svf_model  = VFA(cfg, device='cuda', SVF=True)    # phi = exp(v), 7 steps
+
+# or integrate any field yourself
+flow   = VecInt((H, W), nsteps=7)(velocity)
+warped = SpatialTransformer((H, W))(moving, flow)
+
+# 3D folding metrics, incl. the digital-diffeomorphism criteria
+from MIR.accuracy_measures import digital_diffeomorphism</code></pre>
+        <ul class="plain-list plain-list--tight">
+          <li><a href="https://junyuchen.me/MIR/user_guide/transformations.html">MIR guide: transformation models</a> (displacement, SVF, time-varying fields, symmetric, LDDMM)</li>
+          <li><a href="https://github.com/junyuchen245/MIR"><i class="fab fa-github" aria-hidden="true"></i> MIR on GitHub</a> &middot; <a href="https://github.com/yihao6/digital_diffeomorphism">digital diffeomorphism code</a></li>
+        </ul>
+        <p class="muted pg-fineprint">This demo runs no network: the field is what you draw. The JavaScript mirrors MIR's <code>VecInt</code> and
+          <code>SpatialTransformer</code> (bilinear, zero padding). Image: <a href="https://brain-development.org/ixi-dataset/">IXI</a> (CC BY-SA 3.0).</p>
+      </div>
+    </div>
+  </section>
+
+  {% include demo-nav.html part="bottom" current="transformations" %}
+</div>
+
+<script src="{{ base_path }}/assets/js/demos/common.js"></script>
+<script src="{{ base_path }}/assets/js/demos/regkit.js"></script>
+<script src="{{ base_path }}/assets/js/demos/transformations.js"></script>

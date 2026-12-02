@@ -1,0 +1,124 @@
+---
+layout: default
+title: "MIR Model Arena"
+permalink: /demos/mir-arena/
+description: "Compare registration networks from the MIR toolkit side by side in your browser: VFA, TransMorph and VoxelMorph with displacement or diffeomorphic SVF outputs, on the same brain MRI pair."
+---
+{% include base_path %}
+
+<div id="main" role="main" class="playground">
+  {% include demo-nav.html part="top" current="mir-arena" %}
+  <header class="playground__header">
+    <h1 class="page__title">MIR Model Arena</h1>
+    <p class="playground__lead">
+      My <a href="https://github.com/junyuchen245/MIR">MIR toolkit</a> puts registration networks behind <strong>one interface</strong>: a
+      <code>(moving, fixed)</code> pair in, a displacement field out. Here six MIR models run <strong>in your browser</strong>, all trained in 2D with the
+      same data and the same loss. Pick a contender for each side, choose how its output becomes a transformation, and compare them on the same pair.
+    </p>
+  </header>
+
+  <div id="ardemo" class="playground__app" data-assets="{{ base_path }}/assets/demos/mir-arena" data-samples="{{ base_path }}/assets/demos/registration/samples">
+    <div class="pg-status" id="ar-status" role="status" aria-live="polite">
+      <div class="pg-status__bar"><div class="pg-status__fill" id="ar-progress"></div></div>
+      <span id="ar-status-text">Loading&hellip;</span>
+    </div>
+
+    <div class="ar-shared">
+      <fieldset class="pg-group">
+        <legend>Image pair <span class="pg-hint">(IXI test subjects, axial slices)</span></legend>
+        <div class="pg-pick"><span class="pg-pick__label">Moving</span><div class="pg-thumbs" id="ar-thumbs-mov"></div></div>
+        <div class="pg-pick"><span class="pg-pick__label">Fixed</span><div class="pg-thumbs" id="ar-thumbs-fix"></div></div>
+      </fieldset>
+      <fieldset class="pg-group">
+        <legend>Display</legend>
+        <div class="pg-seg pg-seg--sm" id="ar-view" role="radiogroup" aria-label="Result view">
+          <button type="button" class="is-active" data-view="warped">Warped</button>
+          <button type="button" data-view="checker">Checkerboard</button>
+          <button type="button" data-view="diff">Difference</button>
+          <button type="button" data-view="before">Before</button>
+        </div>
+        <label class="pg-check"><input type="checkbox" id="ar-grid" checked> Deformation grid</label>
+        <p class="pg-hint">|J|: <span class="pg-cbar pg-cbar--div"><span>0.5</span><span>1</span><span>2</span></span> &nbsp;<i class="tf-sw" style="background:#780078"></i>folded</p>
+      </fieldset>
+    </div>
+
+    <div class="ar-cols">
+      {% assign sides = "A,B" | split: "," %}{% for side in sides %}
+      <section class="ar-col" data-side="{{ side }}">
+        <div class="ar-col__head">
+          <span class="ar-col__tag">{{ side }}</span>
+          <div class="pg-seg pg-seg--sm" data-role="model" role="radiogroup" aria-label="Model {{ side }}">
+            <button type="button" data-model="vfa">VFA</button>
+            <button type="button" data-model="tm">TransMorph</button>
+            <button type="button" data-model="vxm">VoxelMorph</button>
+          </div>
+          <div class="pg-seg pg-seg--sm" data-role="tf" role="radiogroup" aria-label="Transformation {{ side }}">
+            <button type="button" data-tf="disp">Displacement</button>
+            <button type="button" data-tf="svf">SVF</button>
+          </div>
+        </div>
+        <div class="ar-col__figs">
+          <figure class="pg-fig pg-fig--result"><canvas data-role="warp" width="160" height="192"></canvas><figcaption data-role="cap">Moving, warped to fixed</figcaption></figure>
+          <figure class="pg-fig"><canvas data-role="jac" width="160" height="192"></canvas><figcaption>Jacobian determinant |J|</figcaption></figure>
+        </div>
+        <dl class="pg-stats">
+          <div><dt>Dice</dt><dd data-role="dice">&ndash;</dd></div>
+          <div><dt>Folded pixels</dt><dd data-role="fold">&ndash;</dd></div>
+          <div><dt>Inference</dt><dd data-role="time">&ndash;</dd></div>
+        </dl>
+        <pre class="pg-code"><code data-role="code"></code></pre>
+        <p class="ar-note" data-role="note" hidden></p>
+      </section>
+      {% endfor %}
+    </div>
+
+    <h2 class="section-title" style="margin-top:1.5em">All six models on 54 validation pairs</h2>
+    <table class="ar-table" id="ar-table">
+      <thead><tr><th>Model</th><th>Transformation</th><th>Parameters</th><th>Download</th><th>Dice</th><th>Folded pixels</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="pg-hint">Dice over the anatomical labels of each slice; folded pixels = forward-difference |J| &le; 0. Identity (no registration): Dice 0.45.</p>
+  </div>
+
+  <section class="playground__about">
+    <h2 class="section-title">What you are looking at</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          <strong>VFA</strong> (vector field attention) finds correspondences by comparing moving and fixed features directly and reads the displacement
+          off the attention weights. <strong>TransMorph</strong> uses a Swin Transformer encoder with a convolutional decoder. <strong>VoxelMorph</strong>
+          is the classic convolutional U-Net baseline. With <strong>displacement</strong> outputs each pixel moves by the predicted vector; with
+          <strong>SVF</strong> outputs the prediction is a velocity field integrated by scaling and squaring, which keeps the transformation invertible
+          (try the <a href="{{ base_path }}/demos/transformations/">transformation demo</a> to see why).
+        </p>
+        <p>
+          To make the comparison fair, all six models were trained with one recipe: 2D axial IXI slices, inter-subject pairs at the same slice level,
+          mean-squared-error similarity plus 0.01 &times; a diffusion regularizer, Adam at 10<sup>&minus;4</sup>, batch 8, 20,000 iterations. They are
+          small 2D models trained for this page, not the 3D models from the papers, so the ranking here is an illustration, not a benchmark.
+        </p>
+      </div>
+      <div>
+        <h3 class="subsection-title">One interface</h3>
+        <p>The code panels show the only lines that change between models. Training, warping, losses and metrics stay the same:</p>
+<pre class="pg-code"><code>from MIR.models import SpatialTransformer
+
+warp = SpatialTransformer((192, 160))
+flow = model((moving, fixed))                # any MIR model
+loss = mse(warp(moving, flow), fixed) + 0.01 * smoothness(flow)</code></pre>
+        <ul class="plain-list plain-list--tight">
+          <li><a href="https://github.com/junyuchen245/MIR"><i class="fab fa-github" aria-hidden="true"></i> MIR on GitHub</a> &middot; <a href="https://junyuchen.me/MIR/models/index.html">model zoo documentation</a></li>
+          <li>TransMorph: <a href="https://www.sciencedirect.com/science/article/pii/S1361841522002432">Chen et al., Medical Image Analysis 2022</a>; VFA: <a href="https://www.spiedigitallibrary.org/journals/journal-of-medical-imaging/volume-11/issue-6/064001/Vector-field-attention-for-deformable-image-registration/10.1117/1.JMI.11.6.064001.full">Liu et al., JMI 2024</a>; VoxelMorph: Balakrishnan et al., IEEE TMI 2019</li>
+        </ul>
+        <p class="muted pg-fineprint">Images: <a href="https://brain-development.org/ixi-dataset/">IXI</a> (CC BY-SA 3.0), test split. Models run with
+          <a href="https://onnxruntime.ai/docs/tutorials/web/">ONNX Runtime Web</a>; each is downloaded only when you select it, and nothing leaves your device.</p>
+      </div>
+    </div>
+  </section>
+
+  {% include demo-nav.html part="bottom" current="mir-arena" %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+<script src="{{ base_path }}/assets/js/demos/common.js"></script>
+<script src="{{ base_path }}/assets/js/demos/regkit.js"></script>
+<script src="{{ base_path }}/assets/js/demos/mir-arena.js"></script>
