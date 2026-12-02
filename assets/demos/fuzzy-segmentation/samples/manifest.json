@@ -1,0 +1,106 @@
+{
+ "size": [
+  128,
+  128
+ ],
+ "pixel_mm": 4.4,
+ "source": "Simulated Tc-99m MDP SPECT from FDG-PET-CT-Lesions (autoPET) CT anatomy, CC BY 4.0, doi:10.7937/gkr0-xv29",
+ "samples": [
+  {
+   "id": "s0",
+   "lmax": 6.160309791564941,
+   "lam": "s0_lam.png",
+   "label": "s0_label.png",
+   "ct": "s0_ct.png",
+   "case": "760c77b289",
+   "z": 14,
+   "lesion_px": 89,
+   "bone_ratio": 13.89,
+   "fwhm_mm": 8.7
+  },
+  {
+   "id": "s1",
+   "lmax": 6.989573955535889,
+   "lam": "s1_lam.png",
+   "label": "s1_label.png",
+   "ct": "s1_ct.png",
+   "case": "2dac5ef654",
+   "z": 29,
+   "lesion_px": 85,
+   "bone_ratio": 13.89,
+   "fwhm_mm": 9.3
+  },
+  {
+   "id": "s2",
+   "lmax": 6.48103666305542,
+   "lam": "s2_lam.png",
+   "label": "s2_label.png",
+   "ct": "s2_ct.png",
+   "case": "1a1712f7d0",
+   "z": 34,
+   "lesion_px": 62,
+   "bone_ratio": 9.21,
+   "fwhm_mm": 8.6
+  },
+  {
+   "id": "s3",
+   "lmax": 4.294328689575195,
+   "lam": "s3_lam.png",
+   "label": "s3_label.png",
+   "ct": "s3_ct.png",
+   "case": "86153b2974",
+   "z": 40,
+   "lesion_px": 38,
+   "bone_ratio": 13.76,
+   "fwhm_mm": 9.2
+  },
+  {
+   "id": "s4",
+   "lmax": 6.374134540557861,
+   "lam": "s4_lam.png",
+   "label": "s4_label.png",
+   "ct": "s4_ct.png",
+   "case": "ebaa30ba2e",
+   "z": 52,
+   "lesion_px": 99,
+   "bone_ratio": 10.63,
+   "fwhm_mm": 7.3
+  },
+  {
+   "id": "s5",
+   "lmax": 7.68312931060791,
+   "lam": "s5_lam.png",
+   "label": "s5_label.png",
+   "ct": "s5_ct.png",
+   "case": "6e1dba94e8",
+   "z": 62,
+   "lesion_px": 57,
+   "bone_ratio": 7.81,
+   "fwhm_mm": 7.5
+  },
+  {
+   "id": "s6",
+   "lmax": 5.640018939971924,
+   "lam": "s6_lam.png",
+   "label": "s6_label.png",
+   "ct": "s6_ct.png",
+   "case": "ea0fd89f0f",
+   "z": 81,
+   "lesion_px": 125,
+   "bone_ratio": 8.38,
+   "fwhm_mm": 8.6
+  },
+  {
+   "id": "s7",
+   "lmax": 6.567153453826904,
+   "lam": "s7_lam.png",
+   "label": "s7_label.png",
+   "ct": "s7_ct.png",
+   "case": "8b40e356dc",
+   "z": 365,
+   "lesion_px": 50,
+   "bone_ratio": 12.78,
+   "fwhm_mm": 8.4
+  }
+ ]
+}

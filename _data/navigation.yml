@@ -6,8 +6,8 @@ main:
   - title: "Presentations"
     url: /talks/
 
-  - title: "Playground"
-    url: /playground/
+  - title: "Demos"
+    url: /demos/
 
   - title: "Teaching"
     url: /teaching/

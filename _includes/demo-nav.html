@@ -1,0 +1,26 @@
+{% comment %}
+  Breadcrumb (include.part="top") or "More demos" strip (include.part="bottom") for a demo page.
+  Usage: {% include demo-nav.html part="top" current="registration" %}
+{% endcomment %}
+{% include base_path %}
+{% assign cur = site.data.demos | where: "id", include.current | first %}
+{% if include.part == "top" %}
+<nav class="demo-crumbs" aria-label="Breadcrumb">
+  <a href="{{ base_path }}/demos/"><i class="fas fa-th-large" aria-hidden="true"></i> Demos</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ cur.short }}</span>
+  <a class="demo-crumbs__paper" href="{{ cur.paper_url }}"><i class="fas fa-file-alt" aria-hidden="true"></i> {{ cur.paper }}</a>
+</nav>
+{% else %}
+<section class="demo-more">
+  <h2 class="section-title">More demos <a class="section-title__more" href="{{ base_path }}/demos/">All demos <i class="fas fa-arrow-right" aria-hidden="true"></i></a></h2>
+  <div class="demo-more__list">
+    {% for d in site.data.demos %}{% if d.id != include.current %}
+    <a class="demo-more__item" href="{{ base_path }}/demos/{{ d.id }}/">
+      <img src="{{ base_path }}/assets/demos/{{ d.id }}/{{ d.thumb }}" alt="" loading="lazy">
+      <span><strong>{{ d.title }}</strong><small>{{ d.paper }}</small></span>
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}

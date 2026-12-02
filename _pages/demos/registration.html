@@ -1,12 +1,15 @@
 ---
 layout: default
 title: "Registration Playground"
-permalink: /playground/
+permalink: /demos/registration/
+redirect_from:
+  - /playground/
 description: "Run a deep-learning image registration model with spatially varying regularization directly in your browser. Built with the MIR toolkit."
 ---
 {% include base_path %}
 
 <div id="main" role="main" class="playground">
+  {% include demo-nav.html part="top" current="registration" %}
   <header class="playground__header">
     <h1 class="page__title">Registration Playground</h1>
     <p class="playground__lead">
@@ -20,7 +23,7 @@ description: "Run a deep-learning image registration model with spatially varyin
     </p>
   </header>
 
-  <div id="playground" class="playground__app" data-assets="{{ base_path }}/assets/playground">
+  <div id="playground" class="playground__app" data-assets="{{ base_path }}/assets/demos/registration">
     <div class="pg-status" id="pg-status" role="status" aria-live="polite">
       <div class="pg-status__bar"><div class="pg-status__fill" id="pg-progress"></div></div>
       <span id="pg-status-text">Loading&hellip;</span>
@@ -148,7 +151,9 @@ torch.onnx.export(model, ..., opset_version=16)   # then onnxruntime-web</code><
       </div>
     </div>
   </section>
+  {% include demo-nav.html part="bottom" current="registration" %}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
-<script src="{{ base_path }}/assets/js/playground.js"></script>
+<script src="{{ base_path }}/assets/js/demos/common.js"></script>
+<script src="{{ base_path }}/assets/js/demos/registration.js"></script>

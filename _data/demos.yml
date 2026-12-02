@@ -1,0 +1,20 @@
+# Interactive demos, shown on /demos/ and in the "More demos" strip on each demo page.
+# id: page slug (/demos/<id>/); thumb: image under /assets/demos/<id>/.
+- id: registration
+  title: "Spatially varying regularization for image registration"
+  short: "Registration"
+  summary: "Register brain MRI slices with a network that learns where the deformation should be smooth and where it may be sharp. Drag the prior and regularization sliders and watch the learned regularization map, the deformation grid and the Jacobian respond."
+  paper: "Chen et al., Medical Image Analysis, 2025"
+  paper_url: "https://www.sciencedirect.com/science/article/pii/S1361841525004335"
+  tags: ["Registration", "Brain MRI", "MIR"]
+  icon: "fas fa-project-diagram"
+  thumb: "thumb.jpg"
+- id: fuzzy-segmentation
+  title: "Learning fuzzy clustering for SPECT/CT segmentation"
+  short: "Fuzzy segmentation"
+  summary: "Segment bone and lesions in simulated Tc-99m MDP SPECT with a ConvNet trained on the fuzzy C-means loss, without or with labels. Change the count level and the spatial regularization, and compare against classical robust fuzzy C-means."
+  paper: "Chen et al., Medical Physics, 2021"
+  paper_url: "https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.14903"
+  tags: ["Segmentation", "SPECT/CT", "Unsupervised"]
+  icon: "fas fa-braille"
+  thumb: "thumb.jpg"

@@ -1,0 +1,149 @@
+---
+layout: default
+title: "Fuzzy Clustering Segmentation"
+permalink: /demos/fuzzy-segmentation/
+description: "Segment bone and lesions in simulated SPECT with a ConvNet trained on the fuzzy C-means loss, live in your browser, and compare it with classical robust fuzzy C-means."
+---
+{% include base_path %}
+
+<div id="main" role="main" class="playground">
+  {% include demo-nav.html part="top" current="fuzzy-segmentation" %}
+  <header class="playground__header">
+    <h1 class="page__title">Learning Fuzzy Clustering for SPECT/CT Segmentation</h1>
+    <p class="playground__lead">
+      Segmentation running <strong>entirely in your browser</strong>. In
+      <a href="https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.14903">Chen et&nbsp;al., <em>Medical Physics</em>, 2021</a>, I turned the
+      objective of the classical fuzzy C-means (FCM) algorithm into loss functions for training a ConvNet: an <strong>unsupervised</strong>
+      robust FCM loss that needs no labels at all, a supervised FCM loss, and their semi-supervised combination. This page lets you try them on
+      simulated bone SPECT: change the count level to add noise, adjust the spatial regularization&nbsp;&beta;, and decide how much the network
+      was allowed to learn from labels.
+    </p>
+  </header>
+
+  <div id="fcmdemo" class="playground__app" data-assets="{{ base_path }}/assets/demos/fuzzy-segmentation">
+    <div class="pg-status" id="fs-status" role="status" aria-live="polite">
+      <div class="pg-status__bar"><div class="pg-status__fill" id="fs-progress"></div></div>
+      <span id="fs-status-text">Loading&hellip;</span>
+    </div>
+
+    <div class="pg-controls">
+      <fieldset class="pg-group">
+        <legend>Image quality</legend>
+        <label class="pg-slider">
+          <span class="pg-slider__name">Counts per bone pixel <span class="pg-slider__val" id="fs-counts-val"></span></span>
+          <input type="range" id="fs-counts" min="0" max="1" step="0.01" value="0.25">
+          <span class="pg-slider__ends"><span>5 (very noisy)</span><span>300 (clean)</span></span>
+        </label>
+        <button type="button" class="btn btn--outline pg-swap" id="fs-reroll"><i class="fas fa-dice" aria-hidden="true"></i> New noise</button>
+        <p class="pg-hint">Poisson noise is drawn in your browser from the noise-free simulation.</p>
+      </fieldset>
+
+      <fieldset class="pg-group">
+        <legend>Loss hyperparameters <span class="pg-hint">(one network, re-conditioned on the fly)</span></legend>
+        <label class="pg-slider">
+          <span class="pg-slider__name">Spatial regularization <em>&beta;</em> <span class="pg-slider__val" id="fs-beta-val"></span></span>
+          <input type="range" id="fs-beta" min="0" max="1" step="0.01" value="0.5">
+          <span class="pg-slider__ends"><span>0 (plain FCM)</span><span>0.01 (smooth)</span></span>
+        </label>
+        <label class="pg-slider">
+          <span class="pg-slider__name">Supervision <em>&alpha;</em> <span class="pg-slider__val" id="fs-alpha-val"></span></span>
+          <input type="range" id="fs-alpha" min="0" max="1" step="0.01" value="0">
+          <span class="pg-slider__ends"><span>0: no labels (unsupervised)</span><span>semi-supervised</span></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="pg-group">
+        <legend>Slice <span class="pg-hint">(held-out test patients)</span></legend>
+        <div class="pg-thumbs" id="fs-thumbs"></div>
+      </fieldset>
+
+      <fieldset class="pg-group">
+        <legend>Display</legend>
+        <div class="pg-seg pg-seg--sm" id="fs-view" role="radiogroup" aria-label="Segmentation view">
+          <button type="button" class="is-active" data-view="labels">Labels</button>
+          <button type="button" data-view="spect">On SPECT</button>
+          <button type="button" data-view="ct">On CT</button>
+        </div>
+        <div class="pg-seg pg-seg--sm" id="fs-mem" role="radiogroup" aria-label="Membership map" style="margin-top:0.5em">
+          <button type="button" class="is-active" data-mem="all">All classes</button>
+          <button type="button" data-mem="1">Bone</button>
+          <button type="button" data-mem="2">Lesion</button>
+        </div>
+        <label class="pg-check"><input type="checkbox" id="fs-clean"> Show noise-free input</label>
+      </fieldset>
+    </div>
+
+    <div class="pg-canvases">
+      <figure class="pg-fig"><canvas id="fs-in" width="128" height="128"></canvas><figcaption id="fs-cap-in">Simulated SPECT (input)</figcaption></figure>
+      <figure class="pg-fig"><canvas id="fs-gt" width="128" height="128"></canvas><figcaption>Ground truth</figcaption></figure>
+      <figure class="pg-fig pg-fig--result"><canvas id="fs-cnn" width="128" height="128"></canvas><figcaption>ConvNet trained with the FCM loss <span class="fs-tag">1 forward pass</span></figcaption></figure>
+      <figure class="pg-fig"><canvas id="fs-rfcm" width="128" height="128"></canvas><figcaption>Classical robust FCM <span class="fs-tag" id="fs-iter">iterative</span></figcaption></figure>
+      <figure class="pg-fig"><canvas id="fs-memb" width="128" height="128"></canvas><figcaption id="fs-cap-mem">ConvNet fuzzy memberships</figcaption></figure>
+    </div>
+
+    <div class="fs-legend" aria-label="Legend">
+      <span><i style="background:#3b2f6b"></i>Soft tissue</span><span><i style="background:#fde725"></i>Normal bone</span><span><i style="background:#21a685"></i>Lesion</span><span><i style="background:#0b0b14;border:1px solid #444"></i>Outside body (from CT)</span>
+    </div>
+
+    <dl class="pg-stats fs-stats">
+      <div><dt>Bone Dice</dt><dd><span class="fs-who">ConvNet</span> <strong id="st-bone-cnn">&ndash;</strong> <span class="fs-who">Classical</span> <span id="st-bone-rfcm">&ndash;</span></dd></div>
+      <div><dt>Lesion Dice</dt><dd><span class="fs-who">ConvNet</span> <strong id="st-les-cnn">&ndash;</strong> <span class="fs-who">Classical</span> <span id="st-les-rfcm">&ndash;</span></dd></div>
+      <div><dt>ConvNet inference</dt><dd id="st-cnn-time">&ndash;</dd></div>
+      <div><dt>Classical RFCM</dt><dd id="st-rfcm-time">&ndash;</dd></div>
+    </dl>
+  </div>
+
+  <section class="playground__about">
+    <h2 class="section-title">What you are looking at</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          Fuzzy C-means assigns every pixel a <em>membership</em> u<sub>k</sub> in each of C classes and finds class means v<sub>k</sub> that
+          minimize &Sigma;<sub>j</sub>&Sigma;<sub>k</sub> u<sub>jk</sub><sup>2</sup>(x<sub>j</sub> &minus; v<sub>k</sub>)<sup>2</sup>. Its robust
+          variant (RFCM) adds &beta;&middot;&Sigma; u<sub>jk</sub><sup>2</sup>&Sigma;<sub>l&isin;N(j)</sub>&Sigma;<sub>m&ne;k</sub>u<sub>lm</sub><sup>2</sup>,
+          which penalizes a pixel for disagreeing with its neighbours and so suppresses noise. Classically this objective is minimized
+          iteratively for every new image.
+        </p>
+        <p>
+          The idea of the paper is to use this objective as the <strong>loss</strong> of a ConvNet. The class means are computed from the
+          network's own predicted memberships, so the loss needs only the input image: the network learns to segment
+          <strong>without any labels</strong>. When labels exist, a supervised FCM term with weight &alpha; can be added, which steers the clusters
+          from pure intensity groups towards anatomical classes. Once trained, the network segments a new image in a single forward pass.
+        </p>
+        <p>
+          Things to try: drop the counts to 5&ndash;10 and move &beta; between 0 and the middle; switch &alpha; from 0 to 1 and watch bone
+          boundaries and lesions change; compare the ConvNet with the classical algorithm at the same &beta;.
+        </p>
+      </div>
+      <div>
+        <h3 class="subsection-title">How this demo was built</h3>
+        <ul class="plain-list plain-list--tight fs-steps">
+          <li><strong>Data.</strong> Tc-99m MDP bone SPECT slices simulated from real CT anatomy: soft-tissue, bone (6&ndash;14&times; soft tissue)
+            and hot lesions in bone, averaged onto a 4.4&nbsp;mm grid and blurred to 7&ndash;10.6&nbsp;mm resolution. The paper used XCAT phantoms
+            with a full SPECT simulation; this is a simplified image-domain version.</li>
+          <li><strong>Region.</strong> As in SPECT/CT practice, clustering runs inside the body contour from CT, with three classes:
+            soft tissue, normal bone, lesion.</li>
+          <li><strong>Network.</strong> A 0.48M-parameter U-Net conditioned on (&beta;, &alpha;) with FiLM layers, trained for 20,000 iterations on
+            5,016 simulated slices from 420 patients at random count levels. Loss: RFCM(&beta;) + &alpha;&middot;supervised FCM, with clusters
+            ordered by mean intensity.</li>
+          <li><strong>Browser.</strong> Exported to ONNX (fp16 weights, about 1&nbsp;MB) and run with ONNX Runtime Web. The classical RFCM baseline is
+            60 iterations of the standard update, written in JavaScript.</li>
+        </ul>
+        <ul class="plain-list plain-list--tight">
+          <li>Paper: <a href="https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.14903">Learning fuzzy clustering for SPECT/CT segmentation via convolutional neural networks</a>, Medical Physics, 2021 (<a href="https://arxiv.org/abs/2104.08623">arXiv</a>)</li>
+          <li><a href="https://github.com/junyuchen245/Semi-supervised_FCM_Loss_for_Segmentation"><i class="fab fa-github" aria-hidden="true"></i> Loss functions in PyTorch and TensorFlow</a> &middot; <a href="https://junyuchen.me/FCM_loss_for_MedImgSeg/">project page</a></li>
+        </ul>
+        <p class="muted pg-fineprint">
+          CT anatomy: <a href="https://doi.org/10.7937/gkr0-xv29">FDG-PET-CT-Lesions</a> (Gatidis &amp; Kuestner, TCIA 2022, CC BY 4.0), torso slices of
+          held-out test patients only. Images on this page are simulations, not patient SPECT. Nothing leaves your device.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {% include demo-nav.html part="bottom" current="fuzzy-segmentation" %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+<script src="{{ base_path }}/assets/js/demos/common.js"></script>
+<script src="{{ base_path }}/assets/js/demos/fuzzy-segmentation.js"></script>
