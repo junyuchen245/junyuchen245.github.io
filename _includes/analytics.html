@@ -1,21 +1,11 @@
-{% if site.analytics.provider and page.analytics != false %}
-
-{% case site.analytics.provider %}
-{% when "google" %}
-  {% include /analytics-providers/google.html %}
-{% when "google-universal" %}
-  {% include /analytics-providers/google-universal.html %}
-{% when "custom" %}
-  {% include /analytics-providers/custom.html %}
-{% endcase %}
-
-{% endif %}
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-125154140-2"></script>
+{% comment %} Google Analytics 4, loaded once from head.html. Disabled when site.analytics.ga4_id is empty
+   (e.g. in _config.dev.yml) or for pages with `analytics: false`. {% endcomment %}
+{% if site.analytics.ga4_id and page.analytics != false %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4_id }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  gtag('config', 'UA-125154140-2');
+  gtag('config', '{{ site.analytics.ga4_id }}');
 </script>
+{% endif %}

@@ -11,8 +11,8 @@ Most content lives in small data files, so routine updates do not require touchi
 | What | Where | Notes |
 |---|---|---|
 | News / updates | `_data/news.yml` | Add an entry at the top (`date`, Markdown `text`). The home page shows the first 8 and collapses the rest. |
-| Publications | `_data/publications.yml` | Add at the top. Set `selected: true` to feature it on the home page. Put a thumbnail in `images/pubs/` (JPEG, about 1000 px wide). |
-| Talks / posters | `_data/talks.yml` | Add at the top. Poster/slide PDFs go in `files/`. |
+| Publications | `_data/publications.yml` | Add in year order (the page groups by year in file order). Set `selected: true` to feature it on the home page. Put a thumbnail in `images/pubs/` (JPEG, about 1000 px wide; optional `_full` version for the lightbox). Paste the entry's BibTeX into `bibtex:` to get the copy button. |
+| Talks / posters | `_data/talks.yml` | Add at the top. Poster/slide PDFs go in `files/`. A YouTube `video` link shows a thumbnail tile; save the thumbnail as `images/talks/<video id>.jpg` (640×360). |
 | Software / project pages | `_data/projects.yml` | Cards on the home page. |
 | Bio, education, honors | `_pages/about.html` | Home page. |
 | CV | `_pages/cv.html` and `files/Junyu_CV_*.pdf` | Update the PDF link in `_pages/about.html`, `_pages/cv.html`, and `author.cv` in `_config.yml` when the CV is renamed. |
@@ -20,7 +20,15 @@ Most content lives in small data files, so routine updates do not require touchi
 | Navigation | `_data/navigation.yml` | Masthead links. |
 | Profile photo and links | `_config.yml` (`author:`) | Avatar file is `images/junyu_chen.jpg`. |
 
-Blog posts are Markdown files in `_posts/`.
+Pages that use LaTeX need `mathjax: true` in their front matter; MathJax is not loaded otherwise.
+
+## Search and social previews
+
+- `_includes/seo.html` emits Open Graph / Twitter card tags and schema.org `Person` structured data
+  (job title, affiliation, ORCID, Scholar, GitHub, ...). Update it when the title or affiliation changes.
+- The default link-preview image is `images/social-card.png` (1200×630, set by `og_image` in `_config.yml`);
+  a page can override it with `header.image`.
+- Analytics: one Google Analytics 4 tag (`analytics.ga4_id` in `_config.yml`; blank in `_config.dev.yml`).
 
 ## Interactive demos
 
@@ -48,8 +56,16 @@ Each `assets/demos/<id>/` holds `models/` (ONNX + JSON metadata the page reads),
 ## Styling
 
 Theme colours and typography are in `_sass/_variables.scss`; all site-specific components
-(publication cards, badges, timelines, news list, buttons) are in `_sass/_custom.scss`.
-Small interactive behaviours (news "show all", publication filter) are in `assets/js/site.js`.
+(publication cards, badges, timelines, news list, buttons, demos) are in `_sass/_custom.scss`.
+Small interactive behaviours (theme toggle, news "show all", publication filter, BibTeX copy) are in
+`assets/js/site.js`; the animated grid behind the home-page title is `assets/js/hero.js`.
+
+Dark mode: the top of `_sass/_custom.scss` defines the palette as CSS custom properties, with a dark set under
+`html[data-theme="dark"]`. An inline script in `_includes/head/custom.html` picks the visitor's saved choice or
+their system setting before the page paints, and the masthead button toggles it. Use the palette variables
+(`$ink`, `$muted`, `$line`, `$surface`, `$accent`, `var(--card)`, `var(--accent-fill)` for filled buttons) in new
+styles and they follow the theme automatically; hard-coded colours need a matching rule in the
+"Dark theme" blocks at the end of the file.
 
 ## Building locally
 

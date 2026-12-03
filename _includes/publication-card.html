@@ -4,6 +4,7 @@
 {% endcomment %}
 {% assign pub = include.pub %}
 {% assign authors_html = pub.authors | escape | replace: "Junyu Chen", "<strong>Junyu Chen</strong>" %}
+{% assign bib_id = pub.title | slugify | truncate: 48, "" %}
 <article class="pub{% if include.compact %} pub--compact{% endif %}" data-type="{{ pub.type | default: 'journal' }}">
   {% if pub.image %}
   <a class="pub__thumb" href="{{ base_path }}/images/{{ pub.image_full | default: pub.image }}" title="{{ pub.title | escape }}">
@@ -27,8 +28,15 @@
       {% if pub.links.supp %}<a class="chip-link" href="{{ pub.links.supp }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Supplement</a>{% endif %}
       {% if pub.links.code %}<a class="chip-link" href="{{ pub.links.code }}"><i class="fab fa-github" aria-hidden="true"></i> Code</a>{% endif %}
       {% if pub.links.project %}<a class="chip-link" href="{{ pub.links.project }}"><i class="fas fa-globe" aria-hidden="true"></i> Project page</a>{% endif %}
+      {% if pub.bibtex %}<button type="button" class="chip-link pub__bib-toggle" aria-expanded="false" aria-controls="bib-{{ bib_id }}{% if include.compact %}-c{% endif %}"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>{% endif %}
       {% if pub.code_note %}<span class="pub__code-note">{{ pub.code_note }}</span>{% endif %}
     </div>
+    {% if pub.bibtex %}
+    <div class="pub__bib" id="bib-{{ bib_id }}{% if include.compact %}-c{% endif %}" hidden>
+      <pre><code>{{ pub.bibtex | escape }}</code></pre>
+      <button type="button" class="pub__bib-copy" aria-label="Copy BibTeX to clipboard"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy</span></button>
+    </div>
+    {% endif %}
     {% if pub.abstract and include.compact != true %}
     <details class="pub__abstract">
       <summary>Abstract</summary>

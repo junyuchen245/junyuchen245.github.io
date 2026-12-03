@@ -10,6 +10,7 @@ redirect_from:
 {% include base_path %}
 
 <header class="home__header">
+  <canvas class="home__hero-canvas" aria-hidden="true"></canvas>
   <h1 class="home__title">Junyu Chen, Ph.D.</h1>
   <p class="home__subtitle">Assistant Professor, Russell H. Morgan Department of Radiology and Radiological Science<br>Johns Hopkins University School of Medicine</p>
   <div class="home__actions">
@@ -28,7 +29,7 @@ redirect_from:
     with a focus on image registration, segmentation, and denoising across nuclear medicine (PET and SPECT), CT, and MRI.
   </p>
   <p>
-    I work closely with Dr. <a href="https://www.hopkinsmedicine.org/profiles/details/yong-du">Yong Du</a> in the
+    I work closely with Dr. <a href="https://www.hopkinsmedicine.org/profiles/results/directory/profile/4733629/yong-du">Yong Du</a> in the
     <a href="https://qib.jhmi.edu/">Quantitative Imaging Biomarker (QIB) Lab</a>, and with Drs.
     <a href="https://scholar.google.com/citations?user=8kZ64yEAAAAJ&amp;hl=en">Aaron Carass</a> and
     <a href="https://engineering.jhu.edu/faculty/jerry-prince/">Jerry Prince</a> in the
@@ -41,7 +42,7 @@ redirect_from:
     <a href="https://miccai.org/index.php/special-interest-groups/bir/">Special Interest Group in Biomedical Image Registration (SIG-BIR)</a>
     and co-organized the <a href="https://learn2reg.grand-challenge.org/">Learn2Reg</a> 2024 and 2025 image registration challenges.
     Within the <a href="https://snmmi.org/">Society of Nuclear Medicine and Molecular Imaging (SNMMI)</a>, I serve as a non-voting member
-    of the Board of Directors of the <a href="https://snmmi.org/Web/About/About-SNMMI/Councils/Physics--Instrumentation-and-Data-Sciences-Council/PIDSC-Board-of-Directors.aspx">Physics, Instrumentation &amp; Data Sciences Council (PIDSC)</a>
+    of the Board of Directors of the <a href="https://snmmi.org/Web/Web/About/About-SNMMI/Advisory-Committees/Physics-Instrumentation-Data-Sciences-Advisory-Committee/Board-of-Directors.aspx">Physics, Instrumentation &amp; Data Sciences Council (PIDSC)</a>
     for a two-year term that began in July 2025.
   </p>
   <p>
@@ -56,7 +57,7 @@ redirect_from:
   <div class="demo-banner__icon"><i class="fas fa-sliders-h" aria-hidden="true"></i></div>
   <div class="demo-banner__body">
     <strong>Try my methods in your browser</strong>
-    <span>Interactive demos of my papers, running live on your device: spatially varying regularization for image registration (<em>Medical Image Analysis</em>, 2025, built with my <em>MIR</em> toolkit) and fuzzy-clustering segmentation for SPECT/CT (<em>Medical Physics</em>, 2021).</span>
+    <span>Four interactive demos of my papers and my <em>MIR</em> toolkit, running live on your device: spatially varying regularization for image registration (<em>Medical Image Analysis</em>, 2025), a registration model arena, a displacement-versus-diffeomorphism explorer, and fuzzy-clustering segmentation for SPECT/CT (<em>Medical Physics</em>, 2021).</span>
   </div>
   <span class="demo-banner__cta">Open <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
 </a>
@@ -71,6 +72,20 @@ redirect_from:
     <li>Deep learning &amp; machine learning</li>
     <li>Digital anthropomorphic phantoms</li>
   </ul>
+</section>
+
+<section class="home__section join" id="join" aria-labelledby="join-title">
+  <div class="join__icon"><i class="fas fa-user-graduate" aria-hidden="true"></i></div>
+  <div class="join__body">
+    <h2 class="join__title" id="join-title">Prospective students &amp; postdocs</h2>
+    <p>
+      I am glad to hear from motivated Ph.D. students, postdoctoral researchers, and Johns Hopkins undergraduate and
+      master's students who are interested in medical image registration, deep learning, and quantitative nuclear
+      medicine imaging. If you would like to work with me, please email me your CV, a few sentences about your research
+      interests, and links to your publications or code, if any.
+    </p>
+    <a class="btn btn--primary" href="mailto:{{ site.author.email }}?subject=Prospective%20student%2Fpostdoc%20inquiry"><i class="fas fa-envelope" aria-hidden="true"></i> Get in touch</a>
+  </div>
 </section>
 
 <section class="home__section">
@@ -147,3 +162,5 @@ redirect_from:
     <li><span class="plain-list__year">2019&ndash;2022</span> Fully funded graduate assistantship, Radiological Physics Division, Johns Hopkins Medical Institutions</li>
   </ul>
 </section>
+
+<script src="{{ base_path }}/assets/js/hero.js" defer></script>

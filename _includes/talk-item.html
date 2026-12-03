@@ -2,7 +2,8 @@
 {% assign talk = include.talk %}
 {% assign talk_type = talk.type | default: "Talk" %}
 {% assign type_class = talk_type | downcase | replace: " ", "-" %}
-<article class="talk">
+{% if talk.links.video contains "youtu" %}{% assign video_id = talk.links.video | split: "v=" | last | split: "/" | last | split: "?" | first %}{% else %}{% assign video_id = nil %}{% endif %}
+<article class="talk{% if video_id %} talk--video{% endif %}">
   <div class="talk__type">
     <span class="badge badge--{{ type_class }}">{{ talk_type }}</span>
     {% if talk.when %}<span class="talk__when">{{ talk.when }}</span>{% endif %}
@@ -22,4 +23,10 @@
     </div>
     {% endif %}
   </div>
+  {% if video_id %}
+  <a class="talk__video" href="{{ talk.links.video }}" aria-label="Watch the recording: {{ talk.title | escape }}">
+    <img src="{{ base_path }}/images/talks/{{ video_id }}.jpg" alt="" loading="lazy" width="640" height="360">
+    <span class="talk__play" aria-hidden="true"><i class="fas fa-play"></i></span>
+  </a>
+  {% endif %}
 </article>

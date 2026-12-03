@@ -3,7 +3,7 @@
 url: http://localhost:4000
 
 analytics:
-  provider: false
+  ga4_id: ""
 
 comments:
   disqus:

@@ -5,7 +5,8 @@
 #   note (optional highlight, e.g. "Editor's Choice"),
 #   links: paper / pdf / code / supp / project (any subset),
 #   image (thumbnail under /images/pubs/), image_full (original under /images/),
-#   abstract (folded text), selected (true -> shown on the home page).
+#   abstract (folded text), selected (true -> shown on the home page),
+#   bibtex (literal block; powers the "BibTeX" copy button).
 
 - title: "Beyond the LUMIR challenge: The pathway to foundational registration models"
   authors: "Junyu Chen, Shuwen Wei, Joel Honkamaa, Pekka Marttinen, Hang Zhang, Min Liu, Yichao Zhou, Zuopeng Tan, Zhuoyuan Wang, Yi Wang, Hongchao Zhou, Shunbo Hu, Yi Zhang, Qian Tao, Lukas Förner, Thomas Wendler, Bailiang Jian, Benedikt Wiestler, Tim Hable, Jin Kim, Dan Ruan, Frederic Madesta, Thilo Sentker, Wiebke Heyer, Lianrui Zuo, Yuwei Dai, Jing Wu, Jerry L. Prince, Harrison Bai, Yong Du, Yihao Liu, Alessa Hering, Reuben Dorent, Lasse Hansen, Mattias P. Heinrich, Aaron Carass"
@@ -34,6 +35,86 @@
     outperformed several leading optimization-based methods and remained robust to most domain shifts. These
     findings highlight the growing maturity of deep learning in neuroimaging registration and its potential to
     serve as a foundation model for general-purpose medical image registration.
+  bibtex: |-
+    @article{chen2026beyond,
+      title     = {Beyond the {LUMIR} challenge: {The} pathway to foundational registration models},
+      author    = {Chen, Junyu and Wei, Shuwen and Honkamaa, Joel and Marttinen, Pekka and Zhang, Hang and Liu, Min and Zhou, Yichao and Tan, Zuopeng and Wang, Zhuoyuan and Wang, Yi and Zhou, Hongchao and Hu, Shunbo and Zhang, Yi and Tao, Qian and F{\"o}rner, Lukas and Wendler, Thomas and Jian, Bailiang and Wiestler, Benedikt and Hable, Tim and Kim, Jin and Ruan, Dan and Madesta, Frederic and Sentker, Thilo and Heyer, Wiebke and Zuo, Lianrui and Dai, Yuwei and Wu, Jing and Prince, Jerry L. and Bai, Harrison and Du, Yong and Liu, Yihao and Hering, Alessa and Dorent, Reuben and Hansen, Lasse and Heinrich, Mattias P. and Carass, Aaron},
+      journal   = {Medical Image Analysis},
+      volume    = {113},
+      pages     = {104175},
+      year      = {2026},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.media.2026.104175}
+    }
+
+- title: "DSHARP: Deep incompressible motion estimation with sinusoidal-transformed harmonic phase for tagged MRI"
+  authors: "Zhangxing Bian, Shuwen Wei, Junyu Chen, Yihao Liu, Fangxu Xing, Jonghye Woo, Jiachen Zhuo, Aaron Carass, Jerry L. Prince"
+  venue: "IEEE Transactions on Medical Imaging"
+  venue_short: "IEEE TMI"
+  year: 2026
+  type: journal
+  links:
+    paper: "https://ieeexplore.ieee.org/document/11520956"
+  abstract: >-
+    Tagged magnetic resonance imaging (tMRI) is a valuable tool for visualizing and quantifying tissue
+    deformation in vivo. Its use is often hampered, however, by tag fading, long computation times, and the
+    challenge of ensuring diffeomorphic, incompressible motion fields. In this paper, we describe a novel
+    integration of the harmonic phase (HARP) approach to tMRI analysis with an unsupervised deep learning-
+    based registration framework to estimate 2D and 3D motion fields that are diffeomorphic and nearly
+    incompressible. The resulting method, called deep sinusoidally transformed HARP, or DSHARP, enables end-
+    to-end network training by implementing a transformation of the harmonic phase to remove phase-wrapping
+    discontinuities. It produces diffeomorphic motion by estimating a stationary velocity field from which
+    motion is computed using the scaling and squaring technique. Finally, it encourages incompressibility
+    using a novel Jacobian determinant loss term during network training. We evaluated DSHARP on 2D and 3D
+    phantom data with simulated incompressible motions, real 3D human tongue data acquired during speech from
+    both healthy and glossectomy subjects, and cardiac tagged MRI from the public STACOM 2011 benchmark. Our
+    approach outperforms HARP, SinMod, SyN, PVIRA, VoxelMorph, and DeepTag in tracking accuracy, computation
+    speed, and preservation of incompressibility.
+  bibtex: |-
+    @article{bian2026dsharp,
+      title     = {{DSHARP}: {Deep} incompressible motion estimation with sinusoidal-transformed harmonic phase for tagged {MRI}},
+      author    = {Bian, Zhangxing and Wei, Shuwen and Chen, Junyu and Liu, Yihao and Xing, Fangxu and Woo, Jonghye and Zhuo, Jiachen and Carass, Aaron and Prince, Jerry L.},
+      journal   = {IEEE Transactions on Medical Imaging},
+      volume    = {45},
+      number    = {7},
+      pages     = {4174--4187},
+      year      = {2026},
+      publisher = {IEEE},
+      doi       = {10.1109/tmi.2026.3693998}
+    }
+
+- title: "Solving a nonlinear blind inverse problem for tagged MRI with physics and deep generative priors"
+  authors: "Zhangxing Bian, Shuwen Wei, Samuel W. Remedios, Junyu Chen, Aaron Carass, Blake Dewey, Jerry L. Prince"
+  venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  venue_short: "CVPR"
+  year: 2026
+  type: conference
+  links:
+    paper: "https://openaccess.thecvf.com/content/CVPR2026/html/Bian_Solving_a_Nonlinear_Blind_Inverse_Problem_for_Tagged_MRI_with_CVPR_2026_paper.html"
+    pdf: "https://arxiv.org/abs/2603.00882"
+  image: "pubs/TaggedMRI_Blind.jpg"
+  image_full: "pubs/TaggedMRI_Blind_full.jpg"
+  abstract: >-
+    Tagged MRI enables tracking internal tissue motion non-invasively. It encodes motion by modulating anatomy
+    with periodic tags, which deforms along with tissue. However, the entanglement between anatomy, tags and
+    motion poses significant challenges on post processing. Existence of tags and imaging blur hinders
+    downstream tasks such as segmenting anatomy. Tag fading, due to T1-relaxation, disrupts brightness
+    constancy assumption for motion tracking. For decades, these challenges are handled in isolation and sub-
+    optimally. In contrast, we introduce a blind and nonlinear inverse framework for tagged MRI that, for the
+    first time, unifies these tasks: anatomical image recovery, high-resolution cine image synthesis, and
+    motion estimation. At its core, the synergy of MR physics and generative priors enables us to blindly
+    estimate the unknown forward imaging models, high-resolution underlying anatomy, while simultaneously
+    tracking 3D diffeomorphic Lagrangian motion over time. Experiments on tagged brain MRI demonstrate that
+    our approach yields high-resolution anatomy images, cine images, and more accurate motion than specialized
+    methods.
+  bibtex: |-
+    @inproceedings{bian2026solving,
+      title     = {Solving a nonlinear blind inverse problem for tagged {MRI} with physics and deep generative priors},
+      author    = {Bian, Zhangxing and Wei, Shuwen and Remedios, Samuel W. and Chen, Junyu and Carass, Aaron and Dewey, Blake and Prince, Jerry L.},
+      booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+      pages     = {41730--41740},
+      year      = {2026}
+    }
 
 - title: "Unsupervised learning of spatially varying regularization for diffeomorphic image registration"
   authors: "Junyu Chen, Shuwen Wei, Yihao Liu, Zhangxing Bian, Yufan He, Aaron Carass, Harrison Bai, Yong Du"
@@ -63,6 +144,17 @@
     evaluations on publicly available datasets demonstrate that the proposed method significantly improves
     registration performance and enhances the interpretability of deep learning-based registration, all while
     maintaining smooth deformations.
+  bibtex: |-
+    @article{chen2026unsupervised,
+      title     = {Unsupervised learning of spatially varying regularization for diffeomorphic image registration},
+      author    = {Chen, Junyu and Wei, Shuwen and Liu, Yihao and Bian, Zhangxing and He, Yufan and Carass, Aaron and Bai, Harrison and Du, Yong},
+      journal   = {Medical Image Analysis},
+      volume    = {108},
+      pages     = {103887},
+      year      = {2026},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.media.2025.103887}
+    }
 
 - title: "Deep learning-derived arterial input function for dynamic brain PET"
   authors: "Junyu Chen, Zirui Jiang, Jennifer M. Coughlin, Martin G. Pomper, Yong Du"
@@ -90,6 +182,17 @@
     achieves accurate and robust AIF estimation. By leveraging deep learning's ability to capture complex
     temporal dynamics and incorporating prior knowledge of typical AIF shapes through basis functions, DLIF
     provides a rapid, accurate, and entirely non-invasive alternative to traditional AIF measurement methods.
+  bibtex: |-
+    @article{chen2025deep,
+      title     = {Deep learning-derived arterial input function for dynamic brain {PET}},
+      author    = {Chen, Junyu and Jiang, Zirui and Coughlin, Jennifer M. and Pomper, Martin G. and Du, Yong},
+      journal   = {NeuroImage},
+      volume    = {324},
+      pages     = {121609},
+      year      = {2025},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.neuroimage.2025.121609}
+    }
 
 - title: "A survey on deep learning in medical image registration: New technologies, uncertainty, evaluation metrics, and beyond"
   authors: "Junyu Chen*, Yihao Liu*, Shuwen Wei*, Zhangxing Bian, Shalini Subramanian, Aaron Carass, Jerry L. Prince, Yong Du"
@@ -120,6 +223,124 @@
     assessing the performance of deep learning models in registration tasks. Finally, we highlight the
     practical applications of these novel techniques in medical imaging and discuss the future prospects of
     deep learning-based image registration.
+  bibtex: |-
+    @article{chen2025survey,
+      title     = {A survey on deep learning in medical image registration: {New} technologies, uncertainty, evaluation metrics, and beyond},
+      author    = {Chen, Junyu and Liu, Yihao and Wei, Shuwen and Bian, Zhangxing and Subramanian, Shalini and Carass, Aaron and Prince, Jerry L. and Du, Yong},
+      journal   = {Medical Image Analysis},
+      volume    = {100},
+      pages     = {103385},
+      year      = {2025},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.media.2024.103385}
+    }
+
+- title: "Optical coherence tomography harmonization with anatomy-guided latent metric Schrödinger bridges"
+  authors: "Shuwen Wei, Samuel W. Remedios, Blake Dewey, Zhangxing Bian, Shimeng Wang, Junyu Chen, Bruno Jedynak, Shiv Saidha, Peter A. Calabresi, Aaron Carass, Jerry L. Prince"
+  venue: "Advances in Neural Information Processing Systems (NeurIPS)"
+  venue_short: "NeurIPS"
+  year: 2025
+  type: conference
+  links:
+    paper: "https://papers.nips.cc/paper_files/paper/2025/hash/08b60b4af0b8163b18553b15f5ce25d2-Abstract-Conference.html"
+    pdf: "https://proceedings.neurips.cc/paper_files/paper/2025/file/08b60b4af0b8163b18553b15f5ce25d2-Paper-Conference.pdf"
+    code: "https://github.com/Shuwen-Wei/lmsb"
+  image: "pubs/LMSB.jpg"
+  image_full: "pubs/LMSB_full.jpg"
+  abstract: >-
+    Medical image harmonization aims to reduce the differences in appearance caused by scanner hardware
+    variations to allow for consistent and reliable comparisons across devices. Harmonization based on paired
+    images from different devices has limited applicability in real-world clinical settings. On the other
+    hand, unpaired harmonization typically does not guarantee anatomy consistency, which is problematic
+    because anatomical information preservation is paramount. The Schrödinger bridge framework has achieved
+    state-of-the-art style transfer performance with natural images by matching distributions of unpaired
+    images, but this approach can also introduce anatomy changes when applied to medical images. We show that
+    such changes occur because the Schrödinger bridge uses the square of the Euclidean distance between images
+    as the transport cost in an entropy-regularized optimal transport problem. Such a transport cost is not
+    appropriate for measuring anatomical distances, as medical images with the same anatomy need not have a
+    small Euclidean distance between them. In this paper, we propose a latent metric Schrödinger bridge (LMSB)
+    framework to improve the anatomical consistency for the harmonization of medical images. We develop an
+    invertible network that maps medical images into a latent Euclidean metric space where the distances among
+    images with the same anatomy are minimized using the pullback latent metric. Within this latent space, we
+    train a Schrödinger bridge to match distributions. We show that the proposed LMSB is superior to the
+    direct application of a Schrödinger bridge to harmonize optical coherence tomography (OCT) images.
+  bibtex: |-
+    @inproceedings{wei2025optical,
+      title     = {Optical coherence tomography harmonization with anatomy-guided latent metric {Schr{\"o}dinger} bridges},
+      author    = {Wei, Shuwen and Remedios, Samuel W. and Dewey, Blake and Bian, Zhangxing and Wang, Shimeng and Chen, Junyu and Jedynak, Bruno and Saidha, Shiv and Calabresi, Peter A. and Carass, Aaron and Prince, Jerry L.},
+      booktitle = {Advances in Neural Information Processing Systems},
+      volume    = {38},
+      pages     = {5716--5744},
+      year      = {2025},
+      publisher = {Curran Associates, Inc.},
+      doi       = {10.52202/085713-0202}
+    }
+
+- title: "Pretraining deformable image registration networks with random images"
+  authors: "Junyu Chen, Shuwen Wei, Yihao Liu, Aaron Carass, Yong Du"
+  venue: "Medical Imaging with Deep Learning (MIDL)"
+  venue_short: "MIDL"
+  year: 2025
+  type: conference
+  links:
+    paper: "https://openreview.net/forum?id=NJANlZzxfi"
+    pdf: "https://arxiv.org/abs/2505.24167"
+    code: "https://github.com/junyuchen245/Pretraining_Image_Registration_DNNs"
+  image: "pubs/PretrainRandom.jpg"
+  image_full: "pubs/PretrainRandom_full.jpg"
+  abstract: >-
+    Recent advances in deep learning-based medical image registration have shown that training deep neural
+    networks (DNNs) does not necessarily require medical images. Previous work showed that DNNs trained on
+    randomly generated images with carefully designed noise and contrast properties can still generalize well
+    to unseen medical data. Building on this insight, we propose using registration between random images as a
+    proxy task for pretraining a foundation model for image registration. Empirical results show that our
+    pretraining strategy improves registration accuracy, reduces the amount of domain-specific data needed to
+    achieve competitive performance, and accelerates convergence during downstream training, thereby enhancing
+    computational efficiency.
+  bibtex: |-
+    @inproceedings{chen2025pretraining,
+      title     = {Pretraining deformable image registration networks with random images},
+      author    = {Chen, Junyu and Wei, Shuwen and Liu, Yihao and Carass, Aaron and Du, Yong},
+      booktitle = {Medical Imaging with Deep Learning (MIDL)},
+      year      = {2025},
+      url       = {https://openreview.net/forum?id=NJANlZzxfi}
+    }
+
+- title: "Correlation ratio for unsupervised learning of multi-modal deformable registration"
+  authors: "Xiaojian Chen, Yihao Liu, Shuwen Wei, Aaron Carass, Yong Du, Junyu Chen"
+  venue: "SPIE Medical Imaging: Image Processing"
+  venue_short: "SPIE MI"
+  year: 2025
+  type: conference
+  links:
+    paper: "https://doi.org/10.1117/12.3047699"
+    pdf: "https://arxiv.org/abs/2504.12265"
+    code: "https://github.com/junyuchen245/Correlation_Ratio"
+  image: "pubs/CorrRatio.jpg"
+  image_full: "pubs/CorrRatio_full.jpg"
+  abstract: >-
+    In recent years, unsupervised learning for deformable image registration has been a major research focus.
+    This approach involves training a registration network using pairs of moving and fixed images, along with
+    a loss function that combines an image similarity measure and deformation regularization. For multi-modal
+    image registration tasks, the correlation ratio has been a widely-used image similarity measure
+    historically, yet it has been underexplored in current deep learning methods. Here, we propose a
+    differentiable correlation ratio to use as a loss function for learning-based multi-modal deformable image
+    registration. This approach extends the traditionally non-differentiable implementation of the correlation
+    ratio by using the Parzen windowing approximation, enabling backpropagation with deep neural networks. We
+    validated the proposed correlation ratio on a multi-modal neuroimaging dataset. In addition, we
+    established a Bayesian training framework to study how the trade-off between the deformation regularizer
+    and similarity measures, including mutual information and our proposed correlation ratio, affects the
+    registration performance.
+  bibtex: |-
+    @inproceedings{chen2025correlation,
+      title     = {Correlation ratio for unsupervised learning of multi-modal deformable registration},
+      author    = {Chen, Xiaojian and Liu, Yihao and Wei, Shuwen and Carass, Aaron and Du, Yong and Chen, Junyu},
+      booktitle = {Medical Imaging 2025: Image Processing},
+      volume    = {13406},
+      year      = {2025},
+      publisher = {SPIE},
+      doi       = {10.1117/12.3047699}
+    }
 
 - title: "Vector field attention for deformable image registration"
   authors: "Yihao Liu, Junyu Chen, Lianrui Zuo, Aaron Carass, Jerry L. Prince"
@@ -148,6 +369,18 @@
     and for unsupervised and semi-supervised registration using public datasets, and we also evaluated it on
     the Learn2Reg challenge. Experimental results demonstrate the superior performance of VFA compared to
     existing methods.
+  bibtex: |-
+    @article{liu2024vector,
+      title     = {Vector field attention for deformable image registration},
+      author    = {Liu, Yihao and Chen, Junyu and Zuo, Lianrui and Carass, Aaron and Prince, Jerry L.},
+      journal   = {Journal of Medical Imaging},
+      volume    = {11},
+      number    = {6},
+      pages     = {064001},
+      year      = {2024},
+      publisher = {SPIE},
+      doi       = {10.1117/1.jmi.11.6.064001}
+    }
 
 - title: "On finite difference Jacobian computation in deformable image registration"
   authors: "Yihao Liu, Junyu Chen, Shuwen Wei, Aaron Carass, Jerry L. Prince"
@@ -175,6 +408,128 @@
     finite differences approximations of |J|'s are required to be positive. Our proposed digital diffeomorphism
     criteria solves several errors inherent in the central difference approximation of |J| and accurately
     detects non-diffeomorphic digital transformations.
+  bibtex: |-
+    @article{liu2024finite,
+      title     = {On finite difference {Jacobian} computation in deformable image registration},
+      author    = {Liu, Yihao and Chen, Junyu and Wei, Shuwen and Carass, Aaron and Prince, Jerry L.},
+      journal   = {International Journal of Computer Vision},
+      volume    = {132},
+      number    = {9},
+      pages     = {3678--3688},
+      year      = {2024},
+      publisher = {Springer},
+      doi       = {10.1007/s11263-024-02047-1}
+    }
+
+- title: "Spach Transformer: Spatial and channel-wise Transformer based on local and global self-attentions for PET image denoising"
+  authors: "Se-In Jang, Tinsu Pan, Ye Li, Pedram Heidari, Junyu Chen, Quanzheng Li, Kuang Gong"
+  venue: "IEEE Transactions on Medical Imaging"
+  venue_short: "IEEE TMI"
+  year: 2024
+  type: journal
+  links:
+    paper: "https://ieeexplore.ieee.org/document/10327759"
+    pdf: "https://arxiv.org/abs/2209.03300"
+  image: "pubs/Spach.jpg"
+  abstract: >-
+    Position emission tomography (PET) is widely used in clinics and research due to its quantitative merits
+    and high sensitivity, but suffers from low signal-to-noise ratio (SNR). Recently convolutional neural
+    networks (CNNs) have been widely used to improve PET image quality. Though successful and efficient in
+    local feature extraction, CNN cannot capture long-range dependencies well due to its limited receptive
+    field. Global multi-head self-attention (MSA) is a popular approach to capture long-range information.
+    However, the calculation of global MSA for 3D images has high computational costs. In this work, we
+    proposed an efficient spatial and channel-wise encoder-decoder transformer, Spach Transformer, that can
+    leverage spatial and channel information based on local and global MSAs. Experiments based on datasets of
+    different PET tracers, i.e., 18F-FDG, 18F-ACBC, 18F-DCFPyL, and 68Ga-DOTATATE, were conducted to evaluate
+    the proposed framework. Quantitative results show that the proposed Spach Transformer framework
+    outperforms state-of-the-art deep learning architectures.
+  bibtex: |-
+    @article{jang2024spach,
+      title     = {Spach {Transformer}: {Spatial} and channel-wise {Transformer} based on local and global self-attentions for {PET} image denoising},
+      author    = {Jang, Se-In and Pan, Tinsu and Li, Ye and Heidari, Pedram and Chen, Junyu and Li, Quanzheng and Gong, Kuang},
+      journal   = {IEEE Transactions on Medical Imaging},
+      volume    = {43},
+      number    = {6},
+      pages     = {2036--2049},
+      year      = {2024},
+      publisher = {IEEE},
+      doi       = {10.1109/tmi.2023.3336237}
+    }
+
+- title: "Unsupervised learning of multi-modal affine registration for PET/CT"
+  authors: "Junyu Chen, Yihao Liu, Shuwen Wei, Aaron Carass, Yong Du"
+  venue: "IEEE Nuclear Science Symposium, Medical Imaging Conference and Room Temperature Semiconductor Detector Conference (NSS MIC RTSD)"
+  venue_short: "IEEE NSS/MIC"
+  year: 2024
+  type: conference
+  links:
+    paper: "https://ieeexplore.ieee.org/document/10655957"
+    pdf: "https://arxiv.org/abs/2409.13863"
+    code: "https://github.com/junyuchen245/Correlation_Ratio"
+  image: "pubs/PETCT_Affine.jpg"
+  image_full: "pubs/PETCT_Affine_full.jpg"
+  abstract: >-
+    Affine registration plays a crucial role in PET/CT imaging, where aligning PET with CT images is
+    challenging due to their respective functional and anatomical representations. Despite the significant
+    promise shown by recent deep learning (DL)-based methods in various medical imaging applications, their
+    application to multi-modal PET/CT affine registration remains relatively unexplored. This study
+    investigates a DL-based approach for PET/CT affine registration. We introduce a novel method using Parzen
+    windowing to approximate the correlation ratio, which acts as the image similarity measure for training
+    DNNs in multi-modal registration. Additionally, we propose a multi-scale, instance-specific optimization
+    scheme that iteratively refines the DNN-generated affine parameters across multiple image resolutions. Our
+    method was evaluated against the widely used mutual information metric and a popular optimization-based
+    technique from the ANTs package, using a large public FDG-PET/CT dataset with synthetic affine
+    transformations. Our approach achieved a mean Dice Similarity Coefficient (DSC) of 0.870, outperforming
+    the compared methods and demonstrating its effectiveness in multi-modal PET/CT image registration.
+  bibtex: |-
+    @inproceedings{chen2024unsupervised,
+      title     = {Unsupervised learning of multi-modal affine registration for {PET/CT}},
+      author    = {Chen, Junyu and Liu, Yihao and Wei, Shuwen and Carass, Aaron and Du, Yong},
+      booktitle = {2024 IEEE Nuclear Science Symposium (NSS), Medical Imaging Conference (MIC) and Room Temperature Semiconductor Detector Conference (RTSD)},
+      pages     = {1--2},
+      year      = {2024},
+      publisher = {IEEE},
+      doi       = {10.1109/nss/mic/rtsd57108.2024.10655957}
+    }
+
+- title: "From registration uncertainty to segmentation uncertainty"
+  authors: "Junyu Chen, Yihao Liu, Shuwen Wei, Zhangxing Bian, Aaron Carass, Yong Du"
+  venue: "IEEE International Symposium on Biomedical Imaging (ISBI)"
+  venue_short: "ISBI"
+  year: 2024
+  type: conference
+  links:
+    paper: "https://ieeexplore.ieee.org/document/10635251"
+    pdf: "https://arxiv.org/abs/2403.05111"
+    code: "https://github.com/junyuchen245/Registration_Uncertainty"
+  image: "pubs/RegSegUncertainty.jpg"
+  image_full: "pubs/RegSegUncertainty_full.jpg"
+  abstract: >-
+    Understanding the uncertainty inherent in deep learning-based image registration models has been an
+    ongoing area of research. Existing methods have been developed to quantify both transformation and
+    appearance uncertainties related to the registration process, elucidating areas where the model may
+    exhibit ambiguity regarding the generated deformation. However, our study reveals that neither uncertainty
+    effectively estimates the potential errors when the registration model is used for label propagation.
+    Here, we propose a novel framework to concurrently estimate both the epistemic and aleatoric segmentation
+    uncertainties for image registration. To this end, we implement a compact deep neural network (DNN)
+    designed to transform the appearance discrepancy in the warping into aleatoric segmentation uncertainty by
+    minimizing a negative log-likelihood loss function. Furthermore, we present epistemic segmentation
+    uncertainty within the label propagation process as the entropy of the propagated labels. By introducing
+    segmentation uncertainty along with existing methods for estimating registration uncertainty, we offer
+    vital insights into the potential uncertainties at different stages of image registration. We validated
+    our proposed framework using publicly available datasets, and the results prove that the segmentation
+    uncertainties estimated with the proposed method correlate well with errors in label propagation, all
+    while achieving superior registration performance.
+  bibtex: |-
+    @inproceedings{chen2024registration,
+      title     = {From registration uncertainty to segmentation uncertainty},
+      author    = {Chen, Junyu and Liu, Yihao and Wei, Shuwen and Bian, Zhangxing and Carass, Aaron and Du, Yong},
+      booktitle = {2024 IEEE International Symposium on Biomedical Imaging (ISBI)},
+      pages     = {1--5},
+      year      = {2024},
+      publisher = {IEEE},
+      doi       = {10.1109/isbi56570.2024.10635251}
+    }
 
 - title: "Transforming medical imaging with Transformers? A comparative review of key properties, current progresses, and future perspectives"
   authors: "Jun Li*, Junyu Chen*, Yucheng Tang*, Ce Wang, Bennett A. Landman, S. Kevin Zhou"
@@ -199,6 +554,52 @@
     offer a comprehensive review of the state-of-the-art Transformer-based approaches for medical imaging and
     exhibit current research progresses made in the areas of medical image segmentation, recognition,
     detection, registration, reconstruction, enhancement, etc.
+  bibtex: |-
+    @article{li2023transforming,
+      title     = {Transforming medical imaging with {Transformers}? {A} comparative review of key properties, current progresses, and future perspectives},
+      author    = {Li, Jun and Chen, Junyu and Tang, Yucheng and Wang, Ce and Landman, Bennett A. and Zhou, S. Kevin},
+      journal   = {Medical Image Analysis},
+      volume    = {85},
+      pages     = {102762},
+      year      = {2023},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.media.2023.102762}
+    }
+
+- title: "Deformable cross-attention transformer for medical image registration"
+  authors: "Junyu Chen, Yihao Liu, Yufan He, Yong Du"
+  venue: "International Workshop on Machine Learning in Medical Imaging (MLMI), MICCAI"
+  venue_short: "MLMI"
+  year: 2023
+  type: conference
+  links:
+    paper: "https://doi.org/10.1007/978-3-031-45673-2_12"
+    pdf: "https://arxiv.org/abs/2303.06179"
+    code: "https://github.com/junyuchen245/TransMorph_DCA"
+  image: "pubs/DCA.jpg"
+  image_full: "pubs/DCA_full.jpg"
+  abstract: >-
+    Transformers have recently shown promise for medical image applications, leading to an increasing interest
+    in developing such models for medical image registration. Recent advancements in designing registration
+    Transformers have focused on using cross-attention (CA) to enable a more precise understanding of spatial
+    correspondences between moving and fixed images. Here, we propose a novel CA mechanism that computes
+    windowed attention using deformable windows. In contrast to existing CA mechanisms that require intensive
+    computational complexity by either computing CA globally or locally with a fixed and expanded search
+    window, the proposed deformable CA can selectively sample a diverse set of features over a large search
+    window while maintaining low computational complexity. The proposed model was extensively evaluated on
+    multi-modal, mono-modal, and atlas-to-patient registration tasks, demonstrating promising performance
+    against state-of-the-art methods and indicating its effectiveness for medical image registration.
+  bibtex: |-
+    @inproceedings{chen2023deformable,
+      title     = {Deformable cross-attention transformer for medical image registration},
+      author    = {Chen, Junyu and Liu, Yihao and He, Yufan and Du, Yong},
+      booktitle = {Machine Learning in Medical Imaging},
+      series    = {Lecture Notes in Computer Science},
+      pages     = {115--125},
+      year      = {2023},
+      publisher = {Springer},
+      doi       = {10.1007/978-3-031-45673-2_12}
+    }
 
 - title: "Unsupervised learning of diffeomorphic image registration via TransMorph"
   authors: "Junyu Chen, Eric C. Frey, Yong Du"
@@ -222,6 +623,17 @@
     gain while preserving the spatial smoothness in the deformation. The proposed method outperforms the
     state-of-the-art registration methods on two widely used publicly available datasets, indicating its
     effectiveness for image registration.
+  bibtex: |-
+    @inproceedings{chen2022unsupervised,
+      title     = {Unsupervised learning of diffeomorphic image registration via {TransMorph}},
+      author    = {Chen, Junyu and Frey, Eric C. and Du, Yong},
+      booktitle = {Biomedical Image Registration},
+      series    = {Lecture Notes in Computer Science},
+      pages     = {96--102},
+      year      = {2022},
+      publisher = {Springer},
+      doi       = {10.1007/978-3-031-11203-4_11}
+    }
 
 - title: "TransMorph: Transformer for unsupervised medical image registration"
   authors: "Junyu Chen, Yong Du, Yufan He, William P. Segars, Ye Li, Eric C. Frey"
@@ -245,16 +657,27 @@
     We also introduce three variants of TransMorph, with two diffeomorphic variants ensuring the
     topology-preserving deformations and a Bayesian variant producing a well-calibrated registration
     uncertainty estimate.
+  bibtex: |-
+    @article{chen2022transmorph,
+      title     = {{TransMorph}: {Transformer} for unsupervised medical image registration},
+      author    = {Chen, Junyu and Du, Yong and He, Yufan and Segars, William P. and Li, Ye and Frey, Eric C.},
+      journal   = {Medical Image Analysis},
+      volume    = {82},
+      pages     = {102615},
+      year      = {2022},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.media.2022.102615}
+    }
 
 - title: "A noise-level-aware framework for PET image denoising"
   authors: "Ye Li, Jianan Cui, Junyu Chen, Guodong Zeng, Scott Wollenweber, Floris Jansen, Se-In Jang, Kyungsang Kim, Kuang Gong, Quanzheng Li"
-  venue: "arXiv preprint"
-  venue_short: "arXiv"
+  venue: "International Workshop on Machine Learning for Medical Image Reconstruction (MLMIR), MICCAI"
+  venue_short: "MLMIR"
   year: 2022
-  type: preprint
+  type: conference
   links:
-    paper: "https://arxiv.org/abs/2203.08034"
-    pdf: "https://arxiv.org/ftp/arxiv/papers/2203/2203.08034.pdf"
+    paper: "https://doi.org/10.1007/978-3-031-17247-2_8"
+    pdf: "https://arxiv.org/pdf/2203.08034"
   image: "pubs/NoiseLVLAware.jpg"
   image_full: "NoiseLVLAware.jpg"
   abstract: >-
@@ -270,6 +693,17 @@
     convolutional neural network (DCNN), the DCNN can outperform itself trained on image appearance only. To
     this end, we propose a noise-level-aware framework denoising framework that allows embedding of local noise
     level into a DCNN.
+  bibtex: |-
+    @inproceedings{li2022noise,
+      title     = {A noise-level-aware framework for {PET} image denoising},
+      author    = {Li, Ye and Cui, Jianan and Chen, Junyu and Zeng, Guodong and Wollenweber, Scott and Jansen, Floris and Jang, Se-In and Kim, Kyungsang and Gong, Kuang and Li, Quanzheng},
+      booktitle = {Machine Learning for Medical Image Reconstruction},
+      series    = {Lecture Notes in Computer Science},
+      pages     = {75--83},
+      year      = {2022},
+      publisher = {Springer},
+      doi       = {10.1007/978-3-031-17247-2_8}
+    }
 
 - title: "Targeted gradient descent: A novel method for convolutional neural networks fine-tuning and online-learning"
   authors: "Junyu Chen, Evren Asma, Chung Chan"
@@ -295,6 +729,17 @@
     new task without revisiting data from the previous task while preserving the knowledge acquired from
     previous training. To a further extent, the proposed method also enables online learning of
     patient-specific data to enhance the network's generalization capability in real-world applications.
+  bibtex: |-
+    @inproceedings{chen2021targeted,
+      title     = {Targeted gradient descent: {A} novel method for convolutional neural networks fine-tuning and online-learning},
+      author    = {Chen, Junyu and Asma, Evren and Chan, Chung},
+      booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2021},
+      series    = {Lecture Notes in Computer Science},
+      pages     = {25--35},
+      year      = {2021},
+      publisher = {Springer},
+      doi       = {10.1007/978-3-030-87199-4_3}
+    }
 
 - title: "Learning fuzzy clustering for SPECT/CT segmentation via convolutional neural networks"
   authors: "Junyu Chen, Ye Li, Licia P. Luna, Hyun Woo Chung, Steven P. Rowe, Yong Du, Lilja B. Solnes, Eric C. Frey"
@@ -318,6 +763,18 @@
     ground truth labels during training. The last loss function is a combination of the first and the second
     and includes a weighting parameter, which enables semi-supervised segmentation using deep learning neural
     network.
+  bibtex: |-
+    @article{chen2021learning,
+      title     = {Learning fuzzy clustering for {SPECT/CT} segmentation via convolutional neural networks},
+      author    = {Chen, Junyu and Li, Ye and Luna, Licia P. and Chung, Hyun Woo and Rowe, Steven P. and Du, Yong and Solnes, Lilja B. and Frey, Eric C.},
+      journal   = {Medical Physics},
+      volume    = {48},
+      number    = {7},
+      pages     = {3860--3877},
+      year      = {2021},
+      publisher = {Wiley},
+      doi       = {10.1002/mp.14903}
+    }
 
 - title: "ViT-V-Net: Vision Transformer for unsupervised volumetric medical image registration"
   authors: "Junyu Chen, Yufan He, Eric C. Frey, Ye Li, Yong Du"
@@ -335,6 +792,14 @@
     We present ViT-V-Net that bridges Vision Transformer and V-Net for volumetric medical image registration.
     The experimental results demonstrate that the proposed architecture achieves superior performance to
     several state-of-the-art registration methods.
+  bibtex: |-
+    @inproceedings{chen2021vitvnet,
+      title     = {{ViT-V-Net}: {Vision} {Transformer} for unsupervised volumetric medical image registration},
+      author    = {Chen, Junyu and He, Yufan and Frey, Eric C. and Li, Ye and Du, Yong},
+      booktitle = {Medical Imaging with Deep Learning (MIDL)},
+      year      = {2021},
+      url       = {https://openreview.net/forum?id=h3HC1EU7AEz}
+    }
 
 - title: "DeepAMO: A multi-slice, multi-view anthropomorphic model observer for visual detection tasks performed on volume images"
   authors: "Ye Li, Junyu Chen, Justin L. Brown, S. Ted Treves, Xinhua Cao, Frederic H. Fahey, George Sgouros, Wesley E. Bolch, Eric C. Frey"
@@ -359,6 +824,18 @@
     slicing orientations. Third, we propose a novel calibration method that 'learns' the underlying
     distribution of observer ratings from the human observer rating data (thus modeling inter- or intra-
     observer variability) using a Mixture Density Network.
+  bibtex: |-
+    @article{li2021deepamo,
+      title     = {{DeepAMO}: {A} multi-slice, multi-view anthropomorphic model observer for visual detection tasks performed on volume images},
+      author    = {Li, Ye and Chen, Junyu and Brown, Justin L. and Treves, S. Ted and Cao, Xinhua and Fahey, Frederic H. and Sgouros, George and Bolch, Wesley E. and Frey, Eric C.},
+      journal   = {Journal of Medical Imaging},
+      volume    = {8},
+      number    = {4},
+      pages     = {041204},
+      year      = {2021},
+      publisher = {SPIE},
+      doi       = {10.1117/1.jmi.8.4.041204}
+    }
 
 - title: "Generating anthropomorphic phantoms using fully unsupervised deformable image registration with convolutional neural networks"
   authors: "Junyu Chen, Ye Li, Yong Du, Eric C. Frey"
@@ -378,6 +855,18 @@
     reparametrization in each iteration. This means that the algorithm is fully unsupervised and thus no prior
     training is required. We generate phantom variations by warping an XCAT phantom to capture the anatomical
     variations within real human CT images.
+  bibtex: |-
+    @article{chen2020generating,
+      title     = {Generating anthropomorphic phantoms using fully unsupervised deformable image registration with convolutional neural networks},
+      author    = {Chen, Junyu and Li, Ye and Du, Yong and Frey, Eric C.},
+      journal   = {Medical Physics},
+      volume    = {47},
+      number    = {12},
+      pages     = {6366--6380},
+      year      = {2020},
+      publisher = {Wiley},
+      doi       = {10.1002/mp.14545}
+    }
 
 - title: "Medical image segmentation via unsupervised convolutional neural network"
   authors: "Junyu Chen, Eric C. Frey"
@@ -399,6 +888,14 @@
     the ConvNet using a self-supervised method. In another setting (semi-supervised), the auxiliary
     segmentation ground truth is used during training. We show that the method provides fast and high-quality
     bone segmentation in the context of single-photon emission computed tomography (SPECT) image.
+  bibtex: |-
+    @inproceedings{chen2020medical,
+      title     = {Medical image segmentation via unsupervised convolutional neural network},
+      author    = {Chen, Junyu and Frey, Eric C.},
+      booktitle = {Medical Imaging with Deep Learning (MIDL)},
+      year      = {2020},
+      url       = {https://openreview.net/forum?id=XrbnSCv4LU}
+    }
 
 - title: "Incorporating CT prior information in the robust fuzzy C-means algorithm for QSPECT image segmentation"
   authors: "Junyu Chen, Abhinav K. Jha, Eric C. Frey"
@@ -419,3 +916,14 @@
     proposed method modifies the objective function of the robust fuzzy C-means (RFCM) method to include prior
     information about bone from CT images and spatial information from the SPECT image to allow for
     simultaneously segmenting lesion and bone in BQSPECT/CT images.
+  bibtex: |-
+    @inproceedings{chen2019incorporating,
+      title     = {Incorporating {CT} prior information in the robust fuzzy {C-means} algorithm for {QSPECT} image segmentation},
+      author    = {Chen, Junyu and Jha, Abhinav K. and Frey, Eric C.},
+      booktitle = {Medical Imaging 2019: Image Processing},
+      volume    = {10949},
+      pages     = {109491W},
+      year      = {2019},
+      publisher = {SPIE},
+      doi       = {10.1117/12.2506805}
+    }

@@ -2,6 +2,19 @@
 
 <!-- start custom head snippets -->
 
+<!-- Colour theme: apply the saved choice, else the system preference, before first paint -->
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220">
+
 <!-- Favicons -->
 <link rel="icon" href="{{ base_path }}/images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ base_path }}/images/favicon-32x32.png">
@@ -12,7 +25,7 @@
 <meta name="msapplication-TileColor" content="#002d72">
 <meta name="msapplication-TileImage" content="{{ base_path }}/images/mstile-144x144.png">
 <meta name="msapplication-config" content="{{ base_path }}/images/browserconfig.xml">
-<meta name="theme-color" content="#002d72">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#002d72">
 
 <!-- Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,16 +35,10 @@
 <!-- Academicons (ORCID, Publons, ...) -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 
-<!-- MathJax (for equations in blog posts) -->
-<script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    tex2jax: {
-      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-      processEscapes: true
-    }
-  });
-</script>
+{% if page.mathjax %}
+<!-- MathJax, only on pages with `mathjax: true` in the front matter -->
+<script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } }, tex2jax: { inlineMath: [ ['$','$'], ["\\(","\\)"] ], processEscapes: true } }); </script>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML' async></script>
+{% endif %}
 
 <!-- end custom head snippets -->

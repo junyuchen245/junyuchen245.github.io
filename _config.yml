@@ -14,7 +14,8 @@ description              : &description "Junyu Chen, Ph.D. — Assistant Profess
 url                      : https://junyuchen.me # the base hostname & protocol for your site (custom domain, see CNAME)
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "junyuchen245/junyuchen245.github.io"
-teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
+teaser                   :
+og_image                 : "social-card.png"   # 1200x630 preview image for links shared on social media (under /images/)
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
 future                   : true
@@ -60,9 +61,7 @@ yandex_site_verification :
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
-  google:
-    tracking_id          :
+  ga4_id                 : "G-1YZJ72K0Q8"   # Google Analytics 4 measurement ID (empty = no analytics)
 
 
 # Site Author
@@ -222,14 +221,12 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
-  - jekyll-feed
   - jekyll-redirect-from
 # mimic GitHub Pages with --safe
 whitelist:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
-  - jekyll-feed
   - jemoji
 
 
