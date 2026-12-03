@@ -95,6 +95,23 @@
     return { central: central, minOneSided: minOne, foldCentral: 100 * cC / cnt, foldDigital: 100 * cD / cnt, missed: 100 * cM / cnt };
   }
 
+  /* All finite-difference |J| at one interior pixel (y, x): central and the four one-sided stencils keyed by
+   * (sy, sx) in {+1, -1}^2, i.e. the triangles (p, p + sx * x-step, p + sy * y-step). */
+  function pixelStencils(flow, H, W, y, x) {
+    var n = H * W, i = y * W + x;
+    function d(c, axis, dir) {
+      var step = axis === 0 ? W : 1, base = flow[c * n + i], id = (c === axis) ? 1 : 0;
+      if (dir > 0) return flow[c * n + i + step] - base + id;
+      if (dir < 0) return base - flow[c * n + i - step] + id;
+      return (flow[c * n + i + step] - flow[c * n + i - step]) / 2 + id;
+    }
+    var out = { central: d(0, 0, 0) * d(1, 1, 0) - d(0, 1, 0) * d(1, 0, 0), oneSided: [] };
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (s) {
+      out.oneSided.push({ sy: s[0], sx: s[1], J: d(0, 0, s[0]) * d(1, 1, s[1]) - d(0, 1, s[1]) * d(1, 0, s[0]) });
+    });
+    return out;
+  }
+
   /* Mean Dice over the labels present in b (0 = background, ignored). */
   function dice(a, b) {
     var sumA = {}, sumB = {}, inter = {}, l;
@@ -132,6 +149,6 @@
   }
 
   window.RegKit = { warpBilinear: warpBilinear, warpNearest: warpNearest, warpField: warpField, compose: compose, expSVF: expSVF,
-                    jacobian: jacobian, jacobianStencils: jacobianStencils, dice: dice, makeGrid: makeGrid,
+                    jacobian: jacobian, jacobianStencils: jacobianStencils, pixelStencils: pixelStencils, dice: dice, makeGrid: makeGrid,
                     diverging: diverging, hot: hot, overlayGrid: overlayGrid };
 })();

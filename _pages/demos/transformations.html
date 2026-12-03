@@ -37,6 +37,7 @@ description: "Draw a deformation on a brain MRI slice and compare a plain displa
           <button type="button" data-preset="pinch">Pinch</button>
           <button type="button" data-preset="swirl">Swirl</button>
           <button type="button" data-preset="random">Random</button>
+          <button type="button" data-preset="checker" title="A field that folds every pixel but looks perfect to central differences">Pixel checkerboard</button>
           <button type="button" data-preset="clear">Clear</button>
         </div>
       </fieldset>
@@ -62,7 +63,12 @@ description: "Draw a deformation on a brain MRI slice and compare a plain displa
           <button type="button" data-view="grid">Grid only</button>
         </div>
         <label class="pg-check"><input type="checkbox" id="tf-grid" checked> Deformation grid</label>
-        <label class="pg-check"><input type="checkbox" id="tf-missed" checked> Highlight folds that central differences miss</label>
+        <span class="tf-lens-label">Measure |J| with</span>
+        <div class="pg-seg pg-seg--sm" id="tf-lens" role="radiogroup" aria-label="Jacobian measure">
+          <button type="button" data-lens="central">Central difference</button>
+          <button type="button" class="is-active" data-lens="digital">Digital diffeomorphism</button>
+        </div>
+        <label class="pg-check" id="tf-missed-row"><input type="checkbox" id="tf-missed" checked> Mark folds central differences miss</label>
       </fieldset>
     </div>
 
@@ -71,10 +77,11 @@ description: "Draw a deformation on a brain MRI slice and compare a plain displa
       <figure class="pg-fig"><canvas id="tf-disp" class="tf-draw" width="160" height="192"></canvas><figcaption><strong>Displacement</strong>: &phi; = id + v</figcaption></figure>
       <figure class="pg-fig pg-fig--result"><canvas id="tf-svf" class="tf-draw" width="160" height="192"></canvas><figcaption><strong>SVF</strong>: &phi; = exp(v), <span id="tf-cap-steps"></span></figcaption></figure>
       <div class="tf-legend">
-        <p><strong>Jacobian determinant |J|</strong> (below) measures local area change.</p>
+        <p><strong>Jacobian determinant |J|</strong> (below), <span id="tf-lens-cap">digital-diffeomorphism check</span>.</p>
         <p><span class="pg-cbar pg-cbar--div"><span>0.5</span><span>1</span><span>2</span></span></p>
-        <p><i class="tf-sw" style="background:#780078"></i> folded: |J| &le; 0 (central difference)</p>
-        <p><i class="tf-sw" style="background:#ffdc00"></i> folded, but missed by central differences; caught by the four one-sided stencils of the digital-diffeomorphism check</p>
+        <p><i class="tf-sw" style="background:#780078"></i> folded (|J| &le; 0)</p>
+        <p id="tf-legend-missed"><i class="tf-sw" style="background:#ffdc00"></i> folded, but central differences report |J| &gt; 0</p>
+        <p class="pg-hint">Hover a |J| map to inspect a pixel below.</p>
       </div>
       <figure class="pg-fig"><canvas id="tf-jdisp" width="160" height="192"></canvas><figcaption>|J| of the displacement</figcaption></figure>
       <figure class="pg-fig"><canvas id="tf-jsvf" width="160" height="192"></canvas><figcaption>|J| of the SVF</figcaption></figure>
@@ -87,9 +94,43 @@ description: "Draw a deformation on a brain MRI slice and compare a plain displa
         <div><dt>SVF: folded pixels</dt><dd id="tf-s-sfold">&ndash;</dd></div>
         <div><dt>SVF: inverse error</dt><dd id="tf-s-sinv">&ndash;</dd></div>
       </dl>
-      <p class="pg-hint">Folded pixels: central difference / digital-diffeomorphism check. Inverse error: mean residual of &phi;<sup>&minus;1</sup>&#8728;&phi; in pixels,
-        using the naive inverse id &minus; v for the displacement and exp(&minus;v) for the SVF.</p>
+      <p class="pg-hint">Folded pixels by the digital-diffeomorphism check (central difference in brackets). Inverse error: mean residual of
+        &phi;<sup>&minus;1</sup>&#8728;&phi; in pixels, using the naive inverse id &minus; v for the displacement and exp(&minus;v) for the SVF.</p>
     </div>
+
+    <section class="tf-dd" aria-labelledby="tf-dd-title">
+      <h3 class="tf-dd__title" id="tf-dd-title">Is |J| &gt; 0 enough? Digital diffeomorphism, pixel by pixel</h3>
+      <div class="tf-dd__body">
+        <figure class="tf-dd__fig">
+          <canvas id="tf-insp" width="320" height="320" aria-label="Deformed neighbourhood of the inspected pixel"></canvas>
+          <figcaption>
+            <span><i class="tf-sw" style="background:#ffffff;border:1px dashed #aaa"></i>pixel grid before deformation</span>
+            <span><i class="tf-sw" style="background:#38bdf8"></i>pixel centres after deformation</span>
+            <span><i class="tf-sw" style="background:#f59e0b"></i>central-difference diamond</span>
+            <span><i class="tf-sw" style="background:rgba(22,163,74,0.55)"></i>/<i class="tf-sw" style="background:rgba(220,38,38,0.6)"></i> one-sided triangles: kept / flipped</span>
+          </figcaption>
+        </figure>
+        <div class="tf-dd__text">
+          <p class="tf-dd__where" id="tf-insp-title">&ndash;</p>
+          <table class="tf-dd__table" id="tf-insp-table"><tbody></tbody></table>
+          <p class="tf-dd__verdict" id="tf-insp-verdict"></p>
+          <table class="tf-dd__table tf-dd__summary">
+            <thead><tr><th>Folded pixels</th><th>Central difference</th><th>Digital diffeomorphism</th></tr></thead>
+            <tbody>
+              <tr><td>Displacement</td><td id="tf-c-dc">&ndash;</td><td id="tf-c-dd">&ndash;</td></tr>
+              <tr><td>SVF</td><td id="tf-c-sc">&ndash;</td><td id="tf-c-sd">&ndash;</td></tr>
+            </tbody>
+          </table>
+          <p class="pg-hint">
+            The Jacobian determinant of a digital transformation has to be estimated with finite differences. The usual central difference
+            uses the two neighbours <em>around</em> a pixel and never the pixel itself: its |J| is the area of the orange diamond. Two neighbours can stay
+            in order while the pixel between them jumps past one of them, so the diamond can look healthy over a fold. The digital-diffeomorphism
+            check instead requires the four triangles formed by the pixel and one horizontal and one vertical neighbour to keep their orientation
+            (four one-sided |J| &gt; 0 in 2D, ten in 3D). Try <strong>Pixel checkerboard</strong>: central differences report no folding at all.
+          </p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <section class="playground__about">
@@ -107,9 +148,10 @@ description: "Draw a deformation on a brain MRI slice and compare a plain displa
           inverse is simply exp(&minus;v). Set the steps to 0 and the SVF reduces to the displacement; at 4&ndash;7 steps folding disappears.
         </p>
         <p>
-          <strong>Counting folds is itself subtle.</strong> The usual central-difference |J| can be positive even where the digital transformation folds.
-          In <a href="https://link.springer.com/article/10.1007/s11263-024-02047-1">Liu, Chen et&nbsp;al., IJCV 2024</a> we showed that in 2D four one-sided
-          finite-difference determinants must all be positive (ten in 3D). Yellow pixels are folds that only this check finds.
+          <strong>Counting folds is itself subtle.</strong> In <a href="https://link.springer.com/article/10.1007/s11263-024-02047-1">Liu, Chen et&nbsp;al.,
+          IJCV 2024</a> we showed that the usual central-difference |J| can be positive everywhere for a transformation that folds at every pixel, and that a
+          digital transformation is folding-free only if four one-sided finite-difference determinants are positive at every pixel in 2D (ten in 3D). Switch the
+          <em>Measure |J| with</em> lens, try the pixel checkerboard, and use the inspector to see the triangles the criterion tests.
         </p>
       </div>
       <div>

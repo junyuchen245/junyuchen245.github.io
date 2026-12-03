@@ -1438,3 +1438,39 @@ body {
 .tf-grid canvas, .ar-col canvas { box-shadow: 0 0 0 1px $line; }
 .ar-col__head .pg-seg { flex: 0 0 auto; }
 .ar-col__head .pg-seg button { flex: 0 0 auto; padding: 0.35em 0.75em; }
+
+/* Digital-diffeomorphism lens and inspector */
+.tf-lens-label { display: block; margin: 0.7em 0 0.3em; color: $muted; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.tf-dd {
+  max-width: 900px;
+  margin: 1.4em auto 0;
+  padding: 1em 1.1em 1.1em;
+  border: 1px solid #f3d27a;
+  border-radius: 12px;
+  background: #fffbeb;
+}
+.tf-dd__title { margin: 0 0 0.8em; font-size: 1.02rem; font-weight: 600; }
+.tf-dd__body { display: grid; grid-template-columns: 320px 1fr; gap: 1.2em; align-items: start; @media (max-width: 760px) { grid-template-columns: 1fr; } }
+.tf-dd__fig {
+  margin: 0;
+  canvas { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 10px; }
+  figcaption { display: flex; flex-direction: column; gap: 0.2em; margin-top: 0.5em; color: $muted; font-size: 0.75rem; }
+}
+.tf-dd__where { margin: 0 0 0.5em !important; font-size: 0.9rem !important; }
+.tf-dd__table {
+  width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 0.6em;
+  td, th { padding: 0.3em 0.5em; border-bottom: 1px solid #f1e3b8; text-align: left; }
+  th { color: $muted; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; width: 5em; }
+}
+.tf-dd__central td { font-weight: 600; }
+.tf-ok { color: #15803d; font-weight: 600; }
+.tf-no { color: #b91c1c; font-weight: 600; }
+.tf-alert { color: #b45309; font-weight: 600; }
+.tf-dd__verdict {
+  margin: 0 0 0.8em !important; padding: 0.5em 0.7em; border-radius: 8px; font-size: 0.88rem !important; font-weight: 500;
+  &.is-missed { background: #fee2e2; color: #991b1b; }
+  &.is-folded { background: #fde8e8; color: #7f1d1d; }
+  &.is-ok { background: #dcfce7; color: #14532d; }
+}
+.tf-dd__summary { margin-top: 0.2em; }
