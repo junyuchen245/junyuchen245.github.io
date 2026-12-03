@@ -3,34 +3,41 @@ layout: single
 author_profile: true
 title: "Interactive Demos"
 permalink: /demos/
-description: "Methods from Junyu Chen's papers and his MIR toolkit, running live in your browser: spatially varying regularization, multi-modal similarity measures, a registration model arena, transformation models and fuzzy-clustering segmentation for SPECT/CT."
+description: "Interactive demos of Junyu Chen's research, in the order you meet the decisions behind a learning-based registration method: transformation models, multi-modal similarity, network architectures, spatially varying regularization, uncertainty, and segmentation for quantification. Everything runs in your browser."
 ---
 {% include base_path %}
+{% assign story = site.data.demo_story %}
 
-<p class="page__intro">
-  Methods from my papers and my <a href="https://github.com/junyuchen245/MIR">MIR registration toolkit</a>, running <strong>entirely in your browser</strong>.
-  The networks are small models trained for these pages and exported to ONNX; inference runs locally with WebAssembly, so nothing you do leaves your device.
-</p>
+<p class="page__intro story-intro">{{ story.intro }}</p>
 
-<div class="demo-grid">
-  {% for d in site.data.demos %}
-  <a class="demo-card" href="{{ base_path }}/demos/{{ d.id }}/">
-    <div class="demo-card__thumb"><img src="{{ base_path }}/assets/demos/{{ d.id }}/{{ d.thumb }}" alt="Screenshot of the {{ d.short }} demo" loading="lazy"></div>
-    <div class="demo-card__body">
-      <div class="demo-card__tags">{% for t in d.tags %}<span class="badge">{{ t }}</span>{% endfor %}</div>
-      <h2 class="demo-card__title"><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</h2>
-      <p class="demo-card__summary">{{ d.summary }}</p>
-      <ul class="demo-card__papers">
-        {% for p in d.papers limit: 3 %}<li class="{% if p.own %}is-own{% endif %}{% if p.featured %} is-featured{% endif %}"><i class="fas fa-file-alt" aria-hidden="true"></i> <span class="demo-card__ptitle">{{ p.title }}</span> <span class="demo-card__pvenue">{{ p.venue }}, {{ p.year }}</span></li>{% endfor %}
-        {% assign extra = d.papers | size | minus: 3 %}{% if extra > 0 %}<li class="demo-card__more">+ {{ extra }} more on the demo page</li>{% endif %}
-      </ul>
-      <span class="demo-card__cta">Open demo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+<nav class="story-steps" aria-label="Chapters">
+  <ol>
+    {% for ch in story.chapters %}
+    <li><a href="#{{ ch.id }}"><span class="story-steps__n">{{ forloop.index }}</span><span class="story-steps__label">{{ ch.step }}</span></a></li>
+    {% endfor %}
+  </ol>
+</nav>
+
+<div class="story">
+  {% for ch in story.chapters %}
+  <section class="story-chapter" id="{{ ch.id }}" aria-labelledby="{{ ch.id }}-q">
+    <div class="story-chapter__rail" aria-hidden="true"><span class="story-chapter__n">{{ forloop.index }}</span></div>
+    <div class="story-chapter__body">
+      <p class="story-chapter__step">Step {{ forloop.index }} &middot; {{ ch.step }}</p>
+      <h2 class="story-chapter__q" id="{{ ch.id }}-q">{{ ch.question }}</h2>
+      <p class="story-chapter__bridge">{{ ch.bridge }}</p>
+      <div class="demo-grid story-grid story-grid--n{{ ch.demos.size }}">
+        {% for id in ch.demos %}{% assign d = site.data.demos | where: "id", id | first %}
+        {% if ch.demos.size == 1 %}{% include demo-card.html demo=d wide=true %}{% else %}{% include demo-card.html demo=d %}{% endif %}
+        {% endfor %}
+      </div>
     </div>
-  </a>
+  </section>
   {% endfor %}
 </div>
 
 <p class="muted demo-fineprint">
-  Demos are illustrations: the networks are small 2D models trained for these pages, and everything runs on single 2D slices, not the 3D volumes evaluated in the papers.
-  Data sources and licences are listed on each demo page.
+  Everything runs in your browser: the networks are small 2D models trained for these pages and exported to ONNX, and inference runs
+  locally with WebAssembly, so nothing you do leaves your device. They are illustrations on single 2D slices, not the 3D models evaluated
+  in the papers. Data sources and licences are listed on each demo page.
 </p>

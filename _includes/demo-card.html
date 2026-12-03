@@ -1,0 +1,15 @@
+{% comment %} One demo card for the /demos/ hub. Usage: {% include demo-card.html demo=d wide=true %} {% endcomment %}
+{% assign d = include.demo %}
+<a class="demo-card{% if include.wide %} demo-card--wide{% endif %}" href="{{ base_path }}/demos/{{ d.id }}/">
+  <div class="demo-card__thumb"><img src="{{ base_path }}/assets/demos/{{ d.id }}/{{ d.thumb }}" alt="Screenshot of the {{ d.short }} demo" loading="lazy"></div>
+  <div class="demo-card__body">
+    <div class="demo-card__tags">{% for t in d.tags %}<span class="badge">{{ t }}</span>{% endfor %}</div>
+    <h3 class="demo-card__title"><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</h3>
+    <p class="demo-card__summary">{{ d.summary }}</p>
+    <ul class="demo-card__papers">
+      {% for p in d.papers limit: 3 %}<li class="{% if p.own %}is-own{% endif %}{% if p.featured %} is-featured{% endif %}"><i class="fas fa-file-alt" aria-hidden="true"></i> <span class="demo-card__ptitle">{{ p.title }}</span> <span class="demo-card__pvenue">{{ p.venue }}, {{ p.year }}</span></li>{% endfor %}
+      {% assign extra = d.papers | size | minus: 3 %}{% if extra > 0 %}<li class="demo-card__more">+ {{ extra }} more on the demo page</li>{% endif %}
+    </ul>
+    <span class="demo-card__cta">Open demo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+  </div>
+</a>

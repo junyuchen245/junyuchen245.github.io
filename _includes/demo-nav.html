@@ -2,7 +2,7 @@
   Shared demo chrome, driven by _data/demos.yml.
     part="top"     breadcrumb with the primary source paper
     part="papers"  source papers: the featured paper (with links) plus "Also builds on", or an equal list
-    part="bottom"  "More demos" strip
+    part="bottom"  "Continue the story": previous / next demo along _data/demo_story.yml, and the step list
   Usage: {% include demo-nav.html part="top" current="registration" %}
 {% endcomment %}
 {% include base_path %}
@@ -10,11 +10,20 @@
 {% assign featured = cur.papers | where: "featured", true | first %}
 {% if featured %}{% assign main = featured %}{% else %}{% assign main = cur.papers | first %}{% endif %}
 {% assign main_first = main.authors | split: ", " | first | split: " " | last %}
+{% comment %} story context: chapter of this demo, flattened demo order, previous / next {% endcomment %}
+{% assign story = site.data.demo_story %}{% assign order = "" %}{% assign chn = 0 %}
+{% for ch in story.chapters %}{% if ch.demos contains include.current %}{% assign chap = ch %}{% assign chn = forloop.index %}{% endif %}{% for id in ch.demos %}{% assign order = order | append: id | append: "," %}{% endfor %}{% endfor %}
+{% assign ids = order | split: "," %}{% assign idx = -1 %}
+{% for id in ids %}{% if id == include.current %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_id = nil %}{% assign next_id = nil %}
+{% if idx > 0 %}{% assign pi = idx | minus: 1 %}{% assign prev_id = ids[pi] %}{% endif %}
+{% assign ni = idx | plus: 1 %}{% if idx >= 0 and ni < ids.size %}{% assign next_id = ids[ni] %}{% endif %}
 {% if include.part == "top" %}
 <nav class="demo-crumbs" aria-label="Breadcrumb">
   <a href="{{ base_path }}/demos/"><i class="fas fa-th-large" aria-hidden="true"></i> Demos</a>
   <span aria-hidden="true">/</span>
   <span aria-current="page"><i class="{{ cur.icon }}" aria-hidden="true"></i> {{ cur.short }}</span>
+  {% if chap %}<a class="demo-crumbs__step" href="{{ base_path }}/demos/#{{ chap.id }}" title="{{ chap.question }}">Step {{ chn }} of {{ story.chapters.size }} &middot; {{ chap.step }}</a>{% endif %}
   {% if cur.crumb_text %}
   <a class="demo-crumbs__paper" href="{{ cur.crumb_url }}"><i class="fab fa-github" aria-hidden="true"></i> {{ cur.crumb_text }}</a>
   {% else %}
@@ -64,16 +73,38 @@
   {% endif %}
 </aside>
 {% else %}
-<section class="demo-more">
-  <h2 class="section-title">More demos <a class="section-title__more" href="{{ base_path }}/demos/">All demos <i class="fas fa-arrow-right" aria-hidden="true"></i></a></h2>
-  <div class="demo-more__list">
-    {% for d in site.data.demos %}{% if d.id != include.current %}
-    {% assign dp = d.papers | where: "featured", true | first %}{% unless dp %}{% assign dp = d.papers | first %}{% endunless %}{% assign dp_first = dp.authors | split: ", " | first | split: " " | last %}
-    <a class="demo-more__item" href="{{ base_path }}/demos/{{ d.id }}/">
-      <img src="{{ base_path }}/assets/demos/{{ d.id }}/{{ d.thumb }}" alt="" loading="lazy">
-      <span><strong><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</strong><small>{% if d.crumb_text %}{{ d.crumb_text }}{% else %}{{ dp_first }} et al., {{ dp.venue }}, {{ dp.year }}{% endif %}</small></span>
-    </a>
-    {% endif %}{% endfor %}
+<section class="story-next" aria-labelledby="story-next-title">
+  <h2 class="section-title" id="story-next-title">Continue the story <a class="section-title__more" href="{{ base_path }}/demos/">All demos <i class="fas fa-arrow-right" aria-hidden="true"></i></a></h2>
+  {% if chap %}<p class="story-next__where">This demo is step {{ chn }} of {{ story.chapters.size }}: <em>{{ chap.question }}</em></p>{% endif %}
+  <div class="story-next__pair">
+    {% for pair in (1..2) %}
+      {% if pair == 1 %}{% assign nid = prev_id %}{% assign dir = "prev" %}{% else %}{% assign nid = next_id %}{% assign dir = "next" %}{% endif %}
+      {% if nid %}
+        {% assign nd = site.data.demos | where: "id", nid | first %}
+        {% for ch in story.chapters %}{% if ch.demos contains nid %}{% assign nch = ch %}{% assign nchn = forloop.index %}{% endif %}{% endfor %}
+        <a class="story-next__card story-next__card--{{ dir }}" href="{{ base_path }}/demos/{{ nd.id }}/">
+          <img src="{{ base_path }}/assets/demos/{{ nd.id }}/{{ nd.thumb }}" alt="" loading="lazy">
+          <span class="story-next__text">
+            <small>{% if dir == "prev" %}<i class="fas fa-arrow-left" aria-hidden="true"></i> Previous{% else %}Next <i class="fas fa-arrow-right" aria-hidden="true"></i>{% endif %} &middot; step {{ nchn }}, {{ nch.step }}</small>
+            <strong><i class="{{ nd.icon }}" aria-hidden="true"></i> {{ nd.title }}</strong>
+            <span>{{ nch.question }}</span>
+          </span>
+        </a>
+      {% else %}
+        <a class="story-next__card story-next__card--{{ dir }} story-next__card--end" href="{{ base_path }}/demos/">
+          <span class="story-next__text">
+            <small>{% if dir == "prev" %}Start of the story{% else %}End of the story{% endif %}</small>
+            <strong><i class="fas fa-th-large" aria-hidden="true"></i> {% if dir == "prev" %}See all six steps{% else %}Back to the overview{% endif %}</strong>
+            <span>{% if dir == "prev" %}From what a deformation is to measuring with it{% else %}All demos, in the order of the decisions they illustrate{% endif %}</span>
+          </span>
+        </a>
+      {% endif %}
+    {% endfor %}
   </div>
+  <ol class="story-steps story-steps--compact" aria-label="All steps">
+    {% for ch in story.chapters %}
+    <li{% if forloop.index == chn %} class="is-current"{% endif %}><a href="{{ base_path }}/demos/#{{ ch.id }}"{% if forloop.index == chn %} aria-current="step"{% endif %}><span class="story-steps__n">{{ forloop.index }}</span><span class="story-steps__label">{{ ch.step }}</span></a></li>
+    {% endfor %}
+  </ol>
 </section>
 {% endif %}

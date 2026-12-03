@@ -1,0 +1,56 @@
+# The thread that connects the demos (/demos/): the decisions behind a learning-based registration method, in order.
+# Each chapter lists demo ids from demos.yml; the flattened order drives "Continue the story" on every demo page.
+intro: >-
+  Image registration finds where every point of one image goes in another. Building a network that does this well takes a
+  sequence of decisions, and most of my papers are about one of them. These demos follow the decisions in order: what a
+  deformation is, how to tell that two images match, which network to use and where it looks, how smooth the deformation
+  should be, how far to trust it, and finally what registration is usually for, measuring something in the images.
+chapters:
+  - id: represent
+    step: "Represent"
+    question: "What is a deformation?"
+    bridge: >-
+      A registration network outputs a vector field. Used directly as a displacement, it can fold tissue onto itself;
+      integrated as a stationary velocity field, it stays invertible. Telling the two apart is subtler than it looks: the
+      usual Jacobian check misses some folds, which is what our digital-diffeomorphism criteria catch.
+    demos: [transformations]
+  - id: compare
+    step: "Compare"
+    question: "How do you tell that two images match?"
+    bridge: >-
+      The network learns by maximizing the similarity between the warped and the fixed image. When the two come from
+      different contrasts or modalities, that measure must not assume they look alike. Seven losses face T1/T2, T1/PD and
+      PET/CT pairs here, including the correlation ratio we made differentiable for learning-based registration.
+    demos: [multimodal]
+  - id: learn
+    step: "Learn"
+    question: "Which network, and where does it look?"
+    bridge: >-
+      With the loss fixed, the architecture decides what the network can compare. The arena trains six MIR models with one
+      recipe so they can be compared fairly; deformable cross-attention lets a Transformer's attention windows move to
+      where the matching structure is.
+    demos: [mir-arena, deformable-attention]
+  - id: regularize
+    step: "Regularize"
+    question: "How smooth should the deformation be?"
+    bridge: >-
+      Every registration trades a closer image match against a smoother, more plausible deformation. Instead of one global
+      weight, our network learns a regularization strength for every pixel: low where anatomy has to deform sharply, high
+      where it should move as a whole.
+    demos: [registration]
+  - id: trust
+    step: "Trust"
+    question: "How far can you trust the result?"
+    bridge: >-
+      Registration is often used to carry labels from an atlas or an earlier scan onto a new image. Then the uncertainty
+      that matters is about the labels, not the deformation: Monte Carlo dropout and a learned noise model show where the
+      propagated labels are likely to be wrong.
+    demos: [uncertainty]
+  - id: measure
+    step: "Measure"
+    question: "From alignment to measurement"
+    bridge: >-
+      In the end, registration usually serves quantification: outlining organs and lesions to measure them. Nuclear
+      medicine images make that hard, with noise and limited resolution. A network trained with a fuzzy-clustering loss
+      segments bone and lesions in SPECT/CT, with or without labels.
+    demos: [fuzzy-segmentation]

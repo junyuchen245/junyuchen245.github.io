@@ -2137,3 +2137,87 @@ html[data-theme="dark"] { .da-c-off { color: #67e8f9; } .da-c-flow { color: #fbb
 .uq-row--seg .uq-row__bar { background: #e11d48; }
 .uq-row__val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 html[data-theme="dark"] .uq-map--seg figcaption strong { color: #fb7185; }
+
+/*
+   Demo story: hub chapters, stepper and "continue the story"
+   ========================================================================== */
+
+.story-intro { max-width: 52em; }
+
+.story-steps {
+  margin: 1.2em 0 1.6em;
+  ol { display: flex; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  li { display: flex; align-items: center; flex: 1 1 0; min-width: max-content; margin: 0; }
+  li + li::before { content: ""; flex: 1 1 auto; min-width: 0.8em; height: 2px; margin: 0 0.45em; background: $line; }
+  a { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3em 0.55em 0.3em 0.3em; border-radius: 999px; color: $ink !important; font-size: 0.86rem; font-weight: 600; white-space: nowrap; text-decoration: none !important; transition: $global-transition; }
+  a:hover { background: $accent-light; color: $accent !important; }
+}
+.story-steps__n { display: inline-flex; align-items: center; justify-content: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--accent-fill); color: #fff; font-size: 0.8rem; font-weight: 700; }
+
+.story { position: relative; }
+.story-chapter {
+  position: relative; display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 0 1.1em; padding-bottom: 2.2em;
+  scroll-margin-top: 1em;
+  @media (max-width: 600px) { grid-template-columns: 2em minmax(0, 1fr); gap: 0 0.7em; }
+}
+.story-chapter__rail {
+  position: relative; display: flex; justify-content: center;
+  &::after { content: ""; position: absolute; top: 2.6em; bottom: -2.2em; left: 50%; width: 2px; margin-left: -1px; background: linear-gradient($accent-light, $line); }
+}
+.story-chapter:last-child .story-chapter__rail::after { display: none; }
+.story-chapter__n {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 2.4em; height: 2.4em; border-radius: 50%;
+  background: var(--accent-fill); color: #fff; font-weight: 700; box-shadow: 0 0 0 4px var(--bg);
+  @media (max-width: 600px) { width: 2em; height: 2em; font-size: 0.9rem; }
+}
+.story-chapter__step { margin: 0.15em 0 0.1em !important; color: $accent; font-size: 0.74rem !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.story-chapter__q { margin: 0 0 0.35em; padding: 0; border: 0; font-size: 1.35rem; line-height: 1.3; }
+.story-chapter__bridge { max-width: 50em; margin: 0 0 1em !important; color: $muted; font-size: 0.95rem !important; line-height: 1.6; }
+
+.story-grid { margin-bottom: 0; }
+.story-grid--n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); @media (max-width: 760px) { grid-template-columns: 1fr; } }
+.story-grid--n1 { grid-template-columns: 1fr; }
+.demo-card--wide {
+  flex-direction: row;
+  .demo-card__thumb { flex: 0 0 44%; aspect-ratio: auto; min-height: 220px; border-bottom: 0; border-right: 1px solid $line; }
+  @media (max-width: 760px) { flex-direction: column; .demo-card__thumb { flex: none; aspect-ratio: 16 / 9; min-height: 0; border-right: 0; border-bottom: 1px solid $line; } }
+}
+
+.demo-crumbs__step {
+  padding: 0.12em 0.6em; border: 1px solid $line; border-radius: 999px; background: $accent-light; color: $accent !important;
+  font-size: 0.76rem; font-weight: 600 !important; text-decoration: none !important;
+  &:hover { border-color: $accent; }
+}
+
+.story-next { margin-top: 2.5em; }
+.story-next__where { margin: -0.3em 0 0.9em !important; color: $muted; font-size: 0.9rem !important; }
+.story-next__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9em; @media (max-width: 700px) { grid-template-columns: 1fr; } }
+.story-next__card {
+  display: flex; align-items: center; gap: 0.9em; padding: 0.7em; border: 1px solid $line; border-radius: 12px; background: var(--card);
+  color: $ink !important; text-decoration: none !important; transition: $global-transition;
+  img { flex: 0 0 132px; width: 132px; height: 74px; border-radius: 8px; object-fit: cover; object-position: center top; background: #0b0b14; }
+  &:hover { border-color: $accent; box-shadow: 0 6px 20px var(--shadow); transform: translateY(-1px); }
+}
+.story-next__card--next { flex-direction: row-reverse; text-align: right; }
+.story-next__card--end { justify-content: center; min-height: 92px; background: $surface; text-align: center; .story-next__text { align-items: center; } }
+.story-next__text {
+  display: flex; flex-direction: column; gap: 0.15em; min-width: 0;
+  small { color: $accent; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  strong { font-size: 0.95rem; line-height: 1.3; i { color: $accent; margin-right: 0.2em; } }
+  span { color: $muted; font-size: 0.82rem; line-height: 1.35; }
+}
+.story-next__card--next .story-next__text { align-items: flex-end; }
+.story-steps--compact {
+  display: flex; flex-wrap: wrap; gap: 0.35em; margin: 1em 0 0; padding: 0; list-style: none;
+  li { margin: 0; }
+  li + li::before { display: none; }
+  a { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.6em 0.25em 0.25em; border: 1px solid $line; border-radius: 999px; color: $muted !important; font-size: 0.78rem; font-weight: 600; text-decoration: none !important; }
+  a:hover { border-color: $accent; color: $accent !important; }
+  .story-steps__n { width: 1.6em; height: 1.6em; font-size: 0.72rem; background: $muted; }
+  .is-current a { border-color: $accent; color: $accent !important; background: $accent-light; }
+  .is-current .story-steps__n { background: var(--accent-fill); }
+}
+.demo-card--wide .demo-card__thumb { display: flex; align-items: center; background: #0b0b14; img { height: auto; object-fit: contain; } }
+@media (max-width: 760px) { .demo-card--wide .demo-card__thumb img { height: 100%; object-fit: cover; } }
+.story-steps--compact li { flex: 0 0 auto; min-width: 0; }
+.story-chapter__body { min-width: 0; }
