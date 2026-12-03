@@ -1,7 +1,7 @@
 # Publications, newest first.
 # Fields:
 #   title, authors (plain text; "Junyu Chen" is bolded automatically),
-#   venue, venue_short (badge), year, type (journal | conference | preprint),
+#   venue, venue_short (badge), year, type (journal | conference | book | preprint),
 #   note (optional highlight, e.g. "Editor's Choice"),
 #   links: paper / pdf / code / supp / project (any subset),
 #   image (thumbnail under /images/pubs/), image_full (original under /images/),
@@ -47,6 +47,68 @@
       doi       = {10.1016/j.media.2026.104175}
     }
 
+- title: "Medical Image Registration: International Challenge, Learn2Reg 2025, Held in Conjunction with MICCAI 2025, Proceedings"
+  authors: "Junyu Chen, Aaron Carass, Mattias P. Heinrich, Reuben Dorent"
+  authors_note: "editors"
+  venue: "Lecture Notes in Computer Science, vol. 16254, Springer"
+  venue_short: "LNCS"
+  year: 2026
+  type: book
+  note: "Lead editor"
+  links:
+    paper: "https://doi.org/10.1007/978-3-032-25169-5"
+    project: "https://learn2reg.grand-challenge.org/learn2reg-2025/"
+  image: "pubs/Learn2Reg2025_LNCS.jpg"
+  image_full: "pubs/Learn2Reg2025_LNCS_full.jpg"
+  bibtex: |-
+    @book{chen2026medical,
+      title     = {Medical Image Registration: International Challenge, {Learn2Reg} 2025, Held in Conjunction with {MICCAI} 2025, Daejeon, South Korea, September 27--October 4, 2025, Proceedings},
+      editor    = {Chen, Junyu and Carass, Aaron and Heinrich, Mattias P. and Dorent, Reuben},
+      series    = {Lecture Notes in Computer Science},
+      volume    = {16254},
+      year      = {2026},
+      publisher = {Springer},
+      address   = {Cham},
+      doi       = {10.1007/978-3-032-25169-5}
+    }
+
+- title: "Surrogate supervision for robust and generalizable deformable image registration"
+  authors: "Yihao Liu, Junyu Chen, Lianrui Zuo, Shuwen Wei, Brian D. Boyd, Carmen Andreescu, Olusola Ajilore, Warren D. Taylor, Aaron Carass, Bennett A. Landman"
+  venue: "IEEE Transactions on Biomedical Engineering"
+  venue_short: "IEEE TBME"
+  year: 2026
+  type: journal
+  links:
+    paper: "https://doi.org/10.1109/TBME.2026.3755077"
+    pdf: "https://arxiv.org/abs/2509.09869"
+  image: "pubs/SurrogateSupervision.jpg"
+  image_full: "pubs/SurrogateSupervision_full.jpg"
+  abstract: >-
+    OBJECTIVE: Deep learning-based deformable image registration has achieved strong accuracy, but remains
+    sensitive to variations in input image characteristics such as artifacts, anatomical content mismatch, or
+    modality difference. We aim to develop a general training paradigm that improves the robustness and
+    generalizability of registration networks. METHODS: We introduce surrogate supervision, which decouples
+    the input domain from the supervision domain by applying estimated spatial transformations to surrogate
+    images. This allows training on heterogeneous inputs while ensuring supervision is computed in domains
+    where similarity is well defined. We evaluate the framework through three representative applications:
+    artifact-robust brain MR registration, mask-agnostic lung CT registration, and multi-modal MR
+    registration. RESULTS: Across tasks, surrogate supervision demonstrated strong resilience to input
+    variations, including inhomogeneity field, inconsistent anatomical content, and modality differences,
+    while generally maintaining competitive performance on well-curated in-domain data. CONCLUSIONS: Surrogate
+    supervision provides a principled framework for training robust and generalizable deep learning-based
+    registration models without increasing complexity. SIGNIFICANCE: Surrogate supervision offers a practical
+    pathway to more robust and generalizable medical image registration, enabling broader applicability in
+    diverse biomedical imaging scenarios.
+  bibtex: |-
+    @article{liu2026surrogate,
+      title     = {Surrogate supervision for robust and generalizable deformable image registration},
+      author    = {Liu, Yihao and Chen, Junyu and Zuo, Lianrui and Wei, Shuwen and Boyd, Brian D. and Andreescu, Carmen and Ajilore, Olusola and Taylor, Warren D. and Carass, Aaron and Landman, Bennett A.},
+      journal   = {IEEE Transactions on Biomedical Engineering},
+      year      = {2026},
+      publisher = {IEEE},
+      doi       = {10.1109/TBME.2026.3755077}
+    }
+
 - title: "DSHARP: Deep incompressible motion estimation with sinusoidal-transformed harmonic phase for tagged MRI"
   authors: "Zhangxing Bian, Shuwen Wei, Junyu Chen, Yihao Liu, Fangxu Xing, Jonghye Woo, Jiachen Zhuo, Aaron Carass, Jerry L. Prince"
   venue: "IEEE Transactions on Medical Imaging"
@@ -83,6 +145,43 @@
       doi       = {10.1109/tmi.2026.3693998}
     }
 
+- title: "A comprehensive normative atlas of cerebrovascular morphology and its associations with stroke prognosis"
+  authors: "Yarong Ding, Longhao Cao, Zhe Wang, Dawei Li, Junyu Chen, Yong Jiang, Jing Jing, Yuesong Pan, Weibin Gu, Cang Guo, Siding Chen, Chaoyue Wang, Xia Meng, Hao Li, Zixiao Li, Liping Liu, Yilong Wang, Xingquan Zhao, Yongjun Wang"
+  venue: "Science Bulletin"
+  venue_short: "Sci Bull"
+  year: 2026
+  type: journal
+  links:
+    paper: "https://doi.org/10.1016/j.scib.2026.05.044"
+  abstract: >-
+    Brain vasculature is an essential structural component of the brain and plays an important role in
+    maintaining neural function. Its morphological alterations are increasingly implicated in physiological
+    aging and neurological diseases. However, due to the lack of automated, reproducible tools for
+    morphological analysis, quantitative characterization of brain vasculature and its pathological changes at
+    a population level remains a major challenge. Here, we present MARVAL (Morphological Analysis of
+    ceRebroVAscuLature), an integrated platform for comprehensive cerebrovascular morphometry comprising a
+    high-quality annotated time-of-flight magnetic resonance angiography (TOF-MRA) dataset, a generalizable
+    automated segmentation pipeline with enhanced recall in small vessels, and a comprehensive toolkit for
+    deep phenotyping and group analysis. Leveraging MARVAL in a large community-based healthy cohort, we
+    established a high-resolution standard template of the brain vasculature in East Asians, revealing key
+    normative characteristics of vascular aging. We also systematically demonstrated, for the first time, the
+    modulating effects of non-imaging phenotypes on brain vascular morphology. Furthermore, in a stroke
+    cohort, we identified novel morphological biomarkers associated with stroke prognosis. Together, our
+    findings provide a foundational reference for cerebrovascular health and establish vascular morphometry as
+    a framework to advance precision neurology.
+  bibtex: |-
+    @article{ding2026comprehensive,
+      title     = {A comprehensive normative atlas of cerebrovascular morphology and its associations with stroke prognosis},
+      author    = {Ding, Yarong and Cao, Longhao and Wang, Zhe and Li, Dawei and Chen, Junyu and Jiang, Yong and Jing, Jing and Pan, Yuesong and Gu, Weibin and Guo, Cang and Chen, Siding and Wang, Chaoyue and Meng, Xia and Li, Hao and Li, Zixiao and Liu, Liping and Wang, Yilong and Zhao, Xingquan and Wang, Yongjun},
+      journal   = {Science Bulletin},
+      volume    = {71},
+      number    = {12},
+      pages     = {3068--3080},
+      year      = {2026},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.scib.2026.05.044}
+    }
+
 - title: "Solving a nonlinear blind inverse problem for tagged MRI with physics and deep generative priors"
   authors: "Zhangxing Bian, Shuwen Wei, Samuel W. Remedios, Junyu Chen, Aaron Carass, Blake Dewey, Jerry L. Prince"
   venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
@@ -114,6 +213,46 @@
       booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
       pages     = {41730--41740},
       year      = {2026}
+    }
+
+- title: "Artificial intelligence-based lesion characterization and outcome prediction of prostate cancer on [18F]DCFPyL PSMA imaging"
+  authors: "Linmei Zhao, Maliha R. Imami, Yuli Wang, Yitao Mao, Wen-Chi Hsu, Ruohua Chen, Esther Mena, Yang Li, Jingyi Tang, Jing Wu, Andrew F. Voter, Alireza Amindarolzarbi, Daniel Kargilis, Shadi Afyouni, Andrei Gafita, Junyu Chen, Bennett B. Chin, Jeffrey P. Leal, Yong Du, Gigin Lin, Zhicheng Jiao, Peter L. Choyke, Steven P. Rowe, Martin G. Pomper, Weihua Liao, Harrison X. Bai"
+  venue: "Radiotherapy and Oncology"
+  venue_short: "Radiother Oncol"
+  year: 2026
+  type: journal
+  links:
+    paper: "https://doi.org/10.1016/j.radonc.2025.111265"
+  abstract: >-
+    BACKGROUND AND PURPOSE: Prostate cancer remains a significant clinical challenge, particularly in
+    characterizing lesions and predicting patient outcomes. With the growing availability of advanced imaging
+    techniques like [18F]DCFPyL PET/CT, there is an urgent need for intelligent tools that can facilitate
+    clinical decision-making. This study aimed to develop artificial intelligence (AI) models for lesion
+    characterization and outcome prediction in prostate cancer (PCa) patients. MATERIALS AND METHODS: PCa
+    patients who underwent [18F]DCFPyL PET/CT imaging were divided into training and internal test sets (n =
+    238) and a prospective test set (n = 36). Lesions were scored using the PSMA-Reporting and Data System
+    (RADS) and assessed for malignancy, treatment response, and survival outcomes. Single- and multi-modality
+    deep learning models were trained for four tasks: PSMA-RADS scoring, malignancy classification, treatment
+    response prediction, and survival prediction. RESULTS: The input concatenation model, which combined PET
+    and CT modalities, demonstrated superior performance across all tasks. For the internal test set, the area
+    under the receiver operating characteristic curves (AUROCs) were 0.81 (95 % CI: 0.80-0.81) for PSMA-RADS
+    scoring, 0.79 (95 % CI: 0.78-0.80) for malignancy classification, and 0.74 (95 % CI: 0.73-0.77) for
+    treatment response prediction. In the prospective test set, the AUROCs were 0.72 (95 % CI: 0.69-0.75) for
+    PSMA-RADS scoring, 0.70 (95 % CI: 0.68-0.71) for malignancy classification, and 0.70 (95 % CI: 0.67-0.72)
+    for treatment response prediction. The C-indices for survival predictions were 0.58 (95 % CI: 0.57-0.59)
+    and 0.60 (95 % CI: 0.60-0.63) for the internal and prospective test sets, respectively. CONCLUSION: Our
+    study highlights the potential of AI to improve lesion characterization and identify patients at high risk
+    of disease progression.
+  bibtex: |-
+    @article{zhao2026artificial,
+      title     = {Artificial intelligence-based lesion characterization and outcome prediction of prostate cancer on [$^{18}$F]{DCFPyL} {PSMA} imaging},
+      author    = {Zhao, Linmei and Imami, Maliha R. and Wang, Yuli and Mao, Yitao and Hsu, Wen-Chi and Chen, Ruohua and Mena, Esther and Li, Yang and Tang, Jingyi and Wu, Jing and Voter, Andrew F. and Amindarolzarbi, Alireza and Kargilis, Daniel and Afyouni, Shadi and Gafita, Andrei and Chen, Junyu and Chin, Bennett B. and Leal, Jeffrey P. and Du, Yong and Lin, Gigin and Jiao, Zhicheng and Choyke, Peter L. and Rowe, Steven P. and Pomper, Martin G. and Liao, Weihua and Bai, Harrison X.},
+      journal   = {Radiotherapy and Oncology},
+      volume    = {214},
+      pages     = {111265},
+      year      = {2026},
+      publisher = {Elsevier},
+      doi       = {10.1016/j.radonc.2025.111265}
     }
 
 - title: "Unsupervised learning of spatially varying regularization for diffeomorphic image registration"
@@ -157,7 +296,8 @@
     }
 
 - title: "Deep learning-derived arterial input function for dynamic brain PET"
-  authors: "Junyu Chen, Zirui Jiang, Jennifer M. Coughlin, Martin G. Pomper, Yong Du"
+  authors: "Junyu Chen*, Zirui Jiang*, Jennifer M. Coughlin, Ian Cheong, Kelly A. Mills, Martin G. Pomper, Yong Du"
+  authors_note: "* Equal contribution"
   venue: "NeuroImage"
   venue_short: "NeuroImage"
   year: 2025
@@ -185,7 +325,7 @@
   bibtex: |-
     @article{chen2025deep,
       title     = {Deep learning-derived arterial input function for dynamic brain {PET}},
-      author    = {Chen, Junyu and Jiang, Zirui and Coughlin, Jennifer M. and Pomper, Martin G. and Du, Yong},
+      author    = {Chen, Junyu and Jiang, Zirui and Coughlin, Jennifer M. and Cheong, Ian and Mills, Kelly A. and Pomper, Martin G. and Du, Yong},
       journal   = {NeuroImage},
       volume    = {324},
       pages     = {121609},
@@ -233,6 +373,39 @@
       year      = {2025},
       publisher = {Elsevier},
       doi       = {10.1016/j.media.2024.103385}
+    }
+
+- title: "Learn2Reg 2024: New benchmark datasets driving progress on new challenges"
+  authors: "Lasse Hansen, Wiebke Heyer, Christoph Großbröhmer, Frederic Madesta, Thilo Sentker, Wang Jiazheng, Yuxi Zhang, Hang Zhang, Min Liu, Junyi Wang, Xi Zhu, Yuhua Li, Liwen Wang, Daniil Morozov, Nazim Haouchine, Joel Honkamaa, Pekka Marttinen, Yichao Zhou, Zuopeng Tan, Zhuoyuan Wang, Yi Wang, Hongchao Zhou, Shunbo Hu, Yi Zhang, Qian Tao, Lukas Förner, Thomas Wendler, Bailiang Jian, Christian Wachinger, Jin Kim, Dan Ruan, Marek Wodzinski, Henning Müller, Tony C.W. Mok, Xi Jia, Jinming Duan, Mikael Brudfors, Seyed-Ahmad Ahmadi, Yunzheng Zhu, William Hsu, Tina Kapur, William M. Wells, Alexandra Golby, Aaron Carass, Harrison Bai, Yihao Liu, Perrine Paul-Gilloteaux, Joakim Lindblad, Nataša Sladoje, Andreas Walter, Junyu Chen, Reuben Dorent, Alessa Hering, Mattias P. Heinrich"
+  venue: "Machine Learning for Biomedical Imaging (MELBA)"
+  venue_short: "MELBA"
+  year: 2025
+  type: journal
+  links:
+    paper: "https://melba-journal.org/2025:034"
+    pdf: "https://arxiv.org/abs/2509.01217"
+    project: "https://learn2reg.grand-challenge.org/learn2reg-2024/"
+  image: "pubs/Learn2Reg2024.jpg"
+  abstract: >-
+    Medical image registration is critical for clinical applications, and fair benchmarking of different
+    methods is essential for monitoring ongoing progress in the field. To date, the Learn2Reg 2020-2023
+    challenges have released several complementary datasets and established metrics for evaluations. Building
+    on this foundation, the 2024 edition expands the challenge’s scope to cover a wider range of registration
+    scenarios, particularly in terms of modality diversity and task complexity, by introducing three new
+    tasks, including large-scale multi-modal registration and unsupervised inter-subject brain registration,
+    as well as the first microscopy-focused benchmark within Learn2Reg. The new datasets also inspired new
+    method developments, including invertibility constraints, pyramid features, keypoints alignment and
+    instance optimisation.
+  bibtex: |-
+    @article{hansen2025learn2reg,
+      title     = {{Learn2Reg} 2024: {New} benchmark datasets driving progress on new challenges},
+      author    = {Hansen, Lasse and Heyer, Wiebke and Großbröhmer, Christoph and Madesta, Frederic and Sentker, Thilo and Jiazheng, Wang and Zhang, Yuxi and Zhang, Hang and Liu, Min and Wang, Junyi and Zhu, Xi and Li, Yuhua and Wang, Liwen and Morozov, Daniil and Haouchine, Nazim and Honkamaa, Joel and Marttinen, Pekka and Zhou, Yichao and Tan, Zuopeng and Wang, Zhuoyuan and Wang, Yi and Zhou, Hongchao and Hu, Shunbo and Zhang, Yi and Tao, Qian and Förner, Lukas and Wendler, Thomas and Jian, Bailiang and Wachinger, Christian and Kim, Jin and Ruan, Dan and Wodzinski, Marek and Müller, Henning and Mok, Tony C.W. and Jia, Xi and Duan, Jinming and Brudfors, Mikael and Ahmadi, Seyed-Ahmad and Zhu, Yunzheng and Hsu, William and Kapur, Tina and Wells, William M. and Golby, Alexandra and Carass, Aaron and Bai, Harrison and Liu, Yihao and Paul-Gilloteaux, Perrine and Lindblad, Joakim and Sladoje, Nataša and Walter, Andreas and Chen, Junyu and Dorent, Reuben and Hering, Alessa and Heinrich, Mattias P.},
+      journal   = {Machine Learning for Biomedical Imaging},
+      volume    = {3},
+      pages     = {775--791},
+      year      = {2025},
+      publisher = {Machine Learning for Biomedical Imaging},
+      doi       = {10.59275/j.melba.2025-gc8c}
     }
 
 - title: "Optical coherence tomography harmonization with anatomy-guided latent metric Schrödinger bridges"
@@ -456,6 +629,156 @@
       doi       = {10.1109/tmi.2023.3336237}
     }
 
+- title: "SwinCross: Cross-modal Swin transformer for head-and-neck tumor segmentation in PET/CT images"
+  authors: "Gary Y. Li, Junyu Chen, Se-In Jang, Kuang Gong, Quanzheng Li"
+  venue: "Medical Physics"
+  venue_short: "Med Phys"
+  year: 2024
+  type: journal
+  links:
+    paper: "https://doi.org/10.1002/mp.16703"
+    pdf: "https://arxiv.org/abs/2302.03861"
+  image: "pubs/SwinCross.jpg"
+  image_full: "pubs/SwinCross_full.jpg"
+  abstract: >-
+    BACKGROUND: Radiotherapy (RT) combined with cetuximab is the standard treatment for patients with
+    inoperable head and neck cancers. Segmentation of head and neck (H&N) tumors is a prerequisite for
+    radiotherapy planning but a time-consuming process. In recent years, deep convolutional neural networks
+    (DCNN) have become the de facto standard for automated image segmentation. However, due to the expensive
+    computational cost associated with enlarging the field of view in DCNNs, their ability to model long-range
+    dependency is still limited, and this can result in sub-optimal segmentation performance for objects with
+    background context spanning over long distances. On the other hand, Transformer models have demonstrated
+    excellent capabilities in capturing such long-range information in several semantic segmentation tasks
+    performed on medical images. PURPOSE: Despite the impressive representation capacity of vision transformer
+    models, current vision transformer-based segmentation models still suffer from inconsistent and incorrect
+    dense predictions when fed with multi-modal input data. We suspect that the power of their self-attention
+    mechanism may be limited in extracting the complementary information that exists in multi-modal data. To
+    this end, we propose a novel segmentation model, debuted, Cross-modal Swin Transformer (SwinCross), with
+    cross-modal attention (CMA) module to incorporate cross-modal feature extraction at multiple resolutions.
+    METHODS: We propose a novel architecture for cross-modal 3D semantic segmentation with two main
+    components: (1) a cross-modal 3D Swin Transformer for integrating information from multiple modalities
+    (PET and CT), and (2) a cross-modal shifted window attention block for learning complementary information
+    from the modalities. To evaluate the efficacy of our approach, we conducted experiments and ablation
+    studies on the HECKTOR 2021 challenge dataset. We compared our method against nnU-Net (the backbone of the
+    top-5 methods in HECKTOR 2021) and other state-of-the-art transformer-based models, including UNETR and
+    Swin UNETR. The experiments employed a five-fold cross-validation setup using PET and CT images. RESULTS:
+    Empirical evidence demonstrates that our proposed method consistently outperforms the comparative
+    techniques. This success can be attributed to the CMA module's capacity to enhance inter-modality feature
+    representations between PET and CT during head-and-neck tumor segmentation. Notably, SwinCross
+    consistently surpasses Swin UNETR across all five folds, showcasing its proficiency in learning multi-
+    modal feature representations at varying resolutions through the cross-modal attention modules.
+    CONCLUSIONS: We introduced a cross-modal Swin Transformer for automating the delineation of head and neck
+    tumors in PET and CT images. Our model incorporates a cross-modality attention module, enabling the
+    exchange of features between modalities at multiple resolutions. The experimental results establish the
+    superiority of our method in capturing improved inter-modality correlations between PET and CT for head-
+    and-neck tumor segmentation. Furthermore, the proposed methodology holds applicability to other semantic
+    segmentation tasks involving different imaging modalities like SPECT/CT or PET/MRI.
+    Code:https://github.com/yli192/SwinCross_CrossModalSwinTransformer_for_Medical_Image_Segmentation.
+  bibtex: |-
+    @article{li2024swincross,
+      title     = {{SwinCross}: {Cross-modal} {Swin} transformer for head-and-neck tumor segmentation in {PET/CT} images},
+      author    = {Li, Gary Y. and Chen, Junyu and Jang, Se-In and Gong, Kuang and Li, Quanzheng},
+      journal   = {Medical Physics},
+      volume    = {51},
+      number    = {3},
+      pages     = {2096--2107},
+      year      = {2024},
+      publisher = {Wiley},
+      doi       = {10.1002/mp.16703}
+    }
+
+- title: "An automated deep learning-based framework for uptake segmentation and classification on PSMA PET/CT imaging of patients with prostate cancer"
+  authors: "Yang Li, Maliha R. Imami, Linmei Zhao, Alireza Amindarolzarbi, Esther Mena, Jeffrey Leal, Junyu Chen, Andrei Gafita, Andrew F. Voter, Xin Li, Yong Du, Chengzhang Zhu, Peter L. Choyke, Beiji Zou, Zhicheng Jiao, Steven P. Rowe, Martin G. Pomper, Harrison X. Bai"
+  venue: "Journal of Imaging Informatics in Medicine"
+  venue_short: "JIIM"
+  year: 2024
+  type: journal
+  links:
+    paper: "https://doi.org/10.1007/s10278-024-01104-y"
+  abstract: >-
+    Uptake segmentation and classification on PSMA PET/CT are important for automating whole-body tumor burden
+    determinations. We developed and evaluated an automated deep learning (DL)-based framework that segments
+    and classifies uptake on PSMA PET/CT. We identified 193 [18F] DCFPyL PET/CT scans of patients with
+    biochemically recurrent prostate cancer from two institutions, including 137 [18F] DCFPyL PET/CT scans for
+    training and internally testing, and 56 scans from another institution for external testing. Two
+    radiologists segmented and labelled foci as suspicious or non-suspicious for malignancy. A DL-based
+    segmentation was developed with two independent CNNs. An anatomical prior guidance was applied to make the
+    DL framework focus on PSMA-avid lesions. Segmentation performance was evaluated by Dice, IoU, precision,
+    and recall. Classification model was constructed with multi-modal decision fusion framework evaluated by
+    accuracy, AUC, F1 score, precision, and recall. Automatic segmentation of suspicious lesions was improved
+    under prior guidance, with mean Dice, IoU, precision, and recall of 0.700, 0.566, 0.809, and 0.660 on the
+    internal test set and 0.680, 0.548, 0.749, and 0.740 on the external test set. Our multi-modal decision
+    fusion framework outperformed single-modal and multi-modal CNNs with accuracy, AUC, F1 score, precision,
+    and recall of 0.764, 0.863, 0.844, 0.841, and 0.847 in distinguishing suspicious and non-suspicious foci
+    on the internal test set and 0.796, 0.851, 0.865, 0.814, and 0.923 on the external test set. DL-based
+    lesion segmentation on PSMA PET is facilitated through our anatomical prior guidance strategy. Our
+    classification framework differentiates suspicious foci from those not suspicious for cancer with good
+    accuracy.
+  bibtex: |-
+    @article{li2024automated,
+      title     = {An automated deep learning-based framework for uptake segmentation and classification on {PSMA} {PET/CT} imaging of patients with prostate cancer},
+      author    = {Li, Yang and Imami, Maliha R. and Zhao, Linmei and Amindarolzarbi, Alireza and Mena, Esther and Leal, Jeffrey and Chen, Junyu and Gafita, Andrei and Voter, Andrew F. and Li, Xin and Du, Yong and Zhu, Chengzhang and Choyke, Peter L. and Zou, Beiji and Jiao, Zhicheng and Rowe, Steven P. and Pomper, Martin G. and Bai, Harrison X.},
+      journal   = {Journal of Imaging Informatics in Medicine},
+      volume    = {37},
+      number    = {5},
+      pages     = {2206--2215},
+      year      = {2024},
+      publisher = {Springer},
+      doi       = {10.1007/s10278-024-01104-y}
+    }
+
+- title: "Girth-based administered activity for pediatric 99mTc-DMSA SPECT"
+  authors: "Ye Li, Justin L. Brown, Jingyan Xu, Junyu Chen, Michael Ghaly, Monet Dugan, Xinhua Cao, Yong Du, Frederic H. Fahey, Wesley Bolch, George Sgouros, Eric C. Frey"
+  venue: "Medical Physics"
+  venue_short: "Med Phys"
+  year: 2024
+  type: journal
+  links:
+    paper: "https://doi.org/10.1002/mp.16602"
+  abstract: >-
+    BACKGROUND: Pediatric molecular imaging requires a balance between administering an activity that will
+    yield sufficient diagnostic image quality while maintaining patient radiation exposure at acceptable
+    levels. In current clinical practice, this balance is arrived at by the current North American Consensus
+    Guidelines in which patient weight is used to recommend the administered activity (AA). PURPOSE: We have
+    previously demonstrated that girth (waist circumference at the level of the kidneys) is better at
+    equalizing image quality than patient weight for pediatric Tc-99m DMSA renal function imaging. However,
+    the correlation between image quality (IQ), AA, and patient girth has not been rigorously and
+    systematically developed. In this work, we generate a series of curves showing the tradeoff between AA and
+    IQ as a function of patient girth, providing the data for standards bodies to develop the next generation
+    of dosing guideline for pediatric DMSA SPECT. METHODS: An anthropomorphic phantom series that included
+    variations in age (5, 10, and 15 years), gender (M, F), local body morphometry (5, 10, 50, 90, and 95th
+    girth percentiles), and kidney size (±15% standard size), was used to generate realistic SPECT
+    projections. A fixed and clinically challenging defect-to-organ volume percentage (0.49% of renal cortex
+    value) was used to model a focal defect with zero uptake (i.e., full local loss of renal function). Task-
+    based IQ assessment methods were used to rigorously measure IQ in terms of renal perfusion defect
+    detectability. This assessment was performed at multiple count levels (corresponding to various AAs) for
+    groups of patients that had similar girths and defect sizes. Receiver-operating characteristics (ROC)
+    analysis was applied; the area under the ROC curve (AUC) was used as a figure-of-merit for task
+    performance. Curves showing the tradeoff between AUC and AA were generated for these groups of phantoms.
+    RESULTS: Overall, the girth-based dosing method suggested different amounts of AA compared to weight-based
+    dosing for the phantoms that had a relatively large body weight but a small girth or phantoms with
+    relatively small bodyweight but large girth. Reductions of AA to 62.9% compared to weight-based dosing
+    guidelines can potentially be realized while maintaining a baseline (AUC = 0.80) IQ for certain 15-year-
+    olds who have a relatively small girth and large defect size. Note that the task-based IQ results are
+    heavily dependent on the simulated defect size for the defect detection task and the appropriate AUC value
+    must be decided by the physicians for this diagnostic task. These results are based purely on simulation
+    and are subject to future clinical validation. CONCLUSIONS: The study provides simulation-based IQ-AA data
+    for a girth-based dosing method for pediatric renal SPECT, suggesting that patient waist circumference at
+    the level of kidneys should be considered in selecting the AA needed to achieve an acceptable IQ. This
+    data may be useful for standards bodies to develop girth-based dosing guidelines.
+  bibtex: |-
+    @article{li2024girth,
+      title     = {Girth-based administered activity for pediatric $^{99m}${Tc-DMSA} {SPECT}},
+      author    = {Li, Ye and Brown, Justin L. and Xu, Jingyan and Chen, Junyu and Ghaly, Michael and Dugan, Monet and Cao, Xinhua and Du, Yong and Fahey, Frederic H. and Bolch, Wesley and Sgouros, George and Frey, Eric C.},
+      journal   = {Medical Physics},
+      volume    = {51},
+      number    = {2},
+      pages     = {1019--1033},
+      year      = {2024},
+      publisher = {Wiley},
+      doi       = {10.1002/mp.16602}
+    }
+
 - title: "Unsupervised learning of multi-modal affine registration for PET/CT"
   authors: "Junyu Chen, Yihao Liu, Shuwen Wei, Aaron Carass, Yong Du"
   venue: "IEEE Nuclear Science Symposium, Medical Imaging Conference and Room Temperature Semiconductor Detector Conference (NSS MIC RTSD)"
@@ -636,7 +959,7 @@
     }
 
 - title: "TransMorph: Transformer for unsupervised medical image registration"
-  authors: "Junyu Chen, Yong Du, Yufan He, William P. Segars, Ye Li, Eric C. Frey"
+  authors: "Junyu Chen, Eric C. Frey, Yufan He, William P. Segars, Ye Li, Yong Du"
   venue: "Medical Image Analysis"
   venue_short: "MedIA"
   year: 2022
@@ -660,7 +983,7 @@
   bibtex: |-
     @article{chen2022transmorph,
       title     = {{TransMorph}: {Transformer} for unsupervised medical image registration},
-      author    = {Chen, Junyu and Du, Yong and He, Yufan and Segars, William P. and Li, Ye and Frey, Eric C.},
+      author    = {Chen, Junyu and Frey, Eric C. and He, Yufan and Segars, William P. and Li, Ye and Du, Yong},
       journal   = {Medical Image Analysis},
       volume    = {82},
       pages     = {102615},

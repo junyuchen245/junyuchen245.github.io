@@ -15,7 +15,7 @@ Most content lives in small data files, so routine updates do not require touchi
 | Talks / posters | `_data/talks.yml` | Add at the top. Poster/slide PDFs go in `files/`. A YouTube `video` link shows a thumbnail tile; save the thumbnail as `images/talks/<video id>.jpg` (640×360). |
 | Software / project pages | `_data/projects.yml` | Cards on the home page. |
 | Bio, education, honors | `_pages/about.html` | Home page. |
-| CV | `_pages/cv.html` and `files/Junyu_CV_*.pdf` | Update the PDF link in `_pages/about.html`, `_pages/cv.html`, and `author.cv` in `_config.yml` when the CV is renamed. |
+| CV | `_pages/cv.html` and `files/Junyu_CV_*.pdf` | Drop the new PDF in `files/` and point `author.cv` in `_config.yml` at it; every CV button reads that setting. |
 | Teaching | `_pages/teaching.html` | Courses and lecture materials. |
 | Navigation | `_data/navigation.yml` | Masthead links. |
 | Profile photo and links | `_config.yml` (`author:`) | Avatar file is `images/junyu_chen.jpg`. |

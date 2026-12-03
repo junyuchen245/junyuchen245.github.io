@@ -1,7 +1,25 @@
 # Talks and presentations, newest first.
-# Fields: title, type (Invited Talk | Oral | Short Oral | Poster), venue, venue_url,
+# Fields: title, type (Invited Talk | Guest Lecture | Oral | Short Oral | Poster), venue, venue_url,
 #         when (free text, optional), authors (optional; "Junyu Chen" is bolded automatically),
 #         links: paper / poster / slides / video (any subset).
+
+- title: "Medical image registration in the era of AI"
+  type: "Invited Talk"
+  venue: "Medical Image Computing Seminar (webinar series)"
+  when: "December 2026"
+  authors: "Junyu Chen"
+
+- title: "Image registration and its evaluation: A population atlas construction perspective"
+  type: "Guest Lecture"
+  venue: "Advanced Image Processing (ECE 6357), Vanderbilt University"
+  when: "November 2026"
+  authors: "Junyu Chen"
+
+- title: "Learn2Reg: Advancing medical image registration through open data and open challenges"
+  type: "Invited Talk"
+  venue: "THRIVE-AI Workshop, Vanderbilt University (sponsored by the NSF National AI Research Resource)"
+  when: "August 2026"
+  authors: "Junyu Chen"
 
 - title: "Pretraining deformable image registration networks with random images"
   type: "Poster"
@@ -43,6 +61,35 @@
     paper: "https://arxiv.org/pdf/2403.05111"
     poster: "/files/ISBI24-JChen.pdf"
 
+- title: "Transformers for medical image registration"
+  type: "Invited Talk"
+  venue: "Shenzhen Institute of Advanced Technology (SIAT), Chinese Academy of Sciences"
+  when: "April 2024"
+  authors: "Junyu Chen"
+
+- title: "Deformable cross-attention transformer for medical image registration"
+  type: "Oral"
+  venue: "International Workshop on Machine Learning in Medical Imaging (MLMI) 2023"
+  venue_url: "https://doi.org/10.1007/978-3-031-45673-2_12"
+  when: "2023"
+  authors: "Junyu Chen, Yihao Liu, Yufan He, Yong Du"
+  links:
+    paper: "https://arxiv.org/abs/2303.06179"
+
+- title: "Constructing PET/CT atlas for PSMA dosimetry"
+  type: "Oral"
+  venue: "SNMMI Annual Meeting 2023"
+  when: "2023"
+  authors: "Junyu Chen, Jeffrey Leal, Steven P. Rowe, Martin G. Pomper, Yong Du"
+
+- title: "Transforming medical imaging with Transformers?"
+  type: "Invited Talk"
+  venue: "Cleerly Health"
+  when: "January 2023"
+  authors: "Junyu Chen"
+  links:
+    paper: "https://www.sciencedirect.com/science/article/abs/pii/S1361841523000233"
+
 - title: "A novel decoder for learning-based diffeomorphic image registration"
   type: "Invited Talk"
   venue: "MICCAI Learn2Reg 2022 Challenge"
@@ -81,7 +128,7 @@
   links:
     slides: "https://drive.google.com/file/d/103_BiDqfX5Gosw3D9H_R-lYnOKfzDVsm/view?usp=sharing"
 
-- title: "Medical image analysis in the era of deep learning"
+- title: "Deep learning methods for medical image analysis"
   type: "Invited Talk"
   venue: "Radiological Physics Division, Johns Hopkins Medical Institutions"
   venue_url: "https://www.hopkinsmedicine.org/radiology/research/divisions/radiological-physics/"
@@ -94,6 +141,7 @@
   type: "Invited Talk"
   venue: "PlenaryAI"
   venue_url: "https://www.plenaryai.com/"
+  when: "February 2022"
   authors: "Junyu Chen"
   links:
     slides: "https://drive.google.com/file/d/1XDm1S2Z5uAf3mDuachF4ceaaxjh6axf1/view?usp=sharing"

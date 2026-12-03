@@ -46,7 +46,7 @@
   thumb: "thumb.jpg"
   papers:
     - title: "TransMorph: Transformer for unsupervised medical image registration"
-      authors: "Junyu Chen, Yong Du, Yufan He, William P. Segars, Ye Li, Eric C. Frey"
+      authors: "Junyu Chen, Eric C. Frey, Yufan He, William P. Segars, Ye Li, Yong Du"
       venue: "Medical Image Analysis"
       year: 2022
       url: "https://www.sciencedirect.com/science/article/pii/S1361841522002432"

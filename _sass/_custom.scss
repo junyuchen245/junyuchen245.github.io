@@ -428,9 +428,15 @@ body {
     color: #4b5563;
   }
 
-  &--invited-talk {
+  &--invited-talk,
+  &--guest-lecture {
     background: #fef3c7;
     color: #92400e;
+  }
+
+  &--book {
+    background: #f3e8ff;
+    color: #6b21a8;
   }
 }
 
@@ -499,6 +505,8 @@ body {
     display: block;
     width: 100%;
     height: auto;
+    max-height: 260px;
+    object-fit: contain;
   }
 
   @media (max-width: 600px) {
@@ -1481,7 +1489,7 @@ button.chip-link {
   #mapmyvisitors-widget { display: block; margin: 0; padding: 0; border: 0; box-shadow: none; }
   .mapmyvisitors-map-container { padding: 0; }
   .mapmyvisitors-bottom-text { display: none !important; }
-  .mapmyvisitors-visitors, .mapmyvisitors-visitors * { color: $muted !important; }
+  .mapmyvisitors-visitors, .mapmyvisitors-visitors * { color: #dbe7ff !important; }
   .mapmyvisitors-map { display: block; }
 }
 
@@ -1950,7 +1958,10 @@ html[data-theme="dark"] {
   .badge--preprint,
   .badge--poster { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; }
 
-  .badge--invited-talk { background: rgba(251, 191, 36, 0.14); color: #fcd34d; }
+  .badge--invited-talk,
+  .badge--guest-lecture { background: rgba(251, 191, 36, 0.14); color: #fcd34d; }
+
+  .badge--book { background: rgba(192, 132, 252, 0.16); color: #d8b4fe; }
 
   .pub__note,
   .tf-alert,
