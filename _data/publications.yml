@@ -156,6 +156,8 @@
   type: journal
   links:
     paper: "https://doi.org/10.1016/j.scib.2026.05.044"
+  image: "pubs/SciBull_Atlas.jpg"
+  image_full: "pubs/SciBull_Atlas_full.jpg"
   abstract: >-
     Brain vasculature is an essential structural component of the brain and plays an important role in
     maintaining neural function. Its morphological alterations are increasingly implicated in physiological
@@ -218,7 +220,7 @@
       year      = {2026}
     }
 
-- title: "Artificial intelligence-based lesion characterization and outcome prediction of prostate cancer on [18F]DCFPyL PSMA imaging"
+- title: "Artificial intelligence-based lesion characterization and outcome prediction of prostate cancer on [<sup>18</sup>F]DCFPyL PSMA imaging"
   authors: "Linmei Zhao, Maliha R. Imami, Yuli Wang, Yitao Mao, Wen-Chi Hsu, Ruohua Chen, Esther Mena, Yang Li, Jingyi Tang, Jing Wu, Andrew F. Voter, Alireza Amindarolzarbi, Daniel Kargilis, Shadi Afyouni, Andrei Gafita, Junyu Chen, Bennett B. Chin, Jeffrey P. Leal, Yong Du, Gigin Lin, Zhicheng Jiao, Peter L. Choyke, Steven P. Rowe, Martin G. Pomper, Weihua Liao, Harrison X. Bai"
   venue: "Radiotherapy and Oncology"
   venue_short: "Radiother Oncol"
@@ -226,6 +228,8 @@
   type: journal
   links:
     paper: "https://doi.org/10.1016/j.radonc.2025.111265"
+  image: "pubs/RadOnc_PSMA.jpg"
+  image_full: "pubs/RadOnc_PSMA_full.jpg"
   abstract: >-
     BACKGROUND AND PURPOSE: Prostate cancer remains a significant clinical challenge, particularly in
     characterizing lesions and predicting patient outcomes. With the growing availability of advanced imaging
