@@ -20,7 +20,7 @@ description: "Shift and rotate a T2, PD or PET image against a T1 or CT and watc
   {% include demo-nav.html part="papers" current="multimodal" %}
 
   <div id="mmdemo" class="playground__app" data-samples="{{ base_path }}/assets/demos/multimodal/samples"
-       data-worker="{{ base_path }}/assets/js/demos/multimodal-worker.js">
+       data-worker="{{ base_path }}/assets/js/demos/multimodal-worker.js?v={{ site.time | date: '%s' }}">
     <div class="pg-status" id="mm-status" role="status" aria-live="polite">
       <div class="pg-status__bar"><div class="pg-status__fill" id="mm-progress"></div></div>
       <span id="mm-status-text">Loading&hellip;</span>
@@ -184,6 +184,6 @@ description: "Shift and rotate a T2, PD or PET image against a T1 or CT and watc
   {% include demo-nav.html part="bottom" current="multimodal" %}
 </div>
 
-<script src="{{ base_path }}/assets/js/demos/common.js"></script>
-<script src="{{ base_path }}/assets/js/demos/simkit.js"></script>
-<script src="{{ base_path }}/assets/js/demos/multimodal.js"></script>
+<script src="{{ base_path }}/assets/js/demos/common.js?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ base_path }}/assets/js/demos/simkit.js?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ base_path }}/assets/js/demos/multimodal.js?v={{ site.time | date: '%s' }}"></script>

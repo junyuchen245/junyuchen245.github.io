@@ -1,0 +1,25 @@
+{
+ "model": "unc2d_fp16w.onnx",
+ "inputs": [
+  "moving",
+  "fixed",
+  "seed"
+ ],
+ "outputs": [
+  "flow",
+  "nlogvar"
+ ],
+ "img_size": [
+  128,
+  128
+ ],
+ "classes": [
+  "background",
+  "RV",
+  "myocardium",
+  "LV"
+ ],
+ "mc_dropout": 0.15,
+ "params": 2637866,
+ "val_dice": 0.8262772156197621
+}

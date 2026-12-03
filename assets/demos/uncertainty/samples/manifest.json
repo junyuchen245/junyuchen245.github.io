@@ -1,0 +1,55 @@
+{
+ "size": [
+  128,
+  128
+ ],
+ "classes": [
+  "background",
+  "RV",
+  "myocardium",
+  "LV"
+ ],
+ "source": "ACDC (Bernard et al., IEEE TMI 2018), test patients, short-axis ED and ES, CC BY-NC-SA 4.0",
+ "samples": [
+  {
+   "id": "c0",
+   "patient": "patient102",
+   "slice": 21
+  },
+  {
+   "id": "c1",
+   "patient": "patient108",
+   "slice": 21
+  },
+  {
+   "id": "c2",
+   "patient": "patient114",
+   "slice": 19
+  },
+  {
+   "id": "c3",
+   "patient": "patient120",
+   "slice": 19
+  },
+  {
+   "id": "c4",
+   "patient": "patient126",
+   "slice": 18
+  },
+  {
+   "id": "c5",
+   "patient": "patient132",
+   "slice": 19
+  },
+  {
+   "id": "c6",
+   "patient": "patient138",
+   "slice": 19
+  },
+  {
+   "id": "c7",
+   "patient": "patient144",
+   "slice": 19
+  }
+ ]
+}

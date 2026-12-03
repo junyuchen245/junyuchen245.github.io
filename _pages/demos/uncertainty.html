@@ -1,0 +1,130 @@
+---
+layout: default
+title: "Registration Uncertainty"
+permalink: /demos/uncertainty/
+description: "Register cardiac MRI from end-diastole to end-systole with Monte Carlo dropout and see which uncertainty actually flags the errors in the propagated labels: transformation, appearance, epistemic or aleatoric segmentation uncertainty (Chen et al., ISBI 2024)."
+---
+{% include base_path %}
+
+<div id="main" role="main" class="playground">
+  {% include demo-nav.html part="top" current="uncertainty" %}
+  <header class="playground__header">
+    <h1 class="page__title">From Registration Uncertainty to Segmentation Uncertainty</h1>
+    <p class="playground__lead">
+      When a registration network is used to <strong>propagate labels</strong>, which uncertainty tells you where the labels are wrong?
+      This page registers a cardiac MRI slice from end-diastole to end-systole many times with <strong>Monte Carlo dropout</strong>, builds the four
+      uncertainty maps compared in our ISBI 2024 paper, and scores each against the actual label error, live, as the samples come in.
+      Paint noise or a blur onto either image to see the aleatoric uncertainty respond.
+    </p>
+  </header>
+  {% include demo-nav.html part="papers" current="uncertainty" %}
+
+  <div id="uqdemo" class="playground__app" data-assets="{{ base_path }}/assets/demos/uncertainty">
+    <div class="pg-status" id="uq-status" role="status" aria-live="polite">
+      <div class="pg-status__bar"><div class="pg-status__fill" id="uq-progress"></div></div>
+      <span id="uq-status-text">Loading&hellip;</span>
+    </div>
+
+    <div class="pg-controls uq-controls">
+      <fieldset class="pg-group">
+        <legend>Patient</legend>
+        <div class="pg-thumbs uq-thumbs" id="uq-thumbs"></div>
+        <span class="tf-lens-label">Direction</span>
+        <div class="pg-seg pg-seg--sm" id="uq-dir" role="radiogroup" aria-label="Direction">
+          <button type="button" class="is-active" data-dir="ed2es">ED &rarr; ES</button>
+          <button type="button" data-dir="es2ed">ES &rarr; ED</button>
+        </div>
+        <p class="pg-hint" id="uq-credit"></p>
+      </fieldset>
+      <fieldset class="pg-group">
+        <legend>Monte Carlo dropout</legend>
+        <label class="pg-slider"><span class="pg-slider__name">Samples <span class="pg-slider__val" id="uq-k-val"></span></span>
+          <input type="range" id="uq-k" min="2" max="30" step="1" value="12">
+          <span class="pg-slider__ends"><span>2</span><span>30</span></span></label>
+        <p class="pg-hint">Each sample is one forward pass with a different dropout mask (p = 0.15). The maps and scores update after every sample.</p>
+      </fieldset>
+      <fieldset class="pg-group">
+        <legend>Corrupt the images</legend>
+        <div class="pg-seg pg-seg--sm" id="uq-tool" role="radiogroup" aria-label="Brush">
+          <button type="button" class="is-active" data-tool="none">Off</button>
+          <button type="button" data-tool="noise">Noise</button>
+          <button type="button" data-tool="blur">Blur</button>
+          <button type="button" data-tool="erase">Erase</button>
+        </div>
+        <label class="pg-slider"><span class="pg-slider__name">Brush <span class="pg-slider__val" id="uq-brush-val"></span></span>
+          <input type="range" id="uq-brush" min="3" max="20" step="1" value="8"></label>
+        <p class="pg-hint">Paint on the moving or the fixed image; the samples rerun when you let go.</p>
+        <button type="button" class="chip-link" id="uq-clear">Undo all edits</button>
+      </fieldset>
+    </div>
+
+    <div class="uq-grid">
+      <figure class="pg-fig"><canvas id="uq-mov" width="128" height="128"></canvas><figcaption id="uq-cap-mov">Moving</figcaption></figure>
+      <figure class="pg-fig"><canvas id="uq-fix" width="128" height="128"></canvas><figcaption id="uq-cap-fix">Fixed</figcaption></figure>
+      <figure class="pg-fig pg-fig--result"><canvas id="uq-reg" width="128" height="128"></canvas><figcaption id="uq-cap-reg">Propagated labels</figcaption></figure>
+      <figure class="pg-fig uq-err"><canvas id="uq-err" width="128" height="128"></canvas><figcaption><strong>Label error</strong>: where the propagated labels are wrong</figcaption></figure>
+    </div>
+    <p class="pg-hint uq-legend"><i class="tf-sw" style="background:#3b82f6"></i>right ventricle &nbsp; <i class="tf-sw" style="background:#22c55e"></i>myocardium &nbsp;
+      <i class="tf-sw" style="background:#ef4444"></i>left ventricle. Maps below share one colour scale (black = low, white = high), each stretched between its own 1st and 99.5th percentiles.</p>
+
+    <h3 class="mm-h3">Four uncertainty maps</h3>
+    <div class="uq-grid uq-grid--maps">
+      <figure class="pg-fig uq-map uq-map--reg"><canvas id="uq-trans" width="128" height="128"></canvas>
+        <figcaption><strong>Transformation</strong> &middot; registration<br>variance of the displacement magnitude across samples</figcaption></figure>
+      <figure class="pg-fig uq-map uq-map--reg"><canvas id="uq-appea" width="128" height="128"></canvas>
+        <figcaption><strong>Appearance</strong> &middot; registration<br>mean squared intensity difference after warping</figcaption></figure>
+      <figure class="pg-fig uq-map uq-map--seg"><canvas id="uq-epi" width="128" height="128"></canvas>
+        <figcaption><strong>Epistemic</strong> &middot; segmentation<br>entropy of the propagated labels across samples</figcaption></figure>
+      <figure class="pg-fig uq-map uq-map--seg"><canvas id="uq-alc" width="128" height="128"></canvas>
+        <figcaption><strong>Aleatoric</strong> &middot; segmentation<br>variance predicted by the uncertainty head from the appearance error</figcaption></figure>
+    </div>
+
+    <section class="uq-score" aria-labelledby="uq-score-title">
+      <h3 id="uq-score-title" class="mm-h3">Which uncertainty points at the errors?</h3>
+      <div class="uq-bars" id="uq-bars"></div>
+      <p class="pg-hint">Pearson correlation between each map and the label error |true one-hot &minus; propagated probability|, computed per structure over all
+        pixels of this slice and averaged over the three structures, exactly as in the paper&rsquo;s evaluation.</p>
+    </section>
+  </div>
+
+  <section class="playground__about">
+    <h2 class="section-title">What you are looking at</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          Uncertainty for deep registration has usually meant <strong>transformation uncertainty</strong> (how much the deformation varies when the
+          network is sampled, here with Monte Carlo dropout) or <strong>appearance uncertainty</strong> (how badly the warped image matches the fixed one).
+          Both describe the registration. But when the deformation is used to carry labels from one image to another, what matters is whether the
+          labels end up wrong, and a region can deform consistently, or match well in intensity, while its labels are still misplaced.
+        </p>
+        <p>
+          Our ISBI 2024 paper adds two <strong>segmentation uncertainties</strong>. <em>Epistemic</em>: the entropy of the propagated labels across the
+          dropout samples. <em>Aleatoric</em>: a small network reads the appearance error and the decoder features and predicts a per-structure variance,
+          trained with a &beta;-weighted Gaussian negative log-likelihood of the propagated labels. The paper found that these track label errors much more
+          closely than the two registration uncertainties.
+        </p>
+      </div>
+      <div>
+        <h3 class="subsection-title">This page&rsquo;s model</h3>
+        <p>
+          A 2D TransMorph with Monte Carlo dropout and the paper&rsquo;s uncertainty head, trained for this page on short-axis ED&nbsp;&harr;&nbsp;ES slice pairs
+          from ACDC and M&amp;Ms with the released loss (local NCC + diffusion + Dice + &beta;-NLL). On 2,628 held-out test pairs (25 samples each) the
+          correlations with the label error were: epistemic 0.51, aleatoric 0.37, combined 0.55, transformation 0.19, appearance 0.10, the
+          same ordering as in the paper. Expect individual slices to vary.
+        </p>
+        <p class="pg-hint">
+          Differences from the released 3D model: 2D, smaller, a single displacement head instead of the 7-step time-varying field, and dropout masks drawn
+          from a hashed seed so the stochastic network runs in ONNX Runtime Web (7.5&nbsp;MB, on your device). Images: ACDC test patients
+          (Bernard et al., IEEE TMI 2018), CC BY-NC-SA 4.0; the slices shown here are shared under the same licence.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {% include demo-nav.html part="bottom" current="uncertainty" %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+<script src="{{ base_path }}/assets/js/demos/common.js?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ base_path }}/assets/js/demos/regkit.js?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ base_path }}/assets/js/demos/uncertainty.js?v={{ site.time | date: '%s' }}"></script>

@@ -91,6 +91,45 @@
       year: 2019
       url: "https://doi.org/10.1109/TMI.2019.2897538"
       role: "local NCC loss"
+- id: uncertainty
+  title: "From registration uncertainty to segmentation uncertainty"
+  short: "Registration uncertainty"
+  summary: "Register cardiac MRI from end-diastole to end-systole with Monte Carlo dropout and watch which uncertainty map lines up with the errors in the propagated labels. Paint noise or blur on the images to see the aleatoric uncertainty respond."
+  tags: ["Registration", "Uncertainty", "Cardiac MRI"]
+  icon: "fas fa-question-circle"
+  thumb: "thumb.jpg"
+  papers:
+    - title: "From registration uncertainty to segmentation uncertainty"
+      authors: "Junyu Chen, Yihao Liu, Shuwen Wei, Zhangxing Bian, Aaron Carass, Yong Du"
+      venue: "IEEE International Symposium on Biomedical Imaging (ISBI)"
+      year: 2024
+      url: "https://ieeexplore.ieee.org/document/10635251"
+      arxiv: "https://arxiv.org/abs/2403.05111"
+      code: "https://github.com/junyuchen245/Registration_Uncertainty"
+      role: "the method demonstrated (epistemic and aleatoric segmentation uncertainty)"
+      own: true
+      featured: true
+    - title: "TransMorph: Transformer for unsupervised medical image registration"
+      authors: "Junyu Chen, Eric C. Frey, Yufan He, William P. Segars, Ye Li, Yong Du"
+      venue: "Medical Image Analysis"
+      year: 2022
+      url: "https://www.sciencedirect.com/science/article/pii/S1361841522002432"
+      arxiv: "https://arxiv.org/abs/2111.10480"
+      code: "https://github.com/junyuchen245/TransMorph_Transformer_for_Medical_Image_Registration"
+      role: "the registration network and its Bayesian variant"
+      own: true
+    - title: "Dropout as a Bayesian approximation: Representing model uncertainty in deep learning"
+      authors: "Yarin Gal, Zoubin Ghahramani"
+      venue: "International Conference on Machine Learning (ICML)"
+      year: 2016
+      url: "https://proceedings.mlr.press/v48/gal16.html"
+      role: "Monte Carlo dropout"
+    - title: "Deep learning techniques for automatic MRI cardiac multi-structures segmentation and diagnosis: Is the problem solved?"
+      authors: "Olivier Bernard, Alain Lalande, Clement Zotti, Frederick Cervenansky, et al."
+      venue: "IEEE Transactions on Medical Imaging"
+      year: 2018
+      url: "https://doi.org/10.1109/TMI.2018.2837502"
+      role: "the ACDC images"
 - id: deformable-attention
   title: "Where do the attention windows look? Deformable cross-attention"
   short: "Deformable cross-attention"

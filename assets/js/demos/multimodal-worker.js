@@ -3,7 +3,7 @@
                  {type:'sweep', job}  {type:'race', job, start:{tx,ty,rot,scale}, local:bool}  {type:'stop'}
    Messages out: {type:'sweep', job, axis, i, x, values:{id: loss}} ... {type:'sweepDone', job}
                  {type:'race', job, id, T, err, evals, level, done} ... {type:'raceDone', job} */
-importScripts('simkit.js');
+importScripts('simkit.js' + (self.location.search || ''));   // same build version as the page
 var K = self.SimKit, P = null, job = 0;
 var IDS = ['mse', 'ncc', 'lncc', 'mi', 'mattes', 'mind', 'cr'];
 var AXES = { tx: range(-30, 30, 2), ty: range(-30, 30, 2), rot: range(-30, 30, 2) };

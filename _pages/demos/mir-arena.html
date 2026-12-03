@@ -120,6 +120,6 @@ loss = mse(warp(moving, flow), fixed) + 0.01 * smoothness(flow)</code></pre>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
-<script src="{{ base_path }}/assets/js/demos/common.js"></script>
-<script src="{{ base_path }}/assets/js/demos/regkit.js"></script>
-<script src="{{ base_path }}/assets/js/demos/mir-arena.js"></script>
+<script src="{{ base_path }}/assets/js/demos/common.js?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ base_path }}/assets/js/demos/regkit.js?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ base_path }}/assets/js/demos/mir-arena.js?v={{ site.time | date: '%s' }}"></script>
