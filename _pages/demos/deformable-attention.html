@@ -56,30 +56,35 @@ description: "See where the attention windows of a deformable cross-attention re
           <button type="button" data-head="0">1</button><button type="button" data-head="1">2</button>
           <button type="button" data-head="2">3</button><button type="button" data-head="3">4</button>
         </div>
+        <span class="tf-lens-label">Arrows</span>
+        <div class="pg-seg pg-seg--sm" id="da-arrows" role="radiogroup" aria-label="Arrows">
+          <button type="button" class="is-active" data-arrows="window">Hovered window</button>
+          <button type="button" data-arrows="all">Whole brain (sparse)</button>
+        </div>
         <span class="tf-lens-label">Arrow length</span>
         <div class="pg-seg pg-seg--sm" id="da-scale" role="radiogroup" aria-label="Arrow length">
-          <button type="button" class="is-active" data-scale="1">&times;1</button><button type="button" data-scale="2">&times;2</button><button type="button" data-scale="4">&times;4</button>
+          <button type="button" data-scale="1">&times;1</button><button type="button" class="is-active" data-scale="2">&times;2</button><button type="button" data-scale="4">&times;4</button>
         </div>
         <label class="pg-check"><input type="checkbox" id="da-show-off" checked> <i class="tf-sw" style="background:#22d3ee"></i>Window offsets</label>
         <label class="pg-check"><input type="checkbox" id="da-show-flow" checked> <i class="tf-sw" style="background:#f59e0b"></i>Predicted deformation</label>
-        <label class="pg-check"><input type="checkbox" id="da-show-win" checked> Window grid</label>
+        <label class="pg-check"><input type="checkbox" id="da-show-win"> Window grid</label>
       </fieldset>
     </div>
 
     <div class="da-grid">
-      <figure class="pg-fig"><canvas id="da-fixed" width="160" height="192"></canvas>
+      <figure class="pg-fig"><canvas id="da-fixed" width="480" height="576"></canvas>
         <figcaption>Fixed image with the block&rsquo;s attention windows. Hover to pick a window.</figcaption></figure>
-      <figure class="pg-fig"><canvas id="da-moving" width="160" height="192"></canvas>
+      <figure class="pg-fig"><canvas id="da-moving" width="480" height="576"></canvas>
         <figcaption id="da-cap-moving">Moving, misaligned</figcaption></figure>
       <figure class="pg-fig pg-fig--result"><canvas id="da-reg" width="160" height="192"></canvas>
         <figcaption id="da-cap-reg">Registered</figcaption></figure>
       <figure class="pg-fig"><canvas id="da-reg0" width="160" height="192"></canvas>
         <figcaption id="da-cap-reg0">Offsets set to zero</figcaption></figure>
     </div>
-    <p class="pg-hint da-legend">Left: each arrow starts at a token of the fixed image. <span class="da-c-off">Cyan</span>: where that token&rsquo;s query is sampled
+    <p class="pg-hint da-legend">Left: the hovered window (white outline) and, for each of its tokens, two arrows. <span class="da-c-off">Cyan</span>: where that token&rsquo;s query is sampled
       in the moving image (its learned offset). <span class="da-c-flow">Amber</span>: where the final deformation says the token corresponds.
-      Second panel: the hovered window (dashed) and its deformed footprint in the moving image, cyan dots = sampled positions, amber = the
-      deformation&rsquo;s correspondences. Fusion panels: fixed in green, moving in magenta.</p>
+      Second panel: the same window (dashed) and its deformed footprint in the moving image: the cyan outline and dots are where its queries are
+      sampled, the amber outline is where the deformation maps the window. Fusion panels: fixed in green, moving in magenta.</p>
 
     <dl class="pg-stats da-stats">
       <div><dt>Offsets vs deformation, correlation</dt><dd id="da-s-r">&ndash;</dd></div>

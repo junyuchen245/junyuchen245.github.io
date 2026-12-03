@@ -15,8 +15,8 @@
   var C_OFF = '#22d3ee', C_FLOW = '#f59e0b';
   var status = K.statusBar($('da-status'), $('da-status-text'), $('da-progress'));
   var S = {
-    sess: null, imgs: [], segs: [], mov: 2, fix: 7, p: { tx: 6, ty: -4, rot: 4 }, block: 's1', head: 'mean', scale: 1,
-    showOff: true, showFlow: true, showWin: true, res: null, res0: null, movImg: null, movSeg: null, hover: null, busy: false, pending: false
+    sess: null, imgs: [], segs: [], mov: 2, fix: 7, p: { tx: 6, ty: -4, rot: 4 }, block: 's1', head: 'mean', scale: 2,
+    showOff: true, showFlow: true, showWin: false, arrows: 'window', res: null, res0: null, movImg: null, movSeg: null, hover: null, busy: false, pending: false
   };
 
   /* ---------------------------------------------------------------- data + model */
@@ -87,51 +87,89 @@
   }
 
   /* ---------------------------------------------------------------- drawing */
-  function grayCanvas(cv, g) { K.paint(cv, K.grayRGB(g)); }
+  var Z = 3;                                            // overlay canvases are drawn at 3x the image resolution
+  var off1 = document.createElement('canvas'); off1.width = W; off1.height = H;
+  function base(cv, rgb) {                              // paint the image, then switch to image-pixel coordinates
+    K.paint(off1, rgb);
+    var ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off1, 0, 0, cv.width, cv.height); ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    return ctx;
+  }
   function fusion(cv, f, m) {
     var rgb = new Float32Array(N * 3);
     for (var i = 0; i < N; i++) { var a = Math.max(0, Math.min(1, f[i])) * 255, b = Math.max(0, Math.min(1, m[i])) * 255; rgb[i * 3] = b; rgb[i * 3 + 1] = a; rgb[i * 3 + 2] = b; }
     K.paint(cv, rgb);
   }
-  function arrow(ctx, y0, x0, y1, x1, col, sc) {
-    var k = sc || 1; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.1;
-    var ty = y0 + (y1 - y0) * k, tx = x0 + (x1 - x0) * k, ang = Math.atan2(ty - y0, tx - x0), L = Math.hypot(ty - y0, tx - x0);
+  function arrow(ctx, y0, x0, y1, x1, col, sc, lw) {
+    var k = sc || 1, ty = y0 + (y1 - y0) * k, tx = x0 + (x1 - x0) * k, ang = Math.atan2(ty - y0, tx - x0), L = Math.hypot(ty - y0, tx - x0), hd = Math.min(2.2, 0.45 * L);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 0.45;
     ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(tx, ty); ctx.stroke();
-    if (L > 2.5) { ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - 3 * Math.cos(ang - 0.45), ty - 3 * Math.sin(ang - 0.45)); ctx.lineTo(tx - 3 * Math.cos(ang + 0.45), ty - 3 * Math.sin(ang + 0.45)); ctx.closePath(); ctx.fill(); }
+    if (L > 0.8) { ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - hd * Math.cos(ang - 0.5), ty - hd * Math.sin(ang - 0.5)); ctx.lineTo(tx - hd * Math.cos(ang + 0.5), ty - hd * Math.sin(ang + 0.5)); ctx.closePath(); ctx.fill(); }
   }
   function drawWindows(ctx, b) {
-    var s = b.stride; ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1; ctx.beginPath();
-    for (var i = b.shift[0]; i < b.grid[0]; i += b.win[0]) { ctx.moveTo(0, i * s - 0.5); ctx.lineTo(W, i * s - 0.5); }
-    for (var j = b.shift[1]; j < b.grid[1]; j += b.win[1]) { ctx.moveTo(j * s - 0.5, 0); ctx.lineTo(j * s - 0.5, H); }
+    var s = b.stride; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 0.35; ctx.beginPath();
+    for (var i = b.shift[0]; i < b.grid[0]; i += b.win[0]) { ctx.moveTo(0, i * s); ctx.lineTo(W, i * s); }
+    for (var j = b.shift[1]; j < b.grid[1]; j += b.win[1]) { ctx.moveTo(j * s, 0); ctx.lineTo(j * s, H); }
     ctx.stroke();
+  }
+  function outline(ctx, b, tok, col, dash) {            // outer boundary of a set of tokens (handles cyclic wrap)
+    var set = {}; tok.forEach(function (t) { set[t[0] + ',' + t[1]] = 1; });
+    var s = b.stride; ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 0.5; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+    tok.forEach(function (t) {
+      var y = t[0] * s, x = t[1] * s;
+      if (!set[(t[0] - 1) + ',' + t[1]]) { ctx.moveTo(x, y); ctx.lineTo(x + s, y); }
+      if (!set[(t[0] + 1) + ',' + t[1]]) { ctx.moveTo(x, y + s); ctx.lineTo(x + s, y + s); }
+      if (!set[t[0] + ',' + (t[1] - 1)]) { ctx.moveTo(x, y); ctx.lineTo(x, y + s); }
+      if (!set[t[0] + ',' + (t[1] + 1)]) { ctx.moveTo(x + s, y); ctx.lineTo(x + s, y + s); }
+    });
+    ctx.stroke(); ctx.restore();
+  }
+  function perimeter(b, tok) {                          // window tokens in order around the window border
+    var wh = b.win[0], ww = b.win[1], at = {}, out = [];
+    tok.forEach(function (t) { at[t[2] + ',' + t[3]] = t; });
+    for (var v = 0; v < ww; v++) out.push(at['0,' + v]);
+    for (var u = 1; u < wh; u++) out.push(at[u + ',' + (ww - 1)]);
+    for (var v2 = ww - 2; v2 >= 0; v2--) out.push(at[(wh - 1) + ',' + v2]);
+    for (var u2 = wh - 2; u2 > 0; u2--) out.push(at[u2 + ',0']);
+    return out;
+  }
+  function poly(ctx, pts, col, dash) {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 0.55; if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); pts.forEach(function (p, k) { if (k) ctx.lineTo(p[1], p[0]); else ctx.moveTo(p[1], p[0]); }); ctx.closePath(); ctx.stroke(); ctx.restore();
   }
   function draw() {
     if (!S.res) return;
-    var b = blk(), off = S.res.off[S.block], flow = S.res.flow;
-    // fixed + windows + arrows
-    var cA = $('da-fixed'); grayCanvas(cA, S.imgs[S.fix]); var ctx = cA.getContext('2d');
-    if (S.showWin) drawWindows(ctx, b);
-    var step = S.block === 's1' ? 2 : 1, so = [], sf = [];
-    for (var i = 0; i < b.grid[0]; i += 1) for (var j = 0; j < b.grid[1]; j += 1) {
-      if (!brainTok(b, i, j)) continue;
-      var o = offsetAt(off, b, i, j), u = flowAt(flow, b, i, j), c = centre(b, i, j);
-      so.push(o[0] * b.stride, o[1] * b.stride); sf.push(u[0], u[1]);
-      if (i % step || j % step) continue;
-      if (S.showFlow) arrow(ctx, c[0], c[1], c[0] + u[0], c[1] + u[1], C_FLOW, S.scale);
-      if (S.showOff) arrow(ctx, c[0], c[1], c[0] + o[0] * b.stride, c[1] + o[1] * b.stride, C_OFF, S.scale);
-    }
-    // moving (misaligned) + hovered window footprint
-    var cB = $('da-moving'); grayCanvas(cB, S.movImg); var ctxB = cB.getContext('2d');
+    var b = blk(), off = S.res.off[S.block], flow = S.res.flow, so = [], sf = [];
     var hv = S.hover || [Math.floor(b.grid[0] * 0.45), Math.floor(b.grid[1] * 0.5)], tok = windowTokens(b, hv[0], hv[1]);
-    [ctx, ctxB].forEach(function (cx) {
-      cx.save(); cx.setLineDash([3, 2]); cx.strokeStyle = '#ffffff'; cx.lineWidth = 1;
-      tok.forEach(function (t) { cx.strokeRect(t[1] * b.stride - 0.5, t[0] * b.stride - 0.5, b.stride, b.stride); });
-      cx.restore();
-    });
-    tok.forEach(function (t) {
+    // fixed image: optional window grid, arrows (hovered window, or a sparse field), hovered window outline
+    var ctx = base($('da-fixed'), K.grayRGB(S.imgs[S.fix]));
+    if (S.showWin) drawWindows(ctx, b);
+    for (var i = 0; i < b.grid[0]; i++) for (var j = 0; j < b.grid[1]; j++) {
+      if (!brainTok(b, i, j)) continue;
+      var o = offsetAt(off, b, i, j), u = flowAt(flow, b, i, j); so.push(o[0] * b.stride, o[1] * b.stride); sf.push(u[0], u[1]);
+    }
+    var list = S.arrows === 'window' ? tok : [];
+    if (S.arrows === 'all') { var st = S.block === 's1' ? 3 : 2; for (var y = 0; y < b.grid[0]; y += st) for (var x = 0; x < b.grid[1]; x += st) if (brainTok(b, y, x)) list.push([y, x]); }
+    var lw = S.arrows === 'window' ? 0.55 : 0.4;
+    list.forEach(function (t) {
       var c = centre(b, t[0], t[1]), o = offsetAt(off, b, t[0], t[1]), u = flowAt(flow, b, t[0], t[1]);
-      ctxB.fillStyle = C_FLOW; ctxB.beginPath(); ctxB.arc(c[1] + u[1], c[0] + u[0], 1.6, 0, 2 * Math.PI); ctxB.fill();
-      ctxB.fillStyle = C_OFF; ctxB.beginPath(); ctxB.arc(c[1] + o[1] * b.stride, c[0] + o[0] * b.stride, 2.2, 0, 2 * Math.PI); ctxB.fill();
+      if (S.showFlow) arrow(ctx, c[0], c[1], c[0] + u[0], c[1] + u[1], C_FLOW, S.scale, lw);
+      if (S.showOff) arrow(ctx, c[0], c[1], c[0] + o[0] * b.stride, c[1] + o[1] * b.stride, C_OFF, S.scale, lw);
+    });
+    outline(ctx, b, tok, 'rgba(255,255,255,0.9)');
+    // moving image: the same window (dashed) and where its tokens sample (cyan) / correspond (amber)
+    var ctxB = base($('da-moving'), K.grayRGB(S.movImg));
+    outline(ctxB, b, tok, 'rgba(255,255,255,0.75)', [1.2, 1.2]);
+    var per = perimeter(b, tok), pOff = [], pFlow = [];
+    per.forEach(function (t) {
+      if (!t) return; var c = centre(b, t[0], t[1]), o = offsetAt(off, b, t[0], t[1]), u = flowAt(flow, b, t[0], t[1]);
+      pOff.push([c[0] + o[0] * b.stride, c[1] + o[1] * b.stride]); pFlow.push([c[0] + u[0], c[1] + u[1]]);
+    });
+    if (S.showFlow) poly(ctxB, pFlow, C_FLOW, [1.5, 1]);
+    if (S.showOff) poly(ctxB, pOff, C_OFF);
+    tok.forEach(function (t) {
+      var c = centre(b, t[0], t[1]), o = offsetAt(off, b, t[0], t[1]);
+      if (S.showOff) { ctxB.fillStyle = C_OFF; ctxB.beginPath(); ctxB.arc(c[1] + o[1] * b.stride, c[0] + o[0] * b.stride, 0.55, 0, 2 * Math.PI); ctxB.fill(); }
     });
     // registered (fusion) with and without offsets
     fusion($('da-reg'), S.imgs[S.fix], S.res.warped);
@@ -203,6 +241,7 @@
       seg('da-block', 'data-block', function (v) { S.block = v; S.hover = null; draw(); });
       seg('da-head', 'data-head', function (v) { S.head = v; draw(); });
       seg('da-scale', 'data-scale', function (v) { S.scale = +v; draw(); });
+      seg('da-arrows', 'data-arrows', function (v) { S.arrows = v; draw(); });
       $('da-show-off').addEventListener('change', function () { S.showOff = this.checked; draw(); });
       $('da-show-flow').addEventListener('change', function () { S.showFlow = this.checked; draw(); });
       $('da-show-win').addEventListener('change', function () { S.showWin = this.checked; draw(); });
