@@ -34,6 +34,63 @@
       year: 2021
       url: "https://arxiv.org/abs/2101.01035"
       role: "hypernetwork conditioning"
+- id: multimodal
+  title: "Similarity measures for multi-modal registration"
+  short: "Multi-modal similarity"
+  summary: "Shift and rotate a T2, PD or PET image against a T1 or CT and watch MSE, NCC, local NCC², MI, Mattes MI, MIND and the correlation ratio respond. Draw your own contrast, then race all seven in an affine registration."
+  tags: ["Registration", "Multi-modal", "No model needed"]
+  icon: "fas fa-adjust"
+  thumb: "thumb.jpg"
+  papers:
+    - title: "Correlation ratio for unsupervised learning of multi-modal deformable registration"
+      authors: "Xiaojian Chen, Yihao Liu, Shuwen Wei, Aaron Carass, Yong Du, Junyu Chen"
+      venue: "SPIE Medical Imaging: Image Processing"
+      year: 2025
+      url: "https://doi.org/10.1117/12.3047699"
+      arxiv: "https://arxiv.org/abs/2504.12265"
+      code: "https://github.com/junyuchen245/Correlation_Ratio"
+      role: "the differentiable correlation ratio demonstrated"
+      own: true
+      featured: true
+    - title: "Unsupervised learning of multi-modal affine registration for PET/CT"
+      authors: "Junyu Chen, Yihao Liu, Shuwen Wei, Aaron Carass, Yong Du"
+      venue: "IEEE Nuclear Science Symposium, Medical Imaging Conference and Room Temperature Semiconductor Detector Conference (NSS MIC RTSD)"
+      year: 2024
+      url: "https://ieeexplore.ieee.org/document/10655957"
+      arxiv: "https://arxiv.org/abs/2409.13863"
+      code: "https://github.com/junyuchen245/Correlation_Ratio"
+      role: "PET/CT affine registration with global then local CR"
+      own: true
+    - title: "The correlation ratio as a new similarity measure for multimodal image registration"
+      authors: "Alexis Roche, Grégoire Malandain, Xavier Pennec, Nicholas Ayache"
+      venue: "Medical Image Computing and Computer-Assisted Intervention (MICCAI)"
+      year: 1998
+      url: "https://doi.org/10.1007/BFb0056301"
+      role: "the correlation ratio"
+    - title: "Alignment by maximization of mutual information"
+      authors: "Paul Viola, William M. Wells III"
+      venue: "International Journal of Computer Vision"
+      year: 1997
+      url: "https://doi.org/10.1023/A:1007958904918"
+      role: "mutual information"
+    - title: "PET-CT image registration in the chest using free-form deformations"
+      authors: "David Mattes, David R. Haynor, Hubert Vesselle, Thomas K. Lewellen, William Eubank"
+      venue: "IEEE Transactions on Medical Imaging"
+      year: 2003
+      url: "https://doi.org/10.1109/TMI.2003.809072"
+      role: "Mattes mutual information"
+    - title: "Towards realtime multimodal fusion for image-guided interventions using self-similarities"
+      authors: "Mattias P. Heinrich, Mark Jenkinson, Bartlomiej W. Papież, Michael Brady, Julia A. Schnabel"
+      venue: "Medical Image Computing and Computer-Assisted Intervention (MICCAI)"
+      year: 2013
+      url: "https://doi.org/10.1007/978-3-642-40811-3_24"
+      role: "MIND-SSC"
+    - title: "VoxelMorph: A learning framework for deformable medical image registration"
+      authors: "Guha Balakrishnan, Amy Zhao, Mert R. Sabuncu, John Guttag, Adrian V. Dalca"
+      venue: "IEEE Transactions on Medical Imaging"
+      year: 2019
+      url: "https://doi.org/10.1109/TMI.2019.2897538"
+      role: "local NCC loss"
 - id: mir-arena
   title: "MIR model arena: one interface, many registration networks"
   short: "MIR arena"

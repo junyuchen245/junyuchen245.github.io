@@ -2017,3 +2017,77 @@ html[data-theme="dark"] {
     @include suffix(0.5 of 12);
   }
 }
+
+/*
+   Multi-modal similarity demo (/demos/multimodal/)
+   ========================================================================== */
+
+.mm-controls { grid-template-columns: 1.3fr 1.2fr 1.3fr; @media (max-width: 1000px) { grid-template-columns: 1fr 1fr; } @media (max-width: 600px) { grid-template-columns: 1fr; } }
+.mm-controls .pg-seg { flex-wrap: wrap; }
+.mm-thumbs { margin-top: 0.6em; }
+.mm-thumbs .pg-thumb img { display: block; width: 40px; height: 47px; object-fit: cover; }
+.mm-controls .chip-link { margin-top: 0.6em; }
+
+.mm-synth { margin: 0 0 1.1em; }
+.mm-synth__body {
+  display: flex; flex-wrap: wrap; gap: 1em; align-items: flex-start;
+  canvas { flex: 0 0 auto; width: 220px; max-width: 100%; border: 1px solid $line; border-radius: 8px; background: var(--card); touch-action: none; cursor: ns-resize; }
+  > div { flex: 1 1 260px; min-width: 0; }
+  p { margin: 0 0 0.6em; font-size: 0.88rem; }
+}
+
+.mm-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9em; align-items: start;
+  @media (max-width: 760px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.mm-jh__wrap { position: relative; padding-left: 1.1em; }
+.mm-jh canvas { image-rendering: pixelated; aspect-ratio: 1 / 1; }
+.mm-jh__y { position: absolute; left: -0.2em; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; white-space: nowrap; color: $muted; font-size: 0.72rem; width: 0; display: flex; justify-content: center; }
+
+.mm-table-wrap { margin-top: 1.1em; }
+.mm-table {
+  width: 100%; border-collapse: collapse; font-size: 0.86rem;
+  @media (max-width: 700px) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  th, td { padding: 0.4em 0.55em; border-bottom: 1px solid $line; text-align: left; }
+  th { color: $muted; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.is-cr td { font-weight: 600; }
+}
+.mm-bar-cell { width: 26%; }
+.mm-bar { display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; span { display: block; height: 100%; width: 0; border-radius: 4px; transition: width 0.15s ease; } }
+.mm-sw { display: inline-block; width: 10px; height: 10px; margin-right: 0.45em; border-radius: 2px; vertical-align: -1px; }
+
+.mm-h3 { margin: 1.4em 0 0.3em; font-size: 1.02rem; }
+.mm-legend { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.5em 0 0.6em; }
+.mm-chip {
+  padding: 0.2em 0.6em; border: 1px solid $line; border-radius: 999px; background: var(--card); color: $muted;
+  font-family: inherit; font-size: 0.76rem; cursor: pointer; opacity: 0.55;
+  &.is-on { color: $ink; opacity: 1; }
+}
+.mm-plots {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8em;
+  @media (max-width: 760px) { grid-template-columns: 1fr; }
+  canvas { width: 100%; height: auto; border: 1px solid $line; border-radius: 8px; background: var(--card); }
+}
+
+.mm-race { margin-top: 0.4em; p { font-size: 0.9rem; } .btn { margin-right: 0.6em; } }
+.mm-race__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 0.7em; margin-top: 0.6em; }
+.mm-card {
+  margin: 0; padding: 0.4em; border: 2px solid $line; border-radius: 10px; background: $surface; transition: border-color 0.2s ease;
+  canvas { display: block; width: 100%; height: auto; border-radius: 6px; background: #000; }
+  figcaption { display: flex; flex-direction: column; gap: 0.1em; margin-top: 0.35em; font-size: 0.76rem; line-height: 1.3; }
+  &.is-cr { box-shadow: 0 0 0 1px #e11d48 inset; }
+  &.is-ok { border-color: #16a34a; }
+  &.is-bad { border-color: #dc2626; }
+}
+.mm-card__name { font-weight: 600; color: $ink; }
+.mm-card__err { font-size: 0.95rem; font-weight: 700; font-variant-numeric: tabular-nums; color: $ink; }
+.mm-card__meta { color: $muted; }
+.mm-race__summary { margin-top: 0.7em; font-weight: 600; }
+
+html[data-theme="dark"] {
+  .mm-card.is-ok { border-color: #4ade80; }
+  .mm-card.is-bad { border-color: #f87171; }
+}
+.mm-race .pg-check { display: flex; gap: 0.45em; align-items: flex-start; input { margin: 0.2em 0 0; flex: 0 0 auto; } }
+.demo-card__more { padding-left: 1.35em; color: $muted; font-size: 0.78rem; font-style: italic; }

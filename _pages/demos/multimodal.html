@@ -1,0 +1,189 @@
+---
+layout: default
+title: "Multi-Modal Similarity"
+permalink: /demos/multimodal/
+description: "Shift and rotate a T2, PD or PET image against a T1 or CT and watch seven similarity measures respond, including the correlation ratio from our SPIE 2025 and NSS/MIC 2024 papers. Then let each one register the pair on its own. All losses are ports of the MIR toolkit, running in your browser."
+---
+{% include base_path %}
+
+<div id="main" role="main" class="playground">
+  {% include demo-nav.html part="top" current="multimodal" %}
+  <header class="playground__header">
+    <h1 class="page__title">Similarity Measures for Multi-Modal Registration</h1>
+    <p class="playground__lead">
+      Aligning a T2 scan to a T1 scan, or a PET to a CT, needs a loss that does not assume the two images look alike.
+      <strong>Shift and rotate the moving image</strong> and watch seven similarity measures from my <a href="https://github.com/junyuchen245/MIR">MIR toolkit</a>
+      respond, including the differentiable <strong>correlation ratio</strong> we introduced for learning-based multi-modal registration.
+      Then press <strong>Register with every loss</strong> and let each one align the pair on its own.
+    </p>
+  </header>
+  {% include demo-nav.html part="papers" current="multimodal" %}
+
+  <div id="mmdemo" class="playground__app" data-samples="{{ base_path }}/assets/demos/multimodal/samples"
+       data-worker="{{ base_path }}/assets/js/demos/multimodal-worker.js">
+    <div class="pg-status" id="mm-status" role="status" aria-live="polite">
+      <div class="pg-status__bar"><div class="pg-status__fill" id="mm-progress"></div></div>
+      <span id="mm-status-text">Loading&hellip;</span>
+    </div>
+
+    <div class="pg-controls mm-controls">
+      <fieldset class="pg-group">
+        <legend>Image pair</legend>
+        <div class="pg-seg pg-seg--sm" id="mm-pair" role="radiogroup" aria-label="Image pair">
+          <button type="button" class="is-active" data-pair="t2">T1 &larr; T2</button>
+          <button type="button" data-pair="pd">T1 &larr; PD</button>
+          <button type="button" data-pair="pet">CT &larr; PET</button>
+          <button type="button" data-pair="synth" title="Make your own contrast: moving = f(T1)">T1 &larr; f(T1)</button>
+        </div>
+        <div class="pg-thumbs mm-thumbs" id="mm-subjects" aria-label="Sample"></div>
+        <p class="pg-hint" id="mm-credit"></p>
+      </fieldset>
+
+      <fieldset class="pg-group">
+        <legend>Misalign the moving image</legend>
+        <label class="pg-slider"><span class="pg-slider__name">Shift left&ndash;right <span class="pg-slider__val" id="mm-tx-val"></span></span>
+          <input type="range" id="mm-tx" min="-30" max="30" step="1" value="0"></label>
+        <label class="pg-slider"><span class="pg-slider__name">Shift up&ndash;down <span class="pg-slider__val" id="mm-ty-val"></span></span>
+          <input type="range" id="mm-ty" min="-30" max="30" step="1" value="0"></label>
+        <label class="pg-slider"><span class="pg-slider__name">Rotation <span class="pg-slider__val" id="mm-rot-val"></span></span>
+          <input type="range" id="mm-rot" min="-30" max="30" step="1" value="0"></label>
+        <label class="pg-slider"><span class="pg-slider__name">Scale <span class="pg-slider__val" id="mm-scale-val"></span></span>
+          <input type="range" id="mm-scale" min="0.85" max="1.15" step="0.01" value="1"></label>
+        <button type="button" class="chip-link" id="mm-reset">Back to the true alignment</button>
+      </fieldset>
+
+      <fieldset class="pg-group">
+        <legend>Scoring and display</legend>
+        <span class="tf-lens-label">Pixels scored</span>
+        <div class="pg-seg pg-seg--sm" id="mm-region" role="radiogroup" aria-label="Pixels scored">
+          <button type="button" class="is-active" data-region="whole">Whole image (as in MIR)</button>
+          <button type="button" data-region="mask" id="mm-region-mask">Inside the brain only</button>
+        </div>
+        <span class="tf-lens-label">Overlay</span>
+        <div class="pg-seg pg-seg--sm" id="mm-view" role="radiogroup" aria-label="Overlay">
+          <button type="button" class="is-active" data-view="fusion">Colour fusion</button>
+          <button type="button" data-view="checker">Checkerboard</button>
+        </div>
+        <p class="pg-hint">Fusion: fixed in green, moving in magenta; they turn grey where both are bright.</p>
+      </fieldset>
+    </div>
+
+    <fieldset class="pg-group mm-synth" id="mm-synth" hidden>
+      <legend>Make your own contrast</legend>
+      <div class="mm-synth__body">
+        <canvas id="mm-curve" width="220" height="180" aria-label="Intensity mapping from T1 to the synthetic contrast"></canvas>
+        <div>
+          <p>The moving image is the same T1 slice with every brain intensity passed through this curve. Drag the five points.</p>
+          <div class="pg-seg pg-seg--sm" id="mm-curve-presets">
+            <button type="button" data-curve="identity">Identity</button>
+            <button type="button" class="is-active" data-curve="inverted">Inverted</button>
+            <button type="button" data-curve="vshape">V-shape</button>
+            <button type="button" data-curve="bump">Bump</button>
+            <button type="button" data-curve="steps">Zig-zag</button>
+          </div>
+          <p class="pg-hint">Monotonic curves keep local NCC&sup2; working. Non-monotonic ones (V-shape, bump, zig-zag) break everything that
+            assumes a linear relationship, while the correlation ratio and mutual information only need intensities to be predictable.</p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="mm-grid">
+      <figure class="pg-fig"><canvas id="mm-fixed" width="192" height="224"></canvas><figcaption id="mm-cap-fixed">Fixed</figcaption></figure>
+      <figure class="pg-fig"><canvas id="mm-moving" width="192" height="224"></canvas><figcaption id="mm-cap-moving">Moving</figcaption></figure>
+      <figure class="pg-fig pg-fig--result"><canvas id="mm-overlay" width="192" height="224"></canvas><figcaption>Overlay</figcaption></figure>
+      <figure class="pg-fig mm-jh">
+        <div class="mm-jh__wrap">
+          <span class="mm-jh__y" id="mm-jh-y">moving intensity</span>
+          <canvas id="mm-jh" width="64" height="64" aria-label="Joint intensity histogram"></canvas>
+        </div>
+        <figcaption><span id="mm-jh-x">fixed intensity</span><br>Joint histogram (log counts). Aligned pairs give sharp, curve-like clusters.</figcaption>
+      </figure>
+    </div>
+
+    <div class="mm-table-wrap">
+      <table class="mm-table">
+        <thead><tr><th>Loss</th><th class="num">Value now</th><th>Closeness to its best</th><th>Optimum of the sweeps below</th><th class="num">Capture</th></tr></thead>
+        <tbody id="mm-table"></tbody>
+      </table>
+      <p class="pg-hint">Values are MIR losses (lower is better) at half resolution. &ldquo;Closeness&rdquo; rescales each loss between the worst and best
+        values of its sweeps. Capture: how far the shift can go before the loss stops decreasing towards the true alignment.</p>
+    </div>
+
+    <section class="mm-land" aria-labelledby="mm-land-title">
+      <h3 id="mm-land-title" class="mm-h3">Loss landscapes</h3>
+      <p class="pg-hint" id="mm-sweep-status"></p>
+      <div class="mm-legend" id="mm-legend"></div>
+      <div class="mm-plots">
+        <canvas id="mm-sw-tx" width="340" height="190"></canvas>
+        <canvas id="mm-sw-ty" width="340" height="190"></canvas>
+        <canvas id="mm-sw-rot" width="340" height="190"></canvas>
+      </div>
+      <p class="pg-hint">Each loss is evaluated while one transformation parameter is swept and the others stay at the true alignment (dashed line); the
+        amber line is your slider. Every curve is rescaled to [0, 1], so compare shapes, not heights. A good loss has its minimum on the dashed line and a wide valley around it.</p>
+    </section>
+
+    <section class="mm-race" aria-labelledby="mm-race-title">
+      <h3 id="mm-race-title" class="mm-h3">Registration race</h3>
+      <p>The moving image gets a random misalignment (up to &plusmn;15&nbsp;px, &plusmn;15&deg;, &plusmn;8% scale). Each loss then drives the same
+        affine optimizer (a coordinate pattern search, coarse to fine) from the same start. A run counts as a success if it ends within 2&nbsp;px of the true alignment.</p>
+      <label class="pg-check"><input type="checkbox" id="mm-local" checked> Refine the correlation ratio and MI with their local, patch-based versions at the fine level,
+        as in our PET/CT paper</label>
+      <p><button type="button" class="btn btn--primary" id="mm-race-go"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Register with every loss</button>
+        <span class="pg-hint" id="mm-race-start"></span></p>
+      <div class="mm-race__grid" id="mm-race-grid"></div>
+      <p class="mm-race__summary" id="mm-race-summary" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="playground__about">
+    <h2 class="section-title">What you are looking at</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          <strong>MSE and NCC</strong> assume the two images share intensities, or at least a linear relationship. That holds for T1 against T1, but
+          T2 inverts the contrast (CSF is dark in T1 and bright in T2), and PET shows metabolism rather than anatomy. On T1&nbsp;&larr;&nbsp;T2 both
+          put their optimum at the wrong place. On PD and PET they often still work, because a bright head or body on a dark background is a strong
+          cue for any loss; switch <em>Pixels scored</em> to the inside of the brain and the cue disappears.
+        </p>
+        <p>
+          <strong>Local NCC&sup2;</strong> is the VoxelMorph-style loss most learning-based methods call NCC. It squares the correlation in each 9&times;9
+          window, so a locally <em>inverted</em> relationship counts as a perfect match. That makes it surprisingly robust to T1&nbsp;&larr;&nbsp;T2; the
+          non-monotonic curves in <em>Make your own contrast</em> show where it stops working.
+        </p>
+        <p>
+          <strong>Mutual information</strong> (Gaussian Parzen window) and <strong>Mattes MI</strong> (B-spline Parzen window) ask only that one image
+          tells you something about the other, through the joint histogram. <strong>MIND-SSC</strong> compares local self-similarity patterns instead of
+          intensities, which makes it modality independent.
+        </p>
+      </div>
+      <div>
+        <h3 class="subsection-title">The correlation ratio</h3>
+        <p>
+          The correlation ratio (Roche et al., 1998) measures how much of one image&rsquo;s variance is explained by the other&rsquo;s intensities:
+          &eta;&sup2;(X|Y) = Var(E[X|Y]) / Var(X). It equals 1 when X is any function of Y, monotonic or not, and needs only one conditional mean per
+          intensity bin, so it is cheaper than MI (about 3&nbsp;ms against 8&nbsp;ms here). Our papers make it differentiable with a Parzen window, use it
+          symmetrically, and train networks with it: deformable T1/T2 registration in the SPIE 2025 paper, and PET/CT affine registration in the NSS/MIC
+          2024 paper, where a global loss is followed by a local, patch-based one for instance-specific refinement.
+        </p>
+        <h3 class="subsection-title">How this page computes it</h3>
+        <p>
+          All seven losses are JavaScript ports of the MIR modules (<code>CorrRatio</code>, <code>LocalCorrRatio</code>, <code>MutualInformation</code>,
+          <code>localMutualInformation</code>, <code>MattesMutualInformation</code>, <code>NCC_vxm</code>, and a 2D version of <code>MIND_loss</code>);
+          on real image pairs they match the PyTorch values to within 10<sup>&minus;4</sup> relative error. They run at half resolution in a web worker,
+          on single 2D slices. That is a harder setting than the 3D volumes in the papers: one coronal PET/CT slice holds far less joint-intensity
+          information than a whole body, which is where the global&nbsp;&rarr;&nbsp;local refinement matters most.
+        </p>
+        <p class="pg-hint">
+          Brain images: <a href="https://brain-development.org/ixi-dataset/">IXI</a> (CC BY-SA 3.0); co-registered T1/T2/PD volumes preprocessed by Yihao Liu (JHU).
+          PET/CT: <a href="https://doi.org/10.7937/gkr0-xv29">autoPET FDG-PET/CT</a> (Gatidis &amp; K&uuml;stner, CC BY 4.0), negative-control studies.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {% include demo-nav.html part="bottom" current="multimodal" %}
+</div>
+
+<script src="{{ base_path }}/assets/js/demos/common.js"></script>
+<script src="{{ base_path }}/assets/js/demos/simkit.js"></script>
+<script src="{{ base_path }}/assets/js/demos/multimodal.js"></script>

@@ -3,7 +3,7 @@ layout: single
 author_profile: true
 title: "Interactive Demos"
 permalink: /demos/
-description: "Methods from Junyu Chen's papers, running live in your browser: image registration with spatially varying regularization and fuzzy-clustering segmentation for SPECT/CT."
+description: "Methods from Junyu Chen's papers and his MIR toolkit, running live in your browser: spatially varying regularization, multi-modal similarity measures, a registration model arena, transformation models and fuzzy-clustering segmentation for SPECT/CT."
 ---
 {% include base_path %}
 
@@ -21,7 +21,8 @@ description: "Methods from Junyu Chen's papers, running live in your browser: im
       <h2 class="demo-card__title"><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</h2>
       <p class="demo-card__summary">{{ d.summary }}</p>
       <ul class="demo-card__papers">
-        {% for p in d.papers %}<li class="{% if p.own %}is-own{% endif %}{% if p.featured %} is-featured{% endif %}"><i class="fas fa-file-alt" aria-hidden="true"></i> <span class="demo-card__ptitle">{{ p.title }}</span> <span class="demo-card__pvenue">{{ p.venue }}, {{ p.year }}</span></li>{% endfor %}
+        {% for p in d.papers limit: 3 %}<li class="{% if p.own %}is-own{% endif %}{% if p.featured %} is-featured{% endif %}"><i class="fas fa-file-alt" aria-hidden="true"></i> <span class="demo-card__ptitle">{{ p.title }}</span> <span class="demo-card__pvenue">{{ p.venue }}, {{ p.year }}</span></li>{% endfor %}
+        {% assign extra = d.papers | size | minus: 3 %}{% if extra > 0 %}<li class="demo-card__more">+ {{ extra }} more on the demo page</li>{% endif %}
       </ul>
       <span class="demo-card__cta">Open demo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
     </div>
@@ -30,6 +31,6 @@ description: "Methods from Junyu Chen's papers, running live in your browser: im
 </div>
 
 <p class="muted demo-fineprint">
-  Demos are illustrations: the networks are small 2D models trained for these pages, not the 3D models evaluated in the papers.
+  Demos are illustrations: the networks are small 2D models trained for these pages, and everything runs on single 2D slices, not the 3D volumes evaluated in the papers.
   Data sources and licences are listed on each demo page.
 </p>

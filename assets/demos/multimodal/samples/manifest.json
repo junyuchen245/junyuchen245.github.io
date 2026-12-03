@@ -1,0 +1,94 @@
+{
+ "size": [
+  224,
+  192
+ ],
+ "brain": [
+  {
+   "id": "brain0",
+   "kind": "brain",
+   "subject": "IXI064-Guys",
+   "slice": 84,
+   "modalities": [
+    "T1",
+    "T2",
+    "PD"
+   ]
+  },
+  {
+   "id": "brain1",
+   "kind": "brain",
+   "subject": "IXI083-HH",
+   "slice": 96,
+   "modalities": [
+    "T1",
+    "T2",
+    "PD"
+   ]
+  },
+  {
+   "id": "brain2",
+   "kind": "brain",
+   "subject": "IXI077-Guys",
+   "slice": 108,
+   "modalities": [
+    "T1",
+    "T2",
+    "PD"
+   ]
+  },
+  {
+   "id": "brain3",
+   "kind": "brain",
+   "subject": "IXI127-HH",
+   "slice": 90,
+   "modalities": [
+    "T1",
+    "T2",
+    "PD"
+   ]
+  }
+ ],
+ "petct": [
+  {
+   "id": "petct0",
+   "kind": "petct",
+   "subject": "048981112f",
+   "modalities": [
+    "CT",
+    "PET"
+   ]
+  },
+  {
+   "id": "petct1",
+   "kind": "petct",
+   "subject": "1781ba966c",
+   "modalities": [
+    "CT",
+    "PET"
+   ]
+  },
+  {
+   "id": "petct2",
+   "kind": "petct",
+   "subject": "2716c9bfff",
+   "modalities": [
+    "CT",
+    "PET"
+   ]
+  },
+  {
+   "id": "petct3",
+   "kind": "petct",
+   "subject": "34d3efa936",
+   "modalities": [
+    "CT",
+    "PET"
+   ]
+  }
+ ],
+ "credits": {
+  "brain": "IXI dataset (brain-development.org/ixi-dataset), CC BY-SA 3.0; co-registered T1/T2/PD volumes preprocessed by Yihao Liu (JHU IACL)",
+  "petct": "autoPET FDG-PET/CT (Gatidis & Kuestner, TCIA, doi:10.7937/gkr0-xv29), CC BY 4.0; negative-control studies"
+ }
+}
