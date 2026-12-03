@@ -7,8 +7,8 @@
 {% assign bib_id = pub.title | slugify | truncate: 48, "" %}
 <article class="pub{% if include.compact %} pub--compact{% endif %}" data-type="{{ pub.type | default: 'journal' }}">
   {% if pub.image %}
-  <a class="pub__thumb" href="{{ base_path }}/images/{{ pub.image_full | default: pub.image }}" title="{{ pub.title | escape }}">
-    <img src="{{ base_path }}/images/{{ pub.image }}" alt="Figure from: {{ pub.title | escape }}" loading="lazy">
+  <a class="pub__thumb" href="{{ base_path }}/images/{{ pub.image_full | default: pub.image }}" title="{{ pub.title | strip_html | escape }}">
+    <img src="{{ base_path }}/images/{{ pub.image }}" alt="Figure from: {{ pub.title | strip_html | escape }}" loading="lazy">
   </a>
   {% endif %}
   <div class="pub__body">

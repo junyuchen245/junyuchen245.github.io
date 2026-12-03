@@ -117,6 +117,9 @@
   type: journal
   links:
     paper: "https://ieeexplore.ieee.org/document/11520956"
+    pdf: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13574366/pdf/nihms-2195326.pdf"
+  image: "pubs/DSHARP.jpg"
+  image_full: "pubs/DSHARP_full.jpg"
   abstract: >-
     Tagged magnetic resonance imaging (tMRI) is a valuable tool for visualizing and quantifying tissue
     deformation in vivo. Its use is often hampered, however, by tag fading, long computation times, and the
@@ -695,6 +698,8 @@
   type: journal
   links:
     paper: "https://doi.org/10.1007/s10278-024-01104-y"
+    pdf: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11522269/pdf/10278_2024_Article_1104.pdf"
+  image: "pubs/PSMA_UptakeSeg.jpg"
   abstract: >-
     Uptake segmentation and classification on PSMA PET/CT are important for automating whole-body tumor burden
     determinations. We developed and evaluated an automated deep learning (DL)-based framework that segments
@@ -727,7 +732,7 @@
       doi       = {10.1007/s10278-024-01104-y}
     }
 
-- title: "Girth-based administered activity for pediatric 99mTc-DMSA SPECT"
+- title: "Girth-based administered activity for pediatric <sup>99m</sup>Tc-DMSA SPECT"
   authors: "Ye Li, Justin L. Brown, Jingyan Xu, Junyu Chen, Michael Ghaly, Monet Dugan, Xinhua Cao, Yong Du, Frederic H. Fahey, Wesley Bolch, George Sgouros, Eric C. Frey"
   venue: "Medical Physics"
   venue_short: "Med Phys"
@@ -735,6 +740,9 @@
   type: journal
   links:
     paper: "https://doi.org/10.1002/mp.16602"
+    pdf: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10799972/pdf/nihms-1916256.pdf"
+  image: "pubs/Girth_DMSA.jpg"
+  image_full: "pubs/Girth_DMSA_full.jpg"
   abstract: >-
     BACKGROUND: Pediatric molecular imaging requires a balance between administering an activity that will
     yield sufficient diagnostic image quality while maintaining patient radiation exposure at acceptable
