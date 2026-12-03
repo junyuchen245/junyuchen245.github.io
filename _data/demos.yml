@@ -91,6 +91,45 @@
       year: 2019
       url: "https://doi.org/10.1109/TMI.2019.2897538"
       role: "local NCC loss"
+- id: deformable-attention
+  title: "Where do the attention windows look? Deformable cross-attention"
+  short: "Deformable cross-attention"
+  summary: "Misalign a brain MRI slice and see where the windows of a deformable cross-attention registration network move, next to the deformation it predicts. Switch the learned offsets off and watch the registration get worse."
+  tags: ["Registration", "Transformers", "Interpretability"]
+  icon: "fas fa-th"
+  thumb: "thumb.jpg"
+  papers:
+    - title: "Deformable cross-attention transformer for medical image registration"
+      authors: "Junyu Chen, Yihao Liu, Yufan He, Yong Du"
+      venue: "Machine Learning in Medical Imaging (MLMI), MICCAI"
+      year: 2023
+      url: "https://doi.org/10.1007/978-3-031-45673-2_12"
+      arxiv: "https://arxiv.org/abs/2303.06179"
+      code: "https://github.com/junyuchen245/TransMorph_DCA"
+      role: "the method demonstrated (deformable window cross-attention)"
+      own: true
+      featured: true
+    - title: "TransMorph: Transformer for unsupervised medical image registration"
+      authors: "Junyu Chen, Eric C. Frey, Yufan He, William P. Segars, Ye Li, Yong Du"
+      venue: "Medical Image Analysis"
+      year: 2022
+      url: "https://www.sciencedirect.com/science/article/pii/S1361841522002432"
+      arxiv: "https://arxiv.org/abs/2111.10480"
+      code: "https://github.com/junyuchen245/TransMorph_Transformer_for_Medical_Image_Registration"
+      role: "the registration backbone"
+      own: true
+    - title: "Swin Transformer: Hierarchical vision Transformer using shifted windows"
+      authors: "Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, Baining Guo"
+      venue: "IEEE/CVF International Conference on Computer Vision (ICCV)"
+      year: 2021
+      url: "https://doi.org/10.1109/ICCV48922.2021.00986"
+      role: "windowed attention"
+    - title: "Vision Transformer with deformable attention"
+      authors: "Zhuofan Xia, Xuran Pan, Shiji Song, Li Erran Li, Gao Huang"
+      venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+      year: 2022
+      url: "https://doi.org/10.1109/CVPR52688.2022.00475"
+      role: "deformable attention offsets"
 - id: mir-arena
   title: "MIR model arena: one interface, many registration networks"
   short: "MIR arena"

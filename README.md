@@ -45,6 +45,7 @@ Pages that use LaTeX need `mathjax: true` in their front matter; MathJax is not 
 | Fuzzy-clustering SPECT segmentation | `_pages/demos/fuzzy-segmentation.html`, `assets/js/demos/fuzzy-segmentation.js`, `assets/demos/fuzzy-segmentation/` |
 | MIR model arena (6 MIR models side by side; reuses the registration demo's samples) | `_pages/demos/mir-arena.html`, `assets/js/demos/mir-arena.js`, `assets/demos/mir-arena/` |
 | Transformation explorer (displacement vs. SVF; no model) | `_pages/demos/transformations.html`, `assets/js/demos/transformations.js`, `assets/demos/transformations/` |
+| Deformable cross-attention (2D DWin-TransMorph, block offsets vs. predicted flow, zero-offset ablation) | `_pages/demos/deformable-attention.html`, `assets/js/demos/deformable-attention.js`, `assets/demos/deformable-attention/` (training/analysis: `../GitHub_IO_playground/dca/`) |
 | Multi-modal similarity (7 MIR losses ported to JS, landscapes, affine race; no model) | `_pages/demos/multimodal.html`, `assets/js/demos/simkit.js` (losses + affine optimizer), `assets/js/demos/multimodal.js`, `assets/js/demos/multimodal-worker.js`, `assets/demos/multimodal/` |
 
 Each `assets/demos/<id>/` holds `models/` (ONNX + JSON metadata the page reads), `samples/` (images + `manifest.json`) and

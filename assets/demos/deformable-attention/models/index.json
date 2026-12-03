@@ -1,0 +1,65 @@
+{
+ "model": "dca2d_fp16w.onnx",
+ "inputs": [
+  "moving",
+  "fixed",
+  "gain"
+ ],
+ "outputs": [
+  "flow",
+  "offsets_s1",
+  "offsets_s2"
+ ],
+ "img_size": [
+  192,
+  160
+ ],
+ "blocks": [
+  {
+   "name": "offsets_s1",
+   "stage": 1,
+   "block": 2,
+   "stride": 4,
+   "grid": [
+    48,
+    40
+   ],
+   "window": [
+    6,
+    5
+   ]
+  },
+  {
+   "name": "offsets_s2",
+   "stage": 2,
+   "block": 2,
+   "stride": 8,
+   "grid": [
+    24,
+    20
+   ],
+   "window": [
+    6,
+    5
+   ]
+  }
+ ],
+ "heads": 4,
+ "train_misalignment": {
+  "rot_deg": 5,
+  "scale": 0.05,
+  "trans_px": 8
+ },
+ "val_dice": {
+  "aligned": {
+   "dice": 0.5885417382452768,
+   "dice_before": 0.4616443702796499,
+   "fold_pct": 2.763344089811047
+  },
+  "misaligned": {
+   "dice": 0.514969903259736,
+   "dice_before": 0.28460487208174357,
+   "fold_pct": 3.8782968247930207
+  }
+ }
+}

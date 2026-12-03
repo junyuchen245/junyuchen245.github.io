@@ -1,0 +1,133 @@
+---
+layout: default
+title: "Deformable Cross-Attention"
+permalink: /demos/deformable-attention/
+description: "See where the attention windows of a deformable cross-attention registration network (TransMorph-DCA, MLMI 2023) look: misalign a brain MRI slice, compare each window's learned offsets with the deformation the network predicts, and switch the offsets off."
+---
+{% include base_path %}
+
+<div id="main" role="main" class="playground">
+  {% include demo-nav.html part="top" current="deformable-attention" %}
+  <header class="playground__header">
+    <h1 class="page__title">Where Do the Attention Windows Look?</h1>
+    <p class="playground__lead">
+      In <strong>deformable cross-attention</strong>, each attention window of one image does not have to look at the same place in the other image:
+      a small network predicts an offset for every token, and the window is resampled there before attention. This page runs a 2D version of
+      TransMorph-DCA, trained for this page, on brain MRI. <strong>Misalign the moving image</strong>, then compare where a block&rsquo;s windows
+      move (cyan) with the deformation the network finally predicts (amber), and see what happens when the offsets are switched off.
+    </p>
+  </header>
+  {% include demo-nav.html part="papers" current="deformable-attention" %}
+
+  <div id="dademo" class="playground__app" data-assets="{{ base_path }}/assets/demos/deformable-attention"
+       data-samples="{{ base_path }}/assets/demos/registration/samples">
+    <div class="pg-status" id="da-status" role="status" aria-live="polite">
+      <div class="pg-status__bar"><div class="pg-status__fill" id="da-progress"></div></div>
+      <span id="da-status-text">Loading&hellip;</span>
+    </div>
+
+    <div class="pg-controls da-controls">
+      <fieldset class="pg-group">
+        <legend>Image pair</legend>
+        <div class="pg-pick"><span class="pg-pick__label">Moving</span><div class="pg-thumbs" id="da-thumbs-mov"></div></div>
+        <div class="pg-pick"><span class="pg-pick__label">Fixed</span><div class="pg-thumbs" id="da-thumbs-fix"></div></div>
+      </fieldset>
+      <fieldset class="pg-group">
+        <legend>Misalign the moving image</legend>
+        <label class="pg-slider"><span class="pg-slider__name">Shift left&ndash;right <span class="pg-slider__val" id="da-tx-val"></span></span>
+          <input type="range" id="da-tx" min="-14" max="14" step="1"></label>
+        <label class="pg-slider"><span class="pg-slider__name">Shift up&ndash;down <span class="pg-slider__val" id="da-ty-val"></span></span>
+          <input type="range" id="da-ty" min="-14" max="14" step="1"></label>
+        <label class="pg-slider"><span class="pg-slider__name">Rotation <span class="pg-slider__val" id="da-rot-val"></span></span>
+          <input type="range" id="da-rot" min="-10" max="10" step="1"></label>
+        <button type="button" class="chip-link" id="da-random">Random misalignment</button>
+        <p class="pg-hint" id="da-range" hidden>Beyond the training range (&plusmn;8&nbsp;px, &plusmn;5&deg;): expect a weaker result.</p>
+      </fieldset>
+      <fieldset class="pg-group">
+        <legend>What to show</legend>
+        <span class="tf-lens-label">Block</span>
+        <div class="pg-seg pg-seg--sm" id="da-block" role="radiogroup" aria-label="Block">
+          <button type="button" class="is-active" data-block="s1">Stage 1 &middot; 4&nbsp;px tokens</button>
+          <button type="button" data-block="s2">Stage 2 &middot; 8&nbsp;px tokens</button>
+        </div>
+        <span class="tf-lens-label">Attention head</span>
+        <div class="pg-seg pg-seg--sm" id="da-head" role="radiogroup" aria-label="Head">
+          <button type="button" class="is-active" data-head="mean">Mean</button>
+          <button type="button" data-head="0">1</button><button type="button" data-head="1">2</button>
+          <button type="button" data-head="2">3</button><button type="button" data-head="3">4</button>
+        </div>
+        <span class="tf-lens-label">Arrow length</span>
+        <div class="pg-seg pg-seg--sm" id="da-scale" role="radiogroup" aria-label="Arrow length">
+          <button type="button" class="is-active" data-scale="1">&times;1</button><button type="button" data-scale="2">&times;2</button><button type="button" data-scale="4">&times;4</button>
+        </div>
+        <label class="pg-check"><input type="checkbox" id="da-show-off" checked> <i class="tf-sw" style="background:#22d3ee"></i>Window offsets</label>
+        <label class="pg-check"><input type="checkbox" id="da-show-flow" checked> <i class="tf-sw" style="background:#f59e0b"></i>Predicted deformation</label>
+        <label class="pg-check"><input type="checkbox" id="da-show-win" checked> Window grid</label>
+      </fieldset>
+    </div>
+
+    <div class="da-grid">
+      <figure class="pg-fig"><canvas id="da-fixed" width="160" height="192"></canvas>
+        <figcaption>Fixed image with the block&rsquo;s attention windows. Hover to pick a window.</figcaption></figure>
+      <figure class="pg-fig"><canvas id="da-moving" width="160" height="192"></canvas>
+        <figcaption id="da-cap-moving">Moving, misaligned</figcaption></figure>
+      <figure class="pg-fig pg-fig--result"><canvas id="da-reg" width="160" height="192"></canvas>
+        <figcaption id="da-cap-reg">Registered</figcaption></figure>
+      <figure class="pg-fig"><canvas id="da-reg0" width="160" height="192"></canvas>
+        <figcaption id="da-cap-reg0">Offsets set to zero</figcaption></figure>
+    </div>
+    <p class="pg-hint da-legend">Left: each arrow starts at a token of the fixed image. <span class="da-c-off">Cyan</span>: where that token&rsquo;s query is sampled
+      in the moving image (its learned offset). <span class="da-c-flow">Amber</span>: where the final deformation says the token corresponds.
+      Second panel: the hovered window (dashed) and its deformed footprint in the moving image, cyan dots = sampled positions, amber = the
+      deformation&rsquo;s correspondences. Fusion panels: fixed in green, moving in magenta.</p>
+
+    <dl class="pg-stats da-stats">
+      <div><dt>Offsets vs deformation, correlation</dt><dd id="da-s-r">&ndash;</dd></div>
+      <div><dt>Offset length / deformation length</dt><dd id="da-s-ratio">&ndash;</dd></div>
+      <div><dt>Dice gained by the offsets</dt><dd id="da-s-dice">&ndash;</dd></div>
+      <div><dt>Deformation change without offsets</dt><dd id="da-s-du">&ndash;</dd></div>
+    </dl>
+    <p class="pg-hint">Statistics for this pair, block and head, over brain tokens. Correlation pools both vector components.</p>
+  </div>
+
+  <section class="playground__about">
+    <h2 class="section-title">What you are looking at</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          A Swin-style registration Transformer compares the two images inside fixed windows, so a structure that has moved outside its window
+          cannot be matched there. <strong>Deformable cross-attention</strong> (TransMorph-DCA) keeps the window shape but lets every token of one image
+          sample its query from an offset position in the other image; the offsets come from a small convolutional network that sees both feature maps.
+          The two image streams do this symmetrically; this page shows the stream whose queries are sampled from the moving image.
+        </p>
+        <p>
+          Offsets and deformation share a convention: a fixed-image token at x should look at x&nbsp;+&nbsp;u(x) in the moving image, where u is the
+          predicted displacement. If the windows have learned to follow the anatomy, the cyan arrows point the same way as the amber ones.
+        </p>
+      </div>
+      <div>
+        <h3 class="subsection-title">What we found when testing this model</h3>
+        <p>
+          Before building this page we tested, against the true deformation, whether the offsets really track it. They do when the
+          images start misaligned and the network has to search: in the second block of stages 1 and 2 (shown here) the offsets
+          correlate with the true displacement (r&nbsp;&asymp;&nbsp;0.7&ndash;0.8) but cover only about 40% of it (regression slope), and switching them off costs
+          about 0.07 Dice. The other blocks show little tracking, and the attention weights themselves did not point at the correct correspondence.
+          On pre-aligned images, offsets matter far less. Expect this page to follow the same pattern.
+        </p>
+        <p class="pg-hint">
+          The network is a small 2D model trained for this page (IXI slices, MSE + diffusion, random affine misalignment up to &plusmn;8&nbsp;px and &plusmn;5&deg;),
+          not the 3D model from the paper; windows are sampled so that zero offsets reproduce the regular windows exactly. Brain slices: IXI
+          (CC BY-SA 3.0). The model (31&nbsp;MB) runs locally with ONNX Runtime Web.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {% include demo-nav.html part="bottom" current="deformable-attention" %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+<script src="{{ base_path }}/assets/js/demos/common.js"></script>
+<script src="{{ base_path }}/assets/js/demos/regkit.js"></script>
+<script src="{{ base_path }}/assets/js/demos/simkit.js"></script>
+<script src="{{ base_path }}/assets/js/demos/deformable-attention.js"></script>
