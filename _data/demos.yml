@@ -1,38 +1,101 @@
-# Interactive demos, shown on /demos/ and in the "More demos" strip on each demo page.
+# Interactive demos, shown on /demos/, in each demo's "Based on" box and in the "More demos" strip.
 # id: page slug (/demos/<id>/); thumb: image under /assets/demos/<id>/.
+# papers: source papers, primary first. own: true for my papers (my name is bolded); role: what the demo takes from it.
 - id: registration
   title: "Spatially varying regularization for image registration"
   short: "Registration"
   summary: "Register brain MRI slices with a network that learns where the deformation should be smooth and where it may be sharp. Drag the prior and regularization sliders and watch the learned regularization map, the deformation grid and the Jacobian respond."
-  paper: "Chen et al., Medical Image Analysis, 2025"
-  paper_url: "https://www.sciencedirect.com/science/article/pii/S1361841525004335"
   tags: ["Registration", "Brain MRI", "MIR"]
   icon: "fas fa-project-diagram"
   thumb: "thumb.jpg"
+  papers:
+    - title: "Unsupervised learning of spatially varying regularization for diffeomorphic image registration"
+      authors: "Junyu Chen, Shuwen Wei, Yihao Liu, Zhangxing Bian, Yufan He, Aaron Carass, Harrison Bai, Yong Du"
+      venue: "Medical Image Analysis"
+      year: 2025
+      url: "https://www.sciencedirect.com/science/article/pii/S1361841525004335"
+      role: "the method demonstrated"
+      own: true
+    - title: "Vector field attention for deformable image registration"
+      authors: "Yihao Liu, Junyu Chen, Lianrui Zuo, Aaron Carass, Jerry L. Prince"
+      venue: "Journal of Medical Imaging"
+      year: 2024
+      url: "https://www.spiedigitallibrary.org/journals/journal-of-medical-imaging/volume-11/issue-6/064001/Vector-field-attention-for-deformable-image-registration/10.1117/1.JMI.11.6.064001.full"
+      role: "network backbone (VFA)"
+      own: true
+    - title: "HyperMorph: Amortized hyperparameter learning for image registration"
+      authors: "Andrew Hoopes, Malte Hoffmann, Bruce Fischl, John Guttag, Adrian V. Dalca"
+      venue: "Information Processing in Medical Imaging (IPMI)"
+      year: 2021
+      url: "https://arxiv.org/abs/2101.01035"
+      role: "hypernetwork conditioning"
 - id: mir-arena
   title: "MIR model arena: one interface, many registration networks"
   short: "MIR arena"
   summary: "Pick two registration networks from the MIR toolkit and a transformation model for each, then compare them on the same brain MRI pair: warped image, deformation grid, Jacobian, Dice, folding and speed. The code panel shows that switching models is a one-line change."
-  paper: "MIR toolkit (github.com/junyuchen245/MIR)"
-  paper_url: "https://junyuchen.me/MIR/"
   tags: ["MIR", "Registration", "Model zoo"]
   icon: "fas fa-balance-scale"
   thumb: "thumb.jpg"
+  papers:
+    - title: "TransMorph: Transformer for unsupervised medical image registration"
+      authors: "Junyu Chen, Yong Du, Yufan He, William P. Segars, Ye Li, Eric C. Frey"
+      venue: "Medical Image Analysis"
+      year: 2022
+      url: "https://www.sciencedirect.com/science/article/pii/S1361841522002432"
+      role: "TransMorph"
+      own: true
+    - title: "Vector field attention for deformable image registration"
+      authors: "Yihao Liu, Junyu Chen, Lianrui Zuo, Aaron Carass, Jerry L. Prince"
+      venue: "Journal of Medical Imaging"
+      year: 2024
+      url: "https://www.spiedigitallibrary.org/journals/journal-of-medical-imaging/volume-11/issue-6/064001/Vector-field-attention-for-deformable-image-registration/10.1117/1.JMI.11.6.064001.full"
+      role: "VFA"
+      own: true
+    - title: "VoxelMorph: A learning framework for deformable medical image registration"
+      authors: "Guha Balakrishnan, Amy Zhao, Mert R. Sabuncu, John Guttag, Adrian V. Dalca"
+      venue: "IEEE Transactions on Medical Imaging"
+      year: 2019
+      url: "https://doi.org/10.1109/TMI.2019.2897538"
+      role: "VoxelMorph"
 - id: transformations
   title: "Displacement vs. diffeomorphic transformations"
   short: "Transformation models"
-  summary: "Drag on a brain slice to draw a deformation and see it applied as a plain displacement and as a stationary velocity field. Watch where the displacement folds, which folds central differences miss, and why the SVF stays invertible."
-  paper: "MIR toolkit · Liu, Chen et al., IJCV 2024"
-  paper_url: "https://junyuchen.me/MIR/user_guide/transformations.html"
+  summary: "Drag on a brain slice to draw a deformation and see it applied as a plain displacement and as a stationary velocity field. Compare central-difference Jacobians with the digital-diffeomorphism check and inspect the pixel triangles it tests."
   tags: ["MIR", "Diffeomorphisms", "No model needed"]
-  icon: "fas fa-wave-square"
+  icon: "fas fa-bezier-curve"
   thumb: "thumb.jpg"
+  papers:
+    - title: "On finite difference Jacobian computation in deformable image registration"
+      authors: "Yihao Liu, Junyu Chen, Shuwen Wei, Aaron Carass, Jerry L. Prince"
+      venue: "International Journal of Computer Vision"
+      year: 2024
+      url: "https://link.springer.com/article/10.1007/s11263-024-02047-1"
+      role: "digital-diffeomorphism criteria"
+      own: true
+    - title: "A log-Euclidean framework for statistics on diffeomorphisms"
+      authors: "Vincent Arsigny, Olivier Commowick, Xavier Pennec, Nicholas Ayache"
+      venue: "Medical Image Computing and Computer-Assisted Intervention (MICCAI)"
+      year: 2006
+      url: "https://doi.org/10.1007/11866565_113"
+      role: "stationary velocity fields and scaling and squaring"
 - id: fuzzy-segmentation
   title: "Learning fuzzy clustering for SPECT/CT segmentation"
   short: "Fuzzy segmentation"
   summary: "Segment bone and lesions in simulated Tc-99m MDP SPECT with a ConvNet trained on the fuzzy C-means loss, without or with labels. Change the count level and the spatial regularization, and compare against classical robust fuzzy C-means."
-  paper: "Chen et al., Medical Physics, 2021"
-  paper_url: "https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.14903"
   tags: ["Segmentation", "SPECT/CT", "Unsupervised"]
   icon: "fas fa-braille"
   thumb: "thumb.jpg"
+  papers:
+    - title: "Learning fuzzy clustering for SPECT/CT segmentation via convolutional neural networks"
+      authors: "Junyu Chen, Ye Li, Licia P. Luna, Hyun Woo Chung, Steven P. Rowe, Yong Du, Lilja B. Solnes, Eric C. Frey"
+      venue: "Medical Physics"
+      year: 2021
+      url: "https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.14903"
+      role: "the method demonstrated (RFCM and FCM losses)"
+      own: true
+    - title: "Spatial models for fuzzy clustering"
+      authors: "Dzung L. Pham"
+      venue: "Computer Vision and Image Understanding"
+      year: 2001
+      url: "https://doi.org/10.1006/cviu.2001.0951"
+      role: "classical robust FCM baseline"

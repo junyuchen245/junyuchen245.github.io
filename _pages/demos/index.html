@@ -20,7 +20,9 @@ description: "Methods from Junyu Chen's papers, running live in your browser: im
       <div class="demo-card__tags">{% for t in d.tags %}<span class="badge">{{ t }}</span>{% endfor %}</div>
       <h2 class="demo-card__title"><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</h2>
       <p class="demo-card__summary">{{ d.summary }}</p>
-      <p class="demo-card__paper"><i class="fas fa-file-alt" aria-hidden="true"></i> {{ d.paper }}</p>
+      <ul class="demo-card__papers">
+        {% for p in d.papers %}<li{% if p.own %} class="is-own"{% endif %}><i class="fas fa-file-alt" aria-hidden="true"></i> <span class="demo-card__ptitle">{{ p.title }}</span> <span class="demo-card__pvenue">{{ p.venue }}, {{ p.year }}</span></li>{% endfor %}
+      </ul>
       <span class="demo-card__cta">Open demo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
     </div>
   </a>
