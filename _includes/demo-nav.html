@@ -1,24 +1,55 @@
 {% comment %}
   Shared demo chrome, driven by _data/demos.yml.
     part="top"     breadcrumb with the primary source paper
-    part="papers"  "Based on" box listing every source paper
+    part="papers"  source papers: the featured paper (with links) plus "Also builds on", or an equal list
     part="bottom"  "More demos" strip
   Usage: {% include demo-nav.html part="top" current="registration" %}
 {% endcomment %}
 {% include base_path %}
 {% assign cur = site.data.demos | where: "id", include.current | first %}
-{% assign main = cur.papers | first %}
+{% assign featured = cur.papers | where: "featured", true | first %}
+{% if featured %}{% assign main = featured %}{% else %}{% assign main = cur.papers | first %}{% endif %}
 {% assign main_first = main.authors | split: ", " | first | split: " " | last %}
 {% if include.part == "top" %}
 <nav class="demo-crumbs" aria-label="Breadcrumb">
   <a href="{{ base_path }}/demos/"><i class="fas fa-th-large" aria-hidden="true"></i> Demos</a>
   <span aria-hidden="true">/</span>
   <span aria-current="page"><i class="{{ cur.icon }}" aria-hidden="true"></i> {{ cur.short }}</span>
+  {% if cur.crumb_text %}
+  <a class="demo-crumbs__paper" href="{{ cur.crumb_url }}"><i class="fab fa-github" aria-hidden="true"></i> {{ cur.crumb_text }}</a>
+  {% else %}
   <a class="demo-crumbs__paper" href="{{ main.url }}"><i class="fas fa-file-alt" aria-hidden="true"></i> {{ main_first }} et al., <em>{{ main.venue }}</em> {{ main.year }}</a>
+  {% endif %}
 </nav>
 {% elsif include.part == "papers" %}
-<aside class="demo-papers" aria-label="Source papers">
-  <h2 class="demo-papers__title"><i class="fas fa-book-open" aria-hidden="true"></i> Based on</h2>
+<aside class="demo-papers{% if featured %} demo-papers--featured{% endif %}" aria-label="Source papers">
+  {% if featured %}
+  <p class="demo-papers__label"><i class="fas fa-book-open" aria-hidden="true"></i> The paper behind this demo</p>
+  <h2 class="demo-papers__headline"><a href="{{ featured.url }}">{{ featured.title }}</a></h2>
+  <p class="demo-papers__meta">
+    <span class="demo-papers__authors">{{ featured.authors | replace: "Junyu Chen", "<strong>Junyu Chen</strong>" }}.</span>
+    <em>{{ featured.venue }}</em>, {{ featured.year }}.
+  </p>
+  <div class="demo-papers__links">
+    <a class="chip-link" href="{{ featured.url }}"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Paper</a>
+    {% if featured.arxiv %}<a class="chip-link" href="{{ featured.arxiv }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> arXiv</a>{% endif %}
+    {% if featured.code %}<a class="chip-link" href="{{ featured.code }}"><i class="fab fa-github" aria-hidden="true"></i> Code</a>{% endif %}
+  </div>
+  {% assign others = cur.papers | where_exp: "q", "q.featured != true" %}
+  {% if others.size > 0 %}
+  <p class="demo-papers__also">Also builds on</p>
+  <ul class="demo-papers__list demo-papers__list--compact">
+    {% for p in others %}
+    <li class="demo-papers__item{% if p.own %} is-own{% endif %}">
+      <a class="demo-papers__paper" href="{{ p.url }}">{{ p.title }}</a>
+      <span class="demo-papers__venue">{{ p.authors | split: ", " | first | split: " " | last }} et al., <em>{{ p.venue }}</em>, {{ p.year }}</span>
+      {% if p.role %}<span class="demo-papers__role">{{ p.role }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% else %}
+  <p class="demo-papers__label"><i class="fas fa-book-open" aria-hidden="true"></i> {{ cur.papers_label | default: "Based on" }}</p>
   <ol class="demo-papers__list">
     {% for p in cur.papers %}
     <li class="demo-papers__item{% if p.own %} is-own{% endif %}">
@@ -26,19 +57,21 @@
       <span class="demo-papers__authors">{{ p.authors | replace: "Junyu Chen", "<strong>Junyu Chen</strong>" }}.</span>
       <span class="demo-papers__venue"><em>{{ p.venue }}</em>, {{ p.year }}.</span>
       {% if p.role %}<span class="demo-papers__role">{{ p.role }}</span>{% endif %}
+      {% if p.arxiv %}<a class="demo-papers__mini" href="{{ p.arxiv }}">arXiv</a>{% endif %}{% if p.code %}<a class="demo-papers__mini" href="{{ p.code }}">code</a>{% endif %}
     </li>
     {% endfor %}
   </ol>
+  {% endif %}
 </aside>
 {% else %}
 <section class="demo-more">
   <h2 class="section-title">More demos <a class="section-title__more" href="{{ base_path }}/demos/">All demos <i class="fas fa-arrow-right" aria-hidden="true"></i></a></h2>
   <div class="demo-more__list">
     {% for d in site.data.demos %}{% if d.id != include.current %}
-    {% assign dp = d.papers | first %}{% assign dp_first = dp.authors | split: ", " | first | split: " " | last %}
+    {% assign dp = d.papers | where: "featured", true | first %}{% unless dp %}{% assign dp = d.papers | first %}{% endunless %}{% assign dp_first = dp.authors | split: ", " | first | split: " " | last %}
     <a class="demo-more__item" href="{{ base_path }}/demos/{{ d.id }}/">
       <img src="{{ base_path }}/assets/demos/{{ d.id }}/{{ d.thumb }}" alt="" loading="lazy">
-      <span><strong><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</strong><small>{{ dp_first }} et al., {{ dp.venue }}, {{ dp.year }}</small></span>
+      <span><strong><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</strong><small>{% if d.crumb_text %}{{ d.crumb_text }}{% else %}{{ dp_first }} et al., {{ dp.venue }}, {{ dp.year }}{% endif %}</small></span>
     </a>
     {% endif %}{% endfor %}
   </div>

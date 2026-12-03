@@ -14,13 +14,18 @@
       venue: "Medical Image Analysis"
       year: 2025
       url: "https://www.sciencedirect.com/science/article/pii/S1361841525004335"
+      arxiv: "https://arxiv.org/abs/2412.17982"
+      code: "https://github.com/junyuchen245/Spatially-Varying-Regularization-ImgReg"
       role: "the method demonstrated"
       own: true
+      featured: true
     - title: "Vector field attention for deformable image registration"
       authors: "Yihao Liu, Junyu Chen, Lianrui Zuo, Aaron Carass, Jerry L. Prince"
       venue: "Journal of Medical Imaging"
       year: 2024
       url: "https://www.spiedigitallibrary.org/journals/journal-of-medical-imaging/volume-11/issue-6/064001/Vector-field-attention-for-deformable-image-registration/10.1117/1.JMI.11.6.064001.full"
+      arxiv: "https://arxiv.org/abs/2407.10209"
+      code: "https://github.com/yihao6/vfa"
       role: "network backbone (VFA)"
       own: true
     - title: "HyperMorph: Amortized hyperparameter learning for image registration"
@@ -32,6 +37,9 @@
 - id: mir-arena
   title: "MIR model arena: one interface, many registration networks"
   short: "MIR arena"
+  crumb_text: "MIR toolkit"
+  crumb_url: "https://github.com/junyuchen245/MIR"
+  papers_label: "The models in the arena"
   summary: "Pick two registration networks from the MIR toolkit and a transformation model for each, then compare them on the same brain MRI pair: warped image, deformation grid, Jacobian, Dice, folding and speed. The code panel shows that switching models is a one-line change."
   tags: ["MIR", "Registration", "Model zoo"]
   icon: "fas fa-balance-scale"
@@ -42,6 +50,8 @@
       venue: "Medical Image Analysis"
       year: 2022
       url: "https://www.sciencedirect.com/science/article/pii/S1361841522002432"
+      arxiv: "https://arxiv.org/abs/2111.10480"
+      code: "https://github.com/junyuchen245/TransMorph_Transformer_for_Medical_Image_Registration"
       role: "TransMorph"
       own: true
     - title: "Vector field attention for deformable image registration"
@@ -49,6 +59,8 @@
       venue: "Journal of Medical Imaging"
       year: 2024
       url: "https://www.spiedigitallibrary.org/journals/journal-of-medical-imaging/volume-11/issue-6/064001/Vector-field-attention-for-deformable-image-registration/10.1117/1.JMI.11.6.064001.full"
+      arxiv: "https://arxiv.org/abs/2407.10209"
+      code: "https://github.com/yihao6/vfa"
       role: "VFA"
       own: true
     - title: "VoxelMorph: A learning framework for deformable medical image registration"
@@ -70,8 +82,11 @@
       venue: "International Journal of Computer Vision"
       year: 2024
       url: "https://link.springer.com/article/10.1007/s11263-024-02047-1"
+      arxiv: "https://arxiv.org/abs/2212.06060"
+      code: "https://github.com/yihao6/digital_diffeomorphism"
       role: "digital-diffeomorphism criteria"
       own: true
+      featured: true
     - title: "A log-Euclidean framework for statistics on diffeomorphisms"
       authors: "Vincent Arsigny, Olivier Commowick, Xavier Pennec, Nicholas Ayache"
       venue: "Medical Image Computing and Computer-Assisted Intervention (MICCAI)"
@@ -91,8 +106,11 @@
       venue: "Medical Physics"
       year: 2021
       url: "https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.14903"
+      arxiv: "https://arxiv.org/abs/2104.08623"
+      code: "https://github.com/junyuchen245/Semi-supervised_FCM_Loss_for_Segmentation"
       role: "the method demonstrated (RFCM and FCM losses)"
       own: true
+      featured: true
     - title: "Spatial models for fuzzy clustering"
       authors: "Dzung L. Pham"
       venue: "Computer Vision and Image Understanding"

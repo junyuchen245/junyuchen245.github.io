@@ -21,7 +21,7 @@ description: "Methods from Junyu Chen's papers, running live in your browser: im
       <h2 class="demo-card__title"><i class="{{ d.icon }}" aria-hidden="true"></i> {{ d.title }}</h2>
       <p class="demo-card__summary">{{ d.summary }}</p>
       <ul class="demo-card__papers">
-        {% for p in d.papers %}<li{% if p.own %} class="is-own"{% endif %}><i class="fas fa-file-alt" aria-hidden="true"></i> <span class="demo-card__ptitle">{{ p.title }}</span> <span class="demo-card__pvenue">{{ p.venue }}, {{ p.year }}</span></li>{% endfor %}
+        {% for p in d.papers %}<li class="{% if p.own %}is-own{% endif %}{% if p.featured %} is-featured{% endif %}"><i class="fas fa-file-alt" aria-hidden="true"></i> <span class="demo-card__ptitle">{{ p.title }}</span> <span class="demo-card__pvenue">{{ p.venue }}, {{ p.year }}</span></li>{% endfor %}
       </ul>
       <span class="demo-card__cta">Open demo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
     </div>
