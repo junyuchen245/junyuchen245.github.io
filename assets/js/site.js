@@ -47,6 +47,14 @@ $(function () {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(settleNav);
   }
 
+  // Close the mobile "Contact & links" dropdown when tapping anywhere else (the theme only toggles it from its button).
+  $(document).on("click", function (e) {
+    var $btn = $(".author__urls-wrapper button");
+    if ($btn.hasClass("open") && !$(e.target).closest(".author__urls-wrapper").length) {
+      $(".author__urls").fadeOut("fast"); $btn.removeClass("open");
+    }
+  });
+
   // "Show all / Show fewer" toggle for the news list and similar lists.
   $(".news__toggle").on("click", function () {
     var $btn = $(this);

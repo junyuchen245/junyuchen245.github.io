@@ -2221,3 +2221,11 @@ html[data-theme="dark"] .uq-map--seg figcaption strong { color: #fb7185; }
 @media (max-width: 760px) { .demo-card--wide .demo-card__thumb img { height: 100%; object-fit: cover; } }
 .story-steps--compact li { flex: 0 0 auto; min-width: 0; }
 .story-chapter__body { min-width: 0; }
+
+/* Mobile "Contact & links" dropdown: the theme's permanent translate3d on .sidebar makes it a stacking context,
+   which trapped the dropdown below later positioned content (e.g. the home header card). Lift the whole sidebar
+   above the page content, still below the masthead (z-index 20). Desktop keeps the theme's own positioning. */
+@media (max-width: 924.98px) {
+  .sidebar { position: relative; z-index: 15; }
+  .author__urls { box-shadow: 0 10px 28px var(--shadow) !important; }
+}
